@@ -1,10 +1,17 @@
 # User Requirements
 
+## 3D Repo
+Technical requirements:
+* Files to be decomposed into object level components;
+* Individual changes (deltas) to be streamed one at a time;
+* File-format independent delta definition that can support IFC but also any other data representation;
+* Two end-points to be able to synchronise over time to the latest state.
+
 ## Rhomberg
 Defining scope of project:
 * Horizontal asset delivery (design & construction phase) as per RSRG work in Rail: traditional or Slabtrack - design information
 * Focus on new build, with lesser priorities on the "Operate phase"; De- prioritise Re-furbish; these will be dealt in the Project evaluation
-* Must Include pre-construction and construction workflows, including the simulation of construction
+* Must include pre-construction and construction workflows, including the simulation of construction
 processed:
 
 Process and data needs will be detailed as part of the WP2 in M2 and M3:
