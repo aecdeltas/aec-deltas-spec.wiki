@@ -7,7 +7,8 @@ Technical requirements:
 * File-format independent delta definition that can support IFC but also any other data representation;
 * Two end-points to be able to synchronise over time to the latest state;
 * End-to-end data encryption including at rest;
-* Scalability to large infrastructure projects.
+* Scalability to large infrastructure projects;
+* Ability to exchange either object definitions or triangulated meshes where required.
 
 ## Rhomberg
 Defining scope of project:
