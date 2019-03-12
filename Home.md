@@ -5,7 +5,9 @@ Technical requirements:
 * Files to be decomposed into object level components;
 * Individual changes (deltas) to be streamed one at a time;
 * File-format independent delta definition that can support IFC but also any other data representation;
-* Two end-points to be able to synchronise over time to the latest state.
+* Two end-points to be able to synchronise over time to the latest state;
+* End-to-end data encryption including at rest;
+* Scalability to large infrastructure projects.
 
 ## Rhomberg
 Defining scope of project:
