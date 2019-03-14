@@ -1,5 +1,4 @@
 # User Requirements
-
 ## 3D Repo
 Technical requirements:
 * Files to be decomposed into object level components;
@@ -26,3 +25,10 @@ Process and data needs will be detailed as part of the WP2 in M2 and M3:
 * Linking of tool outputs to dashboarding and visualisation tools to present / optioneer outcomes at global KPI level
 
 See https://www.transwilts.org/images/pdf/Guide_to_Rail_Investment_Process-1.pdf for GRIP stages definition
+
+## HOK
+* The format to support versioning or not?
+* Random access, read parts of the dataset (jump to a specific location or just the latest updates)
+* A file (local) representation and a server-side representation
+* USD file with a random access, is it useful? Works well for huge datasets. See https://graphics.pixar.com/usd/docs/Usdz-File-Format-Specification.html
+* Revit, Archicad, SketchUp, Rhino, CityEngine. Low priority: Tekla, Catia, 3ds Max, Blender
