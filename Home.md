@@ -32,3 +32,22 @@ See https://www.transwilts.org/images/pdf/Guide_to_Rail_Investment_Process-1.pdf
 * A file (local) representation and a server-side representation
 * USD file with a random access, is it useful? Works well for huge datasets. See https://graphics.pixar.com/usd/docs/Usdz-File-Format-Specification.html
 * Revit, Archicad, SketchUp, Rhino, CityEngine. Low priority: Tekla, Catia, 3ds Max, Blender
+
+
+## BuroHappold 
+Technical Requirements:
+
+* Any new adapter interface/protocol will need to provide both server/client and also server-less behavior as required by end user.
+Requires replicated architecture of the server for when off-line (queuing of CRUD/IO operations to then be pushed when back online);
+* user is in control to work locally or push to server for remote access;
+* Object History is recorded;
+* Infrastructure to enable (and not preclude) full version control must also be possible
+* Object level diffing (reduction of payload);
+* combined with Object property level comparisons;
+    * the combination of which allows the potential for efficient comparisons/diffing with inclusion of tolerances also; 
+* data format for protocol should be flexible and allow completely schema-less data - minimal requirements on header/diff for each data packet to be a technical implementation requirement and thus no such formatting requirements should be imposed as a bare minimum for the end user;
+* However in addition - possibility that conforming to a defined schema will enable further capability of system (i.e. extraction of a geometry property(s) or predefined metadata schema?!);
+* The format for diffing/comparison maybe dependent on the data type? See above;
+* objective to minimise payload on each push;
+    * store snapshots vs diffs vs actions of user;
+* Following the latter of the above - storing actions of user, combined with data source etc. to enable "Data flow tracking/query/viz";
