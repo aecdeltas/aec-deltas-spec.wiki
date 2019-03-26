@@ -1,13 +1,16 @@
 # User Requirements
 ## 3D Repo
 Technical requirements:
-* Files to be decomposed into object level components;
-* Individual changes (deltas) to be streamed one at a time;
-* File-format independent delta definition that can support IFC but also any other data representation;
-* Two end-points to be able to synchronise over time to the latest state;
-* End-to-end data encryption including at rest;
-* Scalability to large infrastructure projects;
-* Ability to exchange either object definitions or triangulated meshes where required.
+* Files to be decomposed into object level components that define individual deltas across applications. Each change should be recorded and streamed to the server. There is the possibility that for a peer-to-peer implementation the local application would store all deltas in a sequence locally as a shadow copy (to be discussed) that can be synchronised to;
+* Individual changes (deltas) to be streamed one at a time in a sequence. This is to ensure synchronised delivery since the order matters, unlike the time when a change has occurred.
+* File-format independent delta definition that can support IFC but also any other data representation such as [BHoM](https://bhom.xyz/);
+* Two end-points to be able to synchronise over time to the latest state. The most difficult part will be the order of actions and the need to either implement locking or conflict resolution, see here: [3D Diff](https://3drepo.com/publications/3d-diff-an-interactive-approach-to-mesh-differencing-and-conflict-resolution-asia/)
+* End-to-end data encryption including at rest. This is the ensure that data is available only to those users that have the appropriate decryption key;
+* Scalability to large infrastructure projects. The proposed solution needs to be applicable equally to buildings as well as linear assets. After all, on the data model level, a highway is like a skyscraper, just sideways;
+* Ability to exchange either object definitions or triangulated meshes where required. 3D Repo provides some functionality to generate geometry on the fly from object definitions thanks to the [IFCOpenShell library](http://www.ifcopenshell.org/) but assuming authoring tools provide access to generated meshes, those should be a preferred way of retrieving data (due to computational overhead and time constraints);
+* Ability to identify the author of each change via cryptographic signature. Every delta should be attributable to an individual working on the project as an undeniable proof;
+* Permissions-based access control. Only users with the right access privileges are allowed to access data. The question is whether we should account for access to some but not all data such as federations of multiple disciplines, exclusion of sensitive information (eg CCTV models), etc;
+* Centralised mapping of fields/elements across different applications with in-built versioning. Each mapping API should be properly versioned and distributed to all parties form a centralised location so that new inputs can be tracked and audited.
 
 ## Rhomberg
 Defining scope of project:
@@ -32,6 +35,8 @@ See https://www.transwilts.org/images/pdf/Guide_to_Rail_Investment_Process-1.pdf
 * A file (local) representation and a server-side representation
 * USD file with a random access, is it useful? Works well for huge datasets. See https://graphics.pixar.com/usd/docs/Usdz-File-Format-Specification.html
 * Revit, Archicad, SketchUp, Rhino, CityEngine. Low priority: Tekla, Catia, 3ds Max, Blender
+
+See also: https://www.nic.org.uk/wp-content/uploads/Data-for-the-Public-Good-NIC-Report.pdf
 
 
 ## BuroHappold 
