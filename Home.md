@@ -14,6 +14,10 @@ See http://www.inf.ed.ac.uk/teaching/courses/cs2/LectureNotes/CS2Ah/SoftEng/se02
 
 ## User Stories
 ### Actors
+1. Admin
+1. User
+1. Observer (can see data but cannot commit)
+1. ???
 
 As a **\<role\>**, I want **\<feature\>** so that **\<reason\>**.
 
