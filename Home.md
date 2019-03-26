@@ -1,4 +1,22 @@
+# Software Requirements
+See http://www.inf.ed.ac.uk/teaching/courses/cs2/LectureNotes/CS2Ah/SoftEng/se02.pdf
+
+
+
+# System Requirements
+## Functional Requirements
+## Non-functional Requirements
+## Domain Requirements
+
+# Software Specification
+
 # User Requirements
+
+## User Stories
+### Actors
+
+As a **\<role\>**, I want **\<feature\>** so that **\<reason\>**.
+
 ## 3D Repo
 Technical requirements:
 * Files to be decomposed into object level components that define individual deltas across applications. Each change should be recorded and streamed to the server. There is the possibility that for a peer-to-peer implementation the local application would store all deltas in a sequence locally as a shadow copy (to be discussed) that can be synchronised to;
