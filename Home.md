@@ -64,6 +64,8 @@ Software such as CostX and Ribi2.
 
 - **US8:** _As a **Field Operative**, I want to **update progress on site within the model** so that **the project can be controlled and monitored transparently by all other stakeholders/Users**._
 
+This should help with invoicing (cash turns) and also having as build model ready made.
+
 #### Side Effects
 Results that are not necessarily functional requirements but would be the expected side effects of the project implementation.
 
