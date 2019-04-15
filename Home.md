@@ -52,9 +52,13 @@ Standard approach especially in the contractor world is to define Employers Info
 
 This reflects the Levels of Detail and Levels of Information in BIM projects. For instance, many objects could be labelled as placeholders at the early design stages. However, if this gets implemented, then we also need the ability to automatically validate that all placeholders have been replaced by the end of the project.
 
-- **US5:** _As a **Consultant**, I want to h**ave multiple representations of the same object** so that **I can run different analysis for different purposes**._
+- **US5:** _As a **Consultant**, I want to **have multiple representations of the same object** so that **I can run different analysis for different purposes**._
 
 Often there would be different representations of the same object for different purposes. A steel beam in architecture would be represented differently to a structural analysis calculation for lateral stress vs top load, etc.
+
+- **US6:** _As an **Estimator**, I want to **create a model view on the design scope** so that I can **bring it into an estimation software and create an cost estimate**._
+
+Software such as CostX and Ribi2.
 
 #### Side Effects
 Results that are not necessarily functional requirements but would be the expected side effects of the project implementation.
