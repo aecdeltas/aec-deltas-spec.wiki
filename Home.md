@@ -52,6 +52,10 @@ Standard approach especially in the contractor world is to define Employers Info
 
 This reflects the Levels of Detail and Levels of Information in BIM projects.
 
+-** US5:** _As a **Consultant**, I want to h**ave multiple representations of the same object** so that **I can run different analysis for different purposes**._
+
+Often there would be different representations of the same object for different purposes. A steel beam in architecture would be represented differently to a structural analysis calculation for lateral stress vs top load, etc.
+
 #### Side Effects
 Results that are not necessarily functional requirements but would be the expected side effects of the project implementation.
 
