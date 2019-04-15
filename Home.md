@@ -30,7 +30,7 @@ See http://www.inf.ed.ac.uk/teaching/courses/cs2/LectureNotes/CS2Ah/SoftEng/se02
 
 As a **\<role\>**, I want **\<feature\>** so that **\<reason\>**.
 
-- **US1:** _As a **Planner**, I want to **associate planning activities to design objects** so that I can **plan activities in planning software** (e.g. Tilos, Primavera P6, Bentley Synchro, Microsoft Project, etc.)._
+- **US1.1:** _As a **Planner**, I want to **associate planning activities to design objects** so that I can **plan activities in planning software** (e.g. Tilos, Primavera P6, Bentley Synchro, Microsoft Project, etc.)._
 
 This includes quantities take off, object definitions, schedules and plans in software such as Tilos, Primavera P6, Synchro, etc. Ultimately, the user wants to see how model changes affect the activities.
 
@@ -39,7 +39,13 @@ This includes quantities take off, object definitions, schedules and plans in so
 1. Create relevant planning activities.
 1. Export into a sub-plan and save the configuration in order to be able to re-apply.
 
+- **US1.2:** _As an **Estimator**, I want to **create a model view on the design scope** so that I can **bring it into an estimation software and create a cost estimate**._
+
+Software such as CostX and Ribi2.
+
 - **US2.1:** _As a **Design Coordinator/Project Manager**, I want to **collect and federate the latest BIM models** so that I can **assign design tasks/issues back to the individual Consultants/Contractors to resolve**._
+
+
 
 - **US2.2:** _As a **Consultant/Contractors**, I want to **be told what issues to resolve** so that **I can improve my design and deliver a new iteration**._
 
@@ -60,13 +66,9 @@ Often there would be different representations of the same object for different 
 
 - **US5.2:** _As a **User**, I want to **have different view of the same data** so that I can **concentrate only what is important to me at any given time**._
 
-- **US6:** _As an **Estimator**, I want to **create a model view on the design scope** so that I can **bring it into an estimation software and create an cost estimate**._
+- **US6:** _As a **User**, I want to **set notifications trigger that is specific to me** so that **I get only notified of the changes that I care of**._
 
-Software such as CostX and Ribi2.
-
-- **US7:** _As a **User**, I want to **set notifications trigger that is specific to me** so that **I get only notified of the changes that I care of**._
-
-- **US8:** _As a **Field Operative**, I want to **update progress on site within the model** so that **the project can be controlled and monitored transparently by all other stakeholders/Users**._
+- **US7:** _As a **Field Operative**, I want to **update progress on site within the model** so that **the project can be controlled and monitored transparently by all other stakeholders/Users**._
 
 This should help with invoicing (cash turns) and also having _As Installed Model_ ready made.
 
