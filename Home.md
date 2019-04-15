@@ -20,7 +20,7 @@ See http://www.inf.ed.ac.uk/teaching/courses/cs2/LectureNotes/CS2Ah/SoftEng/se02
 
 ## Actors
 1. Admin
-1. User (any user): Planner,
+1. User (any user): Planner, Design Coordinator/Project Manager, Consultant/Engineer, Contractor, Architect, Software Developer
 1. Observer (can see data but cannot commit)
 
 
@@ -37,6 +37,14 @@ This includes quantities take off, object definitions, schedules and plans in so
 1. Create a planning view from the given federated models.
 1. Create relevant planning activities.
 1. Export into a sub-plan and save the configuration in order to be able to re-apply.
+
+- **US2:** _As a **Design Coordinator/Project Manager**, I want to **collect and federate the latest BIM models** so that I can **assign design tasks/issues back to the individual Consultants/Contractors to resolve**._
+
+This user requirement effective defines a design feedback loop whereby the models are regularly updated and federated in systems like 3D Repo where the issues are collected and passed back onto the Consultants/Contractors to resolve and then the whole process is reiterated.
+
+- **US3:** _As a **Design Coordinator/Project Manager**, I want to **define data compliance checks** so that **individual Consultants/Contractors can self-validate Deltas before sharing**._
+
+Standard approach especially in the contractor world is to define Employers Information Requirements (EIRs) and BIM Execution Plan which specify the BIM data requirements on a project. Currently, there is no automated way to validate these have been met when exchanging data.
 
 #### Side Effects
 Results that are not necessarily functional requirements but would be the expected side effects of the project implementation.
