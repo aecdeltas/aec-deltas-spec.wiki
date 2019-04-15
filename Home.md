@@ -5,6 +5,9 @@ See http://www.inf.ed.ac.uk/teaching/courses/cs2/LectureNotes/CS2Ah/SoftEng/se02
 
 # System Requirements
 ## Functional Requirements
+
+- The System shall have the ability to pull only partial information from the source. I.e. quantities only, not the whole geometric BIM model.
+
 ## Non-functional Requirements
 ## Domain Requirements
 
@@ -20,6 +23,10 @@ See http://www.inf.ed.ac.uk/teaching/courses/cs2/LectureNotes/CS2Ah/SoftEng/se02
 1. ???
 
 As a **\<role\>**, I want **\<feature\>** so that **\<reason\>**.
+
+- As a planner, I lan activities in Tilos and I want to associate planning activities to design objects.
+This includes quantities take off, object definitions, schedules and plans.
+Ultimately, the user wants to see how model changes affect the activities.
 
 ## 3D Repo
 Technical requirements:
