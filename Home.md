@@ -28,14 +28,19 @@ See http://www.inf.ed.ac.uk/teaching/courses/cs2/LectureNotes/CS2Ah/SoftEng/se02
 
 As a **\<role\>**, I want **\<feature\>** so that **\<reason\>**.
 
-- As a **Planner**, I want to **associate planning activities to design objects** so that I can **plan activities in planning software** (e.g. Tilos, Primavera P6, Bentley Synchro, Microsoft Project).
+- **US1:** _As a **Planner**, I want to **associate planning activities to design objects** so that I can **plan activities in planning software** (e.g. Tilos, Primavera P6, Bentley Synchro, Microsoft Project, etc.)._
 
-_This includes quantities take off, object definitions, schedules and plans in software such as Tilos, Primavera P6, Synchro, etc. Ultimately, the user wants to see how model changes affect the activities._
+This includes quantities take off, object definitions, schedules and plans in software such as Tilos, Primavera P6, Synchro, etc. Ultimately, the user wants to see how model changes affect the activities.
 
 1. Planner opens all the BIM models and federates them (most likely in Solibri or Navisworks or 3D Repo).
 1. Create a planning view from the given federated models.
 1. Create relevant planning activities.
 1. Export into a sub-plan and save the configuration in order to be able to re-apply.
+
+#### Side Effects
+Results that are not necessarily functional requirements but would be the expected side effects of the project implementation.
+
+- The software connected to AEC Deltas should eventually have the ability to recalculate whatever analysis, design, planning, etc. it is doing automatically whenever a single change occurs to keep always up to date.
 
 # Partner Requirements
 ## 3D Repo
