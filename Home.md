@@ -31,7 +31,9 @@ As a **\<role\>**, I want **\<feature\>** so that **\<reason\>**.
 _This includes quantities take off, object definitions, schedules and plans in software such as Tilos, Primavera P6, Synchro, etc. Ultimately, the user wants to see how model changes affect the activities._
 
 1. Planner opens all the BIM models and federates them (most likely in Solibri or Navisworks or 3D Repo).
-1. Creates a planning view
+1. Create a planning view from the given federated models.
+1. Create relevant planning activities.
+1. Export into a sub-plan and save the configuration in order to be able to re-apply.
 
 ## 3D Repo
 Technical requirements:
