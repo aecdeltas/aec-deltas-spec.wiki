@@ -50,7 +50,7 @@ Standard approach especially in the contractor world is to define Employers Info
 
 - **US4:** _As a **Consultant**, I want to** define the accuracy level of data/options** so that **other actors know to what degree to rely on the information**._ 
 
-This reflects the Levels of Detail and Levels of Information in BIM projects.
+This reflects the Levels of Detail and Levels of Information in BIM projects. For instance, many objects could be labelled as placeholders at the early design stages. However, if this gets implemented, then we also need the ability to automatically validate that all placeholders have been replaced by the end of the project.
 
 - **US5:** _As a **Consultant**, I want to h**ave multiple representations of the same object** so that **I can run different analysis for different purposes**._
 
