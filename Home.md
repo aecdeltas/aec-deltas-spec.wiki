@@ -7,6 +7,8 @@ See http://www.inf.ed.ac.uk/teaching/courses/cs2/LectureNotes/CS2Ah/SoftEng/se02
 ## Functional Requirements
 
 - The System shall have the ability to pull only partial information from the source. I.e. quantities only, not the whole geometric BIM model.
+- Structure the model and subdivide according to contractual obligation. 
+- Provide ability to split the model objects in new ways (ie a side of a building slab into individual floors)
 
 ## Non-functional Requirements
 ## Domain Requirements
@@ -27,6 +29,9 @@ As a **\<role\>**, I want **\<feature\>** so that **\<reason\>**.
 - As a **Planner**, I want to **associate planning activities to design objects** so that I can **plan activities in planning software** (e.g. Tilos, Primavera P6, Bentley Synchro, Microsoft Project).
 
 _This includes quantities take off, object definitions, schedules and plans in software such as Tilos, Primavera P6, Synchro, etc. Ultimately, the user wants to see how model changes affect the activities._
+
+1. Planner opens all the BIM models and federates them (most likely in Solibri or Navisworks or 3D Repo).
+1. Creates a planning view
 
 ## 3D Repo
 Technical requirements:
