@@ -40,9 +40,9 @@ This includes quantities take off, object definitions, schedules and plans in so
 
 - **US2.1:** _As a **Design Coordinator/Project Manager**, I want to **collect and federate the latest BIM models** so that I can **assign design tasks/issues back to the individual Consultants/Contractors to resolve**._
 
-This user requirement effective defines a design feedback loop whereby the models are regularly updated and federated in systems like 3D Repo where the issues are collected and passed back onto the Consultants/Contractors to resolve and then the whole process is reiterated.
-
 - **US2.2:** _As a **Consultant/Contractors**, I want to **be told what issues to resolve** so that **I can improve my design and deliver a new iteration**._
+
+This user requirement effective defines a design feedback loop whereby the models are regularly updated and federated in systems like 3D Repo where the issues are collected and passed back onto the Consultants/Contractors to resolve and then the whole process is reiterated.
 
 - **US3:** _As a **Design Coordinator/Project Manager**, I want to **define data compliance checks** so that **individual Consultants/Contractors can self-validate Deltas before sharing**._
 
