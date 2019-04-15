@@ -60,6 +60,8 @@ Often there would be different representations of the same object for different 
 
 Software such as CostX and Ribi2.
 
+- **US7:** _As a **User**, I want to **set notifications trigger that is specific to me** so that **I get only notified of the changes that I care of**._
+
 #### Side Effects
 Results that are not necessarily functional requirements but would be the expected side effects of the project implementation.
 
