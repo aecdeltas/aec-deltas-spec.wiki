@@ -8,7 +8,8 @@ See http://www.inf.ed.ac.uk/teaching/courses/cs2/LectureNotes/CS2Ah/SoftEng/se02
 
 - The System shall have the ability to pull only partial information from the source. I.e. quantities only, not the whole geometric BIM model.
 - Structure the model and subdivide according to contractual obligation. 
-- Provide ability to split the model objects in new ways (ie a side of a building slab into individual floors)
+- Provide ability to split the model objects in new ways (ie a side of a building slab into individual floors);
+- Ability to share updates to the server without sharing with other actors until a permission to share project-wide is given.
 
 ## Non-functional Requirements
 ## Domain Requirements
