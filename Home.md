@@ -20,7 +20,7 @@ See http://www.inf.ed.ac.uk/teaching/courses/cs2/LectureNotes/CS2Ah/SoftEng/se02
 
 ## Actors
 1. Admin
-1. User (any user): Planner, Design Coordinator/Project Manager, Consultant/Engineer, Contractor, Architect, Software Developer
+1. User (any user): Planner, Design Coordinator/Project Manager, Consultant/Engineer, Contractor, Architect, Software Developer, Field Operator
 1. Observer (can see data but cannot commit)
 
 
