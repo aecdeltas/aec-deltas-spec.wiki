@@ -62,6 +62,8 @@ Software such as CostX and Ribi2.
 
 - **US7:** _As a **User**, I want to **set notifications trigger that is specific to me** so that **I get only notified of the changes that I care of**._
 
+- **US8:** _As a **Field Operative**, I want to **update progress on site within the model** so that **the project can be controlled and monitored transparently by all other stakeholders/Users**._
+
 #### Side Effects
 Results that are not necessarily functional requirements but would be the expected side effects of the project implementation.
 
