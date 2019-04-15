@@ -20,13 +20,13 @@ See http://www.inf.ed.ac.uk/teaching/courses/cs2/LectureNotes/CS2Ah/SoftEng/se02
 1. Admin
 1. User
 1. Observer (can see data but cannot commit)
-1. ???
+1. Planner
 
 As a **\<role\>**, I want **\<feature\>** so that **\<reason\>**.
 
-- As a planner, I lan activities in Tilos and I want to associate planning activities to design objects.
-This includes quantities take off, object definitions, schedules and plans.
-Ultimately, the user wants to see how model changes affect the activities.
+- As a **Planner**, I want to **associate planning activities to design objects** so that I can **plan activities in planning software** (e.g. Tilos, Primavera P6, Bentley Synchro, Microsoft Project).
+
+_This includes quantities take off, object definitions, schedules and plans in software such as Tilos, Primavera P6, Synchro, etc. Ultimately, the user wants to see how model changes affect the activities._
 
 ## 3D Repo
 Technical requirements:
