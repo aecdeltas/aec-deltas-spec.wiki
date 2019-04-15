@@ -48,7 +48,7 @@ This user requirement effective defines a design feedback loop whereby the model
 
 Standard approach especially in the contractor world is to define Employers Information Requirements (EIRs) and BIM Execution Plan which specify the BIM data requirements on a project. Currently, there is no automated way to validate these have been met when exchanging data.
 
-- **US4:** _As a **Consultant**, I want to** define the accuracy level of data/options** so that **other actors know to what degree to rely on the information**._ 
+- **US4:** _As a **Consultant**, I want to **define the accuracy level of data/options** so that **other actors know to what degree to rely on the information**._ 
 
 This reflects the Levels of Detail and Levels of Information in BIM projects. For instance, many objects could be labelled as placeholders at the early design stages. However, if this gets implemented, then we also need the ability to automatically validate that all placeholders have been replaced by the end of the project.
 
