@@ -37,6 +37,7 @@ _This includes quantities take off, object definitions, schedules and plans in s
 1. Create relevant planning activities.
 1. Export into a sub-plan and save the configuration in order to be able to re-apply.
 
+# Partner Requirements
 ## 3D Repo
 Technical requirements:
 * Files to be decomposed into object level components that define individual deltas across applications. Each change should be recorded and streamed to the server. There is the possibility that for a peer-to-peer implementation the local application would store all deltas in a sequence locally as a shadow copy (to be discussed) that can be synchronised to;
