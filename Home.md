@@ -74,9 +74,9 @@ This should help with invoicing (cash turns) and also having _As Installed Model
 
 - **US8.1:** _As a **User**, I want to **decide when I receive updates and when I synchronise with the master data** so that **I am in control of my workflow**._
 
-- **US8.2:** _As a **User **I want to **have the capacity to get a preview of the changes before synchronising** so that I **do not damage my working copy should be updated be not applicable**._
+- **US8.2:** _As a **User** I want to **have the capacity to get a preview of the changes before synchronising** so that I **do not damage my working copy, should the proposed update be not applicable**._
 
-- **US9.1:** As an Admin, I want to ensure Developers adhere to the standard so that all new software is being interoperable.
+- **US9.1:** As an **Admin**, I want to **ensure Developers adhere to the standard** so that **all new software is being interoperable**.
 
 - **US9.2:** _As a **Developer**, I want to **have good documentation** so that **it is easy to adhere to the standard and develop**._ 
 
@@ -85,7 +85,7 @@ This should help with invoicing (cash turns) and also having _As Installed Model
 #### Side Effects
 Results that are not necessarily functional requirements but would be the expected side effects of the project implementation.
 
-- The software connected to AEC Deltas should eventually have the ability to recalculate whatever analysis, design, planning, etc. it is doing automatically whenever a single change occurs to keep always up to date.
+- The software connected to AEC Deltas should eventually have the ability to recalculate whatever analysis, design, planning, etc. it is doing automatically/under the control of users, whenever a single change occurs and delta event is triggered to keep up to date as appropriate.
 
 # Partner Requirements
 ## 3D Repo
