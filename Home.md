@@ -48,13 +48,14 @@ This includes quantities take off, object definitions, schedules and plans in so
 
 ![planner-detailed](https://user-images.githubusercontent.com/3008807/56723264-86e17080-6740-11e9-8953-8472e6edaa7c.png)
 
-
 ### US1.2: Estimator 
 - _As an **Estimator**, I want to **create a model view on the design scope** so that I can **bring it into an estimation software and create a cost estimate**._
 
 ![estimator](https://user-images.githubusercontent.com/3008807/56723456-e63f8080-6740-11e9-9925-204496aaaa16.png)
 
 Software such as CostX and Ribi2.
+
+---
 
 ### US2.1: Design Coordinator/Project Manager
 
@@ -68,6 +69,7 @@ This user requirement effectively defines a design feedback loop whereby the mod
 
 ![design-coordinator](https://user-images.githubusercontent.com/3008807/56735843-8061f180-675e-11e9-8691-594ab21bb74f.png)
 
+---
 
 - **US3:** _As a **Design Coordinator/Project Manager**, I want to **define data compliance checks** so that **individual Consultants/Contractors can self-validate Deltas before sharing**._
 
