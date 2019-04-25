@@ -150,18 +150,6 @@ Results that are not necessarily functional requirements but would be the expect
 - The software connected to AEC Deltas should eventually have the ability to recalculate whatever analysis, design, planning, etc. it is doing automatically/under the control of users, whenever a single change occurs and a delta event is triggered to keep up to date as appropriate.
 
 # Partner Requirements
-## 3D Repo
-Technical requirements:
-* Files to be decomposed into object level components that define individual deltas across applications. Each change should be recorded and streamed to the server. There is the possibility that for a peer-to-peer implementation the local application would store all deltas in a sequence locally as a shadow copy (to be discussed) that can be synchronised to;
-* Individual changes (deltas) to be streamed one at a time in a sequence. This is to ensure synchronised delivery since the order matters, unlike the time when a change has occurred.
-* File-format independent delta definition that can support IFC but also any other data representation such as [BHoM](https://bhom.xyz/);
-* Two end-points to be able to synchronise over time to the latest state. The most difficult part will be the order of actions and the need to either implement locking or conflict resolution, see here: [3D Diff](https://3drepo.com/publications/3d-diff-an-interactive-approach-to-mesh-differencing-and-conflict-resolution-asia/)
-* End-to-end data encryption including at rest. This is the ensure that data is available only to those users that have the appropriate decryption key;
-* Scalability to large infrastructure projects. The proposed solution needs to be applicable equally to buildings as well as linear assets. After all, on the data model level, a highway is like a skyscraper, just sideways;
-* Ability to exchange either object definitions or triangulated meshes where required. 3D Repo provides some functionality to generate geometry on the fly from object definitions thanks to the [IFCOpenShell library](http://www.ifcopenshell.org/) but assuming authoring tools provide access to generated meshes, those should be a preferred way of retrieving data (due to computational overhead and time constraints);
-* Ability to identify the author of each change via cryptographic signature. Every delta should be attributable to an individual working on the project as an undeniable proof;
-* Permissions-based access control. Only users with the right access privileges are allowed to access data. The question is whether we should account for access to some but not all data such as federations of multiple disciplines, exclusion of sensitive information (eg CCTV models), etc;
-* Centralised mapping of fields/elements across different applications with in-built versioning. Each mapping API should be properly versioned and distributed to all parties form a centralised location so that new inputs can be tracked and audited.
 
 ## Rhomberg
 Defining scope of project:
@@ -262,18 +250,38 @@ Distributed architecture: The speckle server is stateless - all api calls are au
 
 > _Statements of services that the system should provide, how the system should react to particular inputs and how the system should behave in particular situation._
 
-
-- The System shall have the ability to pull only partial information from the source. I.e. quantities only, not the whole geometric BIM model;
-- Structure the model and subdivide according to contractual obligation;
-- Provide ability to split the model objects in new ways (i.e. a side of a building slab into individual floors);
-- Ability to share updates to the server without sharing with other actors until a permission to share project-wide is given.
+* Ability to share updates to the server without sharing with other actors until a permission to share project-wide is given.
+* Files to be decomposed into object level components that define individual deltas across applications. Each change should be recorded and streamed to the server. There is the possibility that for a peer-to-peer implementation the local application would store all deltas in a sequence locally as a shadow copy (to be discussed) that can be synchronised to;
+* Individual changes (deltas) to be streamed one at a time in a sequence. This is to ensure synchronised delivery since the order matters, unlike the time when a change has occurred.
+* End-to-end data encryption including at rest. This is the ensure that data is available only to those users that have the appropriate decryption key;
+* Ability to identify the author of each change via cryptographic signature. Every delta should be attributable to an individual working on the project as an undeniable proof;
+* Permissions-based access control. Only users with the right access privileges are allowed to access data. The question is whether we should account for access to some but not all data such as federations of multiple disciplines, exclusion of sensitive information (eg CCTV models), etc;
+* Centralised mapping of fields/elements across different applications with in-built versioning. Each mapping API should be properly versioned and distributed to all parties form a centralised location so that new inputs can be tracked and audited.
 
 ## Non-functional Requirements
 
 > _Constraints on the services or functions offered by the system such as timing constraints, constraints on the development process, standards, etc._
 
+* The system shall process a large BIM federation (i.e. a skyscraper with full architecture, structure and MEP) within 30 minutes. For instance, uploading such a model to 3D Repo will take 5 minutes when loading from Navisworks where the geometry is pre-defined versus 2 hours from direct file uploads where the geometry has to be generated on the fly.
+* Two end-points to be able to synchronise over time to the latest state. The most difficult part will be the order of actions and the need to either implement locking or conflict resolution, see here: [3D Diff](https://3drepo.com/publications/3d-diff-an-interactive-approach-to-mesh-differencing-and-conflict-resolution-asia/)
+
 ## Domain Requirements
 
 > _Requirements that come from the application domain of the system that reflect the characteristics of that domain_
 
+* The System shall have the ability to pull only partial information from the source. I.e. quantities only, not the whole geometric BIM model;
+* Structure the model and subdivide according to contractual obligation;
+* Provide ability to split the model objects in new ways (i.e. a side of a building slab into individual floors);
+* File-format independent delta definition that can support IFC but also any other data representation such as [BHoM](https://bhom.xyz/);
+* Scalability to large infrastructure projects. The proposed solution needs to be applicable equally to buildings as well as linear assets. After all, on the data model level, a highway is like a skyscraper, just sideways;
+* Ability to exchange either object definitions or triangulated meshes where required. 3D Repo provides some functionality to generate geometry on the fly from object definitions thanks to the [IFCOpenShell library](http://www.ifcopenshell.org/) but assuming authoring tools provide access to generated meshes, those should be a preferred way of retrieving data (due to computational overhead and time constraints);
+
 # Software Specification
+
+> _A detailed software description which can serve as a basis for a design or implementation._
+
+## Delta Container Specification (WP3)
+
+## REST API Specification (WP4)
+
+## Server Architecture (WP5)
