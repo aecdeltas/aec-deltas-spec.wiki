@@ -150,7 +150,7 @@ _As a **Software Developer**, I want to **have good documentation** so that **it
 
 ### US10: User 
 
-_As a **User**, I want to **have different branches/streams/options** so that **I can be in control of the architecture of data sharing** (e.g. in order to mirror to the scope of works on a project)._
+_As a **User**, I want to **have different branches/streams/options** so that **I can be in control of the architecture of data sharing** (e.g. in order to mirror the scope of works on a project)._
 
 ---
 
