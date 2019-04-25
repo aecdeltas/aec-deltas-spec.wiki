@@ -118,19 +118,41 @@ _As a **User**, I want to **set notifications trigger that is specific to me** s
 
 ---
 
-- **US7:** _As a **Field Operative**, I want to **update progress on site within the model** so that **the project can be controlled and monitored transparently by all other stakeholders/Users**._
+### US7: Field Operative 
+
+_As a **Field Operative**, I want to **update progress on site within the model** so that **the project can be controlled and monitored transparently by all other stakeholders/Users**._
+
+![field-operative](https://user-images.githubusercontent.com/3008807/56737711-eb152c00-6762-11e9-818c-429aeb941395.png)
 
 This should help with invoicing (cash turns) and also having _As Installed Model_ ready made.
 
-- **US8.1:** _As a **User**, I want to **decide when I receive updates and when I synchronise with the master data** so that **I am in control of my workflow**._
+---
 
-- **US8.2:** _As a **User** I want to **have the capacity to get a preview of the changes before synchronising** so that I **do not damage my working copy, should the proposed update not be applicable**._
+### US8.1: User 
 
-- **US9.1:** As an **Admin**, I want to **ensure Developers adhere to the standard** so that **all new software is being interoperable**.
+_As a **User**, I want to **decide when I receive updates and when I synchronise with the master data** so that **I am in control of my workflow**._
 
-- **US9.2:** _As a **Developer**, I want to **have good documentation** so that **it is easy to adhere to the standard and develop**._ 
+### US8.2: User
 
-- **US10:** _As a **User**, I want to **have different branches/streams/options** so that **I can be in control of the architecture of data sharing** (e.g. in order to mirror to the scope of works on a project)._
+_As a **User** I want to **have the capacity to get a preview of the changes before synchronising** so that I **do not damage my working copy, should the proposed update not be applicable**._
+
+---
+
+### US9.1: Admin
+
+As an **Admin**, I want to **ensure Developers adhere to the standard** so that **all new software is being interoperable**.
+
+### US9.2: Software Developer
+
+_As a **Software Developer**, I want to **have good documentation** so that **it is easy to adhere to the standard and develop**._ 
+
+---
+
+### US10: User 
+
+_As a **User**, I want to **have different branches/streams/options** so that **I can be in control of the architecture of data sharing** (e.g. in order to mirror to the scope of works on a project)._
+
+---
 
 #### Side Effects
 Results that are not necessarily functional requirements but would be the expected side effects of the project implementation.
