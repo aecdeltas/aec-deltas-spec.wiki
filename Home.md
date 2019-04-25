@@ -1,22 +1,12 @@
 # Software Requirements
-See http://www.inf.ed.ac.uk/teaching/courses/cs2/LectureNotes/CS2Ah/SoftEng/se02.pdf
+Based on: http://www.inf.ed.ac.uk/teaching/courses/cs2/LectureNotes/CS2Ah/SoftEng/se02.pdf
 
+> _Requirements are descriptions of the services that a software system must provide and the constraints under which it must operate. Requirements can range from high-level abstract statements of services or system constraints to detailed mathematical functional specifications_
 
-
-# System Requirements
-## Functional Requirements
-
-- The System shall have the ability to pull only partial information from the source. I.e. quantities only, not the whole geometric BIM model.
-- Structure the model and subdivide according to contractual obligation. 
-- Provide ability to split the model objects in new ways (ie a side of a building slab into individual floors);
-- Ability to share updates to the server without sharing with other actors until a permission to share project-wide is given.
-
-## Non-functional Requirements
-## Domain Requirements
-
-# Software Specification
 
 # User Requirements
+
+> _User requirements are defined using natural language, tables and diagrams._
 
 ## Actors
 1. Admin
@@ -28,7 +18,7 @@ See http://www.inf.ed.ac.uk/teaching/courses/cs2/LectureNotes/CS2Ah/SoftEng/se02
 ## User Stories
 
 
-As a **\<role\>**, I want **\<feature\>** so that **\<reason\>**.
+> _As a **\<role\>**, I want **\<feature\>** so that **\<reason\>**._
 
 
 
@@ -262,3 +252,28 @@ Distributed architecture: The speckle server is stateless - all api calls are au
   - [Rhino & Grasshopper](https://github.com/speckleworks/SpeckleRhino)
   - [Dynamo](https://github.com/speckleworks/SpeckleDynamo)
   - Revit, Unity, GSA, and others are WIP 
+
+
+
+# System Requirements
+> _A structured document setting out detailed descriptions of the system services written as a contract between client and contractor._
+
+## Functional Requirements
+
+> _Statements of services that the system should provide, how the system should react to particular inputs and how the system should behave in particular situation._
+
+
+- The System shall have the ability to pull only partial information from the source. I.e. quantities only, not the whole geometric BIM model;
+- Structure the model and subdivide according to contractual obligation;
+- Provide ability to split the model objects in new ways (i.e. a side of a building slab into individual floors);
+- Ability to share updates to the server without sharing with other actors until a permission to share project-wide is given.
+
+## Non-functional Requirements
+
+> _Constraints on the services or functions offered by the system such as timing constraints, constraints on the development process, standards, etc._
+
+## Domain Requirements
+
+> _Requirements that come from the application domain of the system that reflect the characteristics of that domain_
+
+# Software Specification
