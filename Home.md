@@ -51,6 +51,8 @@ This includes quantities take off, object definitions, schedules and plans in so
 ### US1.2: Estimator 
 - _As an **Estimator**, I want to **create a model view on the design scope** so that I can **bring it into an estimation software and create a cost estimate**._
 
+![estimator](https://user-images.githubusercontent.com/3008807/56723456-e63f8080-6740-11e9-9925-204496aaaa16.png)
+
 Software such as CostX and Ribi2.
 
 - **US2.1:** _As a **Design Coordinator/Project Manager**, I want to **collect and federate the latest BIM models** so that I can **assign design tasks/issues back to the individual Consultants/Contractors to resolve**._
