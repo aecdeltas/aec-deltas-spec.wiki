@@ -63,6 +63,8 @@ Software such as CostX and Ribi2.
 
 _As a **Design Coordinator/Project Manager**, I want to **collect and federate the latest BIM models** so that I can **assign design tasks/issues back to the individual Consultants/Contractors to resolve**._
 
+![information-manager](https://user-images.githubusercontent.com/3008807/56736686-b30ce980-6760-11e9-96a7-30e9ca159a7e.png)
+
 ### US2.2: Consultant/Contractor 
 
 _As a **Consultant/Contractor**, I want to **be told what issues to resolve** so that **I can improve my design and deliver a new iteration**._
@@ -86,8 +88,6 @@ Standard approach especially in the contractor world is to define Employers Info
 ### US4: Consultant
 
 _As a **Consultant**, I want to **define the accuracy/certainty/LOD of data/options** so that **other actors know to what degree to rely on the information**._ 
-
-![information-manager](https://user-images.githubusercontent.com/3008807/56736686-b30ce980-6760-11e9-96a7-30e9ca159a7e.png)
 
 This reflects the Levels of Detail and Levels of Information in BIM projects. For instance, many objects could be labelled as placeholders at the early design stages. However, if this gets implemented, then we also need the ability to automatically validate that all placeholders have been replaced by the end of the project.
 
