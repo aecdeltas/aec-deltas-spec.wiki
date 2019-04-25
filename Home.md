@@ -31,7 +31,7 @@ See http://www.inf.ed.ac.uk/teaching/courses/cs2/LectureNotes/CS2Ah/SoftEng/se02
 As a **\<role\>**, I want **\<feature\>** so that **\<reason\>**.
 
 
-### **US1.1:**
+### US1.1: Planner
 - _As a **Planner**, I want to **associate planning activities to design objects** so that I can **plan activities in planning software** (e.g. Tilos, Primavera P6, Bentley Synchro, Microsoft Project, etc.)._
 
 This includes quantities take off, object definitions, schedules and plans in software such as Tilos, Primavera P6, Synchro, etc. Ultimately, the user wants to see how model changes affect the activities.
@@ -44,7 +44,8 @@ This includes quantities take off, object definitions, schedules and plans in so
 ![planner](https://user-images.githubusercontent.com/3008807/56722740-96ac8500-673f-11e9-8542-9a5d734adf48.png)
 
 
-- **US1.2:** _As an **Estimator**, I want to **create a model view on the design scope** so that I can **bring it into an estimation software and create a cost estimate**._
+### US1.2: Estimator 
+- _As an **Estimator**, I want to **create a model view on the design scope** so that I can **bring it into an estimation software and create a cost estimate**._
 
 Software such as CostX and Ribi2.
 
