@@ -108,7 +108,13 @@ _As a **User**, I want to **have different view of the same data** so that I can
 
 ---
 
-- **US6:** _As a **User**, I want to **set notifications trigger that is specific to me** so that **I get only notified of the changes that I care of**._
+### US6: User
+
+_As a **User**, I want to **set notifications trigger that is specific to me** so that **I get only notified of the changes that I care of**._
+
+![modelling](https://user-images.githubusercontent.com/3008807/56737418-4b579e00-6762-11e9-8826-1b187315c17b.png)
+
+---
 
 - **US7:** _As a **Field Operative**, I want to **update progress on site within the model** so that **the project can be controlled and monitored transparently by all other stakeholders/Users**._
 
