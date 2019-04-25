@@ -122,6 +122,8 @@ This should help with invoicing (cash turns) and also having _As Installed Model
 
 _As a **User**, I want to **decide when I receive updates and when I synchronise with the master data** so that **I am in control of my workflow**._
 
+We need to ensure that the system is not synchronising everything all the time. For instance, if a user actively works on a design moving and creating objects, most other users would not want to get real-time updates whenever a the smallest change occurred. Thus, the user should have the ability to decide if to synchronise manually or receive maybe daily or weekly digest of the latest changes / playback.
+
 ### US8.2: User
 
 _As a **User** I want to **have the capacity to get a preview of the changes before synchronising** so that I **do not damage my working copy, should the proposed update not be applicable**._
@@ -142,21 +144,77 @@ _As a **Software Developer**, I want to **have good documentation** so that **it
 
 _As a **User**, I want to **have different branches/streams/options** so that **I can be in control of the architecture of data sharing** (e.g. in order to mirror the scope of works on a project)._
 
+# System Requirements
+> _A structured document setting out detailed descriptions of the system services written as a contract between client and contractor._
+
+## Functional Requirements
+
+> _Statements of services that the system should provide, how the system should react to particular inputs and how the system should behave in particular situation._
+
+**3D Repo**
+
+* Ability to share updates to the server without sharing with other actors until a permission to share project-wide is given.
+* Files to be decomposed into object level components that define individual deltas across applications. Each change should be recorded and streamed to the server. There is the possibility that for a peer-to-peer implementation the local application would store all deltas in a sequence locally as a shadow copy (to be discussed) that can be synchronised to;
+* Individual changes (deltas) to be streamed one at a time in a sequence. This is to ensure synchronised delivery since the order matters, unlike the time when a change has occurred.
+* End-to-end data encryption including at rest. This is the ensure that data is available only to those users that have the appropriate decryption key;
+* Ability to identify the author of each change via cryptographic signature. Every delta should be attributable to an individual working on the project as an undeniable proof;
+* Permissions-based access control. Only users with the right access privileges are allowed to access data. The question is whether we should account for access to some but not all data such as federations of multiple disciplines, exclusion of sensitive information (eg CCTV models), etc;
+* Centralised mapping of fields/elements across different applications with in-built versioning. Each mapping API should be properly versioned and distributed to all parties form a centralised location so that new inputs can be tracked and audited.
+
 ---
 
-#### Side Effects
-Results that are not necessarily functional requirements but would be the expected side effects of the project implementation.
+**HOK**
 
-- The software connected to AEC Deltas should eventually have the ability to recalculate whatever analysis, design, planning, etc. it is doing automatically/under the control of users, whenever a single change occurs and a delta event is triggered to keep up to date as appropriate.
+* The format to support versioning or not?
+* Random access, read parts of the dataset (jump to a specific location or just the latest updates);
+* A file (local) representation and a server-side representation;
+* USD file with a random access, is it useful? Works well for huge datasets. See https://graphics.pixar.com/usd/docs/Usdz-File-Format-Specification.html
 
-# Partner Requirements
+See also: https://www.nic.org.uk/wp-content/uploads/Data-for-the-Public-Good-NIC-Report.pdf
 
-## Rhomberg
+---
+
+**BuroHappold**
+
+* Any new adapter interface/protocol will need to provide both server/client and also server-less behaviour as required by the end user. Requires replicated architecture of the server for when off-line (queuing of CRUD/IO operations to then be pushed when back online);
+* Object History is recorded;
+* Infrastructure to enable (and not preclude) full version control must also be possible;
+* Object level diffing (reduction of payload) combined with Object property level comparisons the combination of which allows the potential for efficient comparisons/diffing with inclusion of tolerances also; 
+    * data format for protocol should be flexible and allow completely schema-less data - minimal requirements on header/diff for each data packet to be a technical implementation requirement and thus no such formatting requirements should be imposed as a bare minimum for the end user;
+* However in addition - possibility that conforming to a defined schema will enable further capability of system (i.e. extraction of a geometry property(s) or predefined metadata schema?!);
+* The format for diffing/comparison maybe dependent on the data type? See above;
+* objective to minimise payload on each push;
+    * store snapshots vs diffs vs actions of user;
+* Following the latter of the above - storing actions of user, combined with data source etc. to enable "Data flow tracking/query/viz";
+
+## Non-functional Requirements
+
+> _Constraints on the services or functions offered by the system such as timing constraints, constraints on the development process, standards, etc._
+
+* The system shall process a large BIM federation (i.e. a skyscraper with full architecture, structure and MEP) within 30 minutes. For instance, uploading such a model to 3D Repo will take 5 minutes when loading from Navisworks where the geometry is pre-defined versus 2 hours from direct file uploads where the geometry has to be generated on the fly.
+* Two end-points to be able to synchronise over time to the latest state. The most difficult part will be the order of actions and the need to either implement locking or conflict resolution, see here: [3D Diff](https://3drepo.com/publications/3d-diff-an-interactive-approach-to-mesh-differencing-and-conflict-resolution-asia/)
+
+## Domain Requirements
+
+> _Requirements that come from the application domain of the system that reflect the characteristics of that domain_
+
+**3D Repo**
+
+* The System shall have the ability to pull only partial information from the source. I.e. quantities only, not the whole geometric BIM model;
+* Structure the model and subdivide according to contractual obligation;
+* Provide ability to split the model objects in new ways (i.e. a side of a building slab into individual floors);
+* File-format independent delta definition that can support IFC but also any other data representation such as [BHoM](https://bhom.xyz/);
+* Scalability to large infrastructure projects. The proposed solution needs to be applicable equally to buildings as well as linear assets. After all, on the data model level, a highway is like a skyscraper, just sideways;
+* Ability to exchange either object definitions or triangulated meshes where required. 3D Repo provides some functionality to generate geometry on the fly from object definitions thanks to the [IFCOpenShell library](http://www.ifcopenshell.org/) but assuming authoring tools provide access to generated meshes, those should be a preferred way of retrieving data (due to computational overhead and time constraints);
+---
+
+**Rhomberg**
+
 Defining scope of project:
 * Horizontal asset delivery (design & construction phase) as per RSRG work in Rail: traditional or Slabtrack - design information
 * Focus on new build, with lesser priorities on the "Operate phase"; De- prioritise Re-furbish; these will be dealt in the Project evaluation
 * Must include pre-construction and construction workflows, including the simulation of construction
-processed:
+processes.
 
 Process and data needs will be detailed as part of the WP2 in M2 and M3:
 * Designing to tender level & planning approval (Grip stage 3 to 4)
@@ -164,49 +222,41 @@ Process and data needs will be detailed as part of the WP2 in M2 and M3:
 * Enabling grip 5 information into Grip 3 stage - design for fabrication / early contractor involvement
 * Quantifying of material quantities, temporary works, and labour content during GRIP stages 2 to 6 by enabling data exchange between design tools and estimation tools (Bentley and Autodesk to CostX, Tylos and Rib)
 * Planning of timescales, site access, material flows during GRIP stage 4, 5, 6 by enabling information exchange between desing tools and planning tools (Bentley and Autodesk to Synchro and Tylos)
-* Linking of tool outputs to dashboarding and visualisation tools to present / optioneer outcomes at global KPI level
+* Linking of tool outputs to dashboarding and visualisation tools to present / optioneering outcomes at global KPI level
 
 See https://www.transwilts.org/images/pdf/Guide_to_Rail_Investment_Process-1.pdf for GRIP stages definition
 
-## HOK
-* The format to support versioning or not?
-* Random access, read parts of the dataset (jump to a specific location or just the latest updates)
-* A file (local) representation and a server-side representation
-* USD file with a random access, is it useful? Works well for huge datasets. See https://graphics.pixar.com/usd/docs/Usdz-File-Format-Specification.html
+---
+
+**HOK**
+
 * Revit, Archicad, SketchUp, Rhino, CityEngine. Low priority: Tekla, Catia, 3ds Max, Blender
 
-See also: https://www.nic.org.uk/wp-content/uploads/Data-for-the-Public-Good-NIC-Report.pdf
+---
+
+**BuroHappold**
+
+* User is in control to work locally or push to server for remote access;
+
+### Side Effects
+Results that are not necessarily functional requirements but would be the expected side effects of the project implementation.
+
+- The software connected to AEC Deltas should eventually have the ability to recalculate whatever analysis, design, planning, etc. it is doing automatically/under the control of users, whenever a single change occurs and a delta event is triggered to keep up to date as appropriate.
 
 
-## BuroHappold 
-Technical Requirements:
+# Software Specification
 
-* Any new adapter interface/protocol will need to provide both server/client and also server-less behavior as required by end user.
-Requires replicated architecture of the server for when off-line (queuing of CRUD/IO operations to then be pushed when back online);
-* user is in control to work locally or push to server for remote access;
-* Object History is recorded;
-* Infrastructure to enable (and not preclude) full version control must also be possible
-* Object level diffing (reduction of payload);
-* combined with Object property level comparisons;
-    * the combination of which allows the potential for efficient comparisons/diffing with inclusion of tolerances also; 
-* data format for protocol should be flexible and allow completely schema-less data - minimal requirements on header/diff for each data packet to be a technical implementation requirement and thus no such formatting requirements should be imposed as a bare minimum for the end user;
-* However in addition - possibility that conforming to a defined schema will enable further capability of system (i.e. extraction of a geometry property(s) or predefined metadata schema?!);
-* The format for diffing/comparison maybe dependent on the data type? See above;
-* objective to minimise payload on each push;
-    * store snapshots vs diffs vs actions of user;
-* Following the latter of the above - storing actions of user, combined with data source etc. to enable "Data flow tracking/query/viz";
-
-## UCL
+> _A detailed software description which can serve as a basis for a design or implementation._
 
 As a knowledge provider partner, UCL puts forward the following that can serve as a base/prior work for the future development of the user requirements above & those mentioned in the grant work packages. The below are not "user requirements" per se, but more "technical requirements/background" based on the [speckle platform](http://github.com/speckleworks) which was previously developed as part of UCL within an H2020 grant. 
 
-### On WP3 (Delta Container Specification)
+## Delta Container Specification (WP3)
 - Authorship: the speckle server implements a [discretionary access control](https://en.wikipedia.org/wiki/Discretionary_access_control) layer that assigns an owner to each created resource (object, object collection, etc.). This is implemented via the speckle's api authentication mechanism. 
 - Encryption (SSL) is usually handled by the proxy server using standard `letsencrypt` certificates (and is not part of the implementation) 
 - Encryption at rest is usually handled by the database (mnogodb) deployment (and is not part of the implementation). See the [following documentation](https://docs.mongodb.com/manual/core/security-encryption-at-rest/).
 - Regarding container specification: see below.
 
-### On WP4 (REST API specification): 
+## REST API Specification (WP4)
 
 Speckle already has an api contract written in OpenApi v3, coupled with generated documentation of the endpoints. 
 - CRUD definitions: 
@@ -217,7 +267,8 @@ Delta updates and diffing is currently managed at the client level and operate o
 
 Nevertheless, it is important to note that various client (CAD software) implementations will require different types of diffing to occur based, hence we recommend not implementing these behaviours server-side beyond a common-sense approach. 
 
-### On WP5 (server architecture)
+
+## Server Architecture (WP5)
 
 Publisher-subscriber design:
 - The speckle server exposes both the REST API mentioned above, as well as a WS server
@@ -240,48 +291,3 @@ Distributed architecture: The speckle server is stateless - all api calls are au
   - [Rhino & Grasshopper](https://github.com/speckleworks/SpeckleRhino)
   - [Dynamo](https://github.com/speckleworks/SpeckleDynamo)
   - Revit, Unity, GSA, and others are WIP 
-
-
-
-# System Requirements
-> _A structured document setting out detailed descriptions of the system services written as a contract between client and contractor._
-
-## Functional Requirements
-
-> _Statements of services that the system should provide, how the system should react to particular inputs and how the system should behave in particular situation._
-
-* Ability to share updates to the server without sharing with other actors until a permission to share project-wide is given.
-* Files to be decomposed into object level components that define individual deltas across applications. Each change should be recorded and streamed to the server. There is the possibility that for a peer-to-peer implementation the local application would store all deltas in a sequence locally as a shadow copy (to be discussed) that can be synchronised to;
-* Individual changes (deltas) to be streamed one at a time in a sequence. This is to ensure synchronised delivery since the order matters, unlike the time when a change has occurred.
-* End-to-end data encryption including at rest. This is the ensure that data is available only to those users that have the appropriate decryption key;
-* Ability to identify the author of each change via cryptographic signature. Every delta should be attributable to an individual working on the project as an undeniable proof;
-* Permissions-based access control. Only users with the right access privileges are allowed to access data. The question is whether we should account for access to some but not all data such as federations of multiple disciplines, exclusion of sensitive information (eg CCTV models), etc;
-* Centralised mapping of fields/elements across different applications with in-built versioning. Each mapping API should be properly versioned and distributed to all parties form a centralised location so that new inputs can be tracked and audited.
-
-## Non-functional Requirements
-
-> _Constraints on the services or functions offered by the system such as timing constraints, constraints on the development process, standards, etc._
-
-* The system shall process a large BIM federation (i.e. a skyscraper with full architecture, structure and MEP) within 30 minutes. For instance, uploading such a model to 3D Repo will take 5 minutes when loading from Navisworks where the geometry is pre-defined versus 2 hours from direct file uploads where the geometry has to be generated on the fly.
-* Two end-points to be able to synchronise over time to the latest state. The most difficult part will be the order of actions and the need to either implement locking or conflict resolution, see here: [3D Diff](https://3drepo.com/publications/3d-diff-an-interactive-approach-to-mesh-differencing-and-conflict-resolution-asia/)
-
-## Domain Requirements
-
-> _Requirements that come from the application domain of the system that reflect the characteristics of that domain_
-
-* The System shall have the ability to pull only partial information from the source. I.e. quantities only, not the whole geometric BIM model;
-* Structure the model and subdivide according to contractual obligation;
-* Provide ability to split the model objects in new ways (i.e. a side of a building slab into individual floors);
-* File-format independent delta definition that can support IFC but also any other data representation such as [BHoM](https://bhom.xyz/);
-* Scalability to large infrastructure projects. The proposed solution needs to be applicable equally to buildings as well as linear assets. After all, on the data model level, a highway is like a skyscraper, just sideways;
-* Ability to exchange either object definitions or triangulated meshes where required. 3D Repo provides some functionality to generate geometry on the fly from object definitions thanks to the [IFCOpenShell library](http://www.ifcopenshell.org/) but assuming authoring tools provide access to generated meshes, those should be a preferred way of retrieving data (due to computational overhead and time constraints);
-
-# Software Specification
-
-> _A detailed software description which can serve as a basis for a design or implementation._
-
-## Delta Container Specification (WP3)
-
-## REST API Specification (WP4)
-
-## Server Architecture (WP5)
