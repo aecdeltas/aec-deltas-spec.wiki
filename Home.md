@@ -34,7 +34,7 @@ As a **\<role\>**, I want **\<feature\>** so that **\<reason\>**.
 
 ### US1.1: Planner
 
-- _As a **Planner**, I want to **associate planning activities to design objects** so that I can **plan activities in planning software** (e.g. Tilos, Primavera P6, Bentley Synchro, Microsoft Project, etc.)._
+_As a **Planner**, I want to **associate planning activities to design objects** so that I can **plan activities in planning software** (e.g. Tilos, Primavera P6, Bentley Synchro, Microsoft Project, etc.)._
 
 ![planner](https://user-images.githubusercontent.com/3008807/56722740-96ac8500-673f-11e9-8542-9a5d734adf48.png)
 
@@ -49,11 +49,13 @@ This includes quantities take off, object definitions, schedules and plans in so
 ![planner-detailed](https://user-images.githubusercontent.com/3008807/56723264-86e17080-6740-11e9-8953-8472e6edaa7c.png)
 
 ### US1.2: Estimator 
-- _As an **Estimator**, I want to **create a model view on the design scope** so that I can **bring it into an estimation software and create a cost estimate**._
+_As an **Estimator**, I want to **create a model view on the design scope** so that I can **bring it into an estimation software and create a cost estimate**._
 
 ![estimator](https://user-images.githubusercontent.com/3008807/56723456-e63f8080-6740-11e9-9925-204496aaaa16.png)
 
 Software such as CostX and Ribi2.
+
+![costing](https://user-images.githubusercontent.com/3008807/56737642-c456f580-6762-11e9-82fe-bda37c8d04d0.png)
 
 ---
 
