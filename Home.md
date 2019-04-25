@@ -71,13 +71,25 @@ This user requirement effectively defines a design feedback loop whereby the mod
 
 ---
 
-- **US3:** _As a **Design Coordinator/Project Manager**, I want to **define data compliance checks** so that **individual Consultants/Contractors can self-validate Deltas before sharing**._
+### US3: Design Coordinator/Project Manager
+
+_As a **Design Coordinator/Project Manager**, I want to **define data compliance checks** so that **individual Consultants/Contractors can self-validate Deltas before sharing**._
+
+![validation](https://user-images.githubusercontent.com/3008807/56736511-3c6fec00-6760-11e9-8821-a3b421637022.png)
 
 Standard approach especially in the contractor world is to define Employers Information Requirements (EIRs) and BIM Execution Plan which specify the BIM data requirements on a project. Currently, there is no automated way to validate these have been met when exchanging data.
 
-- **US4:** _As a **Consultant**, I want to **define the accuracy/certainty/LOD of data/options** so that **other actors know to what degree to rely on the information**._ 
+---
+
+### US4: Consultant
+
+_As a **Consultant**, I want to **define the accuracy/certainty/LOD of data/options** so that **other actors know to what degree to rely on the information**._ 
+
+![information-manager](https://user-images.githubusercontent.com/3008807/56736686-b30ce980-6760-11e9-96a7-30e9ca159a7e.png)
 
 This reflects the Levels of Detail and Levels of Information in BIM projects. For instance, many objects could be labelled as placeholders at the early design stages. However, if this gets implemented, then we also need the ability to automatically validate that all placeholders have been replaced by the end of the project.
+
+---
 
 - **US5.1:** _As a **Consultant**, I want to **have multiple representations of the same object** so that **I can run different analysis for different purposes**._
 
