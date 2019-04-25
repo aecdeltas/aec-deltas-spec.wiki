@@ -91,12 +91,22 @@ This reflects the Levels of Detail and Levels of Information in BIM projects. Fo
 
 ---
 
-- **US5.1:** _As a **Consultant**, I want to **have multiple representations of the same object** so that **I can run different analysis for different purposes**._
+### US5.1: Consultant
+
+_As a **Consultant**, I want to **have multiple representations of the same object** so that **I can run different analysis for different purposes**._
+
+![conception-stages](https://user-images.githubusercontent.com/3008807/56736839-172fad80-6761-11e9-9a3e-6799a38edf01.png)
 
 It is important that the system records the relationships between the objects, be it siblings or parent-child rels.
 Often there would be different representations of the same object for different purposes. A steel beam in architecture would be represented differently to a structural analysis calculation for lateral stress vs top load, etc.
 
-- **US5.2:** _As a **User**, I want to **have different view of the same data** so that I can **concentrate only what is important to me at any given time**._
+### US5.2: User 
+
+_As a **User**, I want to **have different view of the same data** so that I can **concentrate only what is important to me at any given time**._
+
+![multi-modelling](https://user-images.githubusercontent.com/3008807/56737169-b8b6ff00-6761-11e9-8c62-0cab20c6c921.png)
+
+---
 
 - **US6:** _As a **User**, I want to **set notifications trigger that is specific to me** so that **I get only notified of the changes that I care of**._
 
