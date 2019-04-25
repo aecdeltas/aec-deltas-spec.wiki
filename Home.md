@@ -31,6 +31,7 @@ See http://www.inf.ed.ac.uk/teaching/courses/cs2/LectureNotes/CS2Ah/SoftEng/se02
 As a **\<role\>**, I want **\<feature\>** so that **\<reason\>**.
 
 
+
 ### US1.1: Planner
 
 - _As a **Planner**, I want to **associate planning activities to design objects** so that I can **plan activities in planning software** (e.g. Tilos, Primavera P6, Bentley Synchro, Microsoft Project, etc.)._
@@ -55,13 +56,18 @@ This includes quantities take off, object definitions, schedules and plans in so
 
 Software such as CostX and Ribi2.
 
-- **US2.1:** _As a **Design Coordinator/Project Manager**, I want to **collect and federate the latest BIM models** so that I can **assign design tasks/issues back to the individual Consultants/Contractors to resolve**._
+### US2.1: Design Coordinator/Project Manager
 
+_As a **Design Coordinator/Project Manager**, I want to **collect and federate the latest BIM models** so that I can **assign design tasks/issues back to the individual Consultants/Contractors to resolve**._
 
+### US2.2: Consultant/Contractor 
 
-- **US2.2:** _As a **Consultant/Contractors**, I want to **be told what issues to resolve** so that **I can improve my design and deliver a new iteration**._
+_As a **Consultant/Contractor**, I want to **be told what issues to resolve** so that **I can improve my design and deliver a new iteration**._
 
-This user requirement effectively defines a design feedback loop whereby the models are regularly updated and federated in systems like 3D Repo where the issues are collected and passed back onto the Consultants/Contractors to resolve and then the whole process is reiterated.
+This user requirement effectively defines a design feedback loop whereby the models are regularly updated and federated in systems like 3D Repo. There, the issues are collected and passed back onto the Consultants/Contractors to resolve and then the whole process is reiterated.
+
+![design-coordinator](https://user-images.githubusercontent.com/3008807/56735843-8061f180-675e-11e9-8691-594ab21bb74f.png)
+
 
 - **US3:** _As a **Design Coordinator/Project Manager**, I want to **define data compliance checks** so that **individual Consultants/Contractors can self-validate Deltas before sharing**._
 
