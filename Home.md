@@ -309,11 +309,14 @@ Depending on the data type. The scale at which a meaningful Delta/Change can, or
 
 List of data sets and test cases:
 
-1. Raw data, e.g. csv, .txt  primative data
+1. Raw data, e.g. csv, .txt , unstructured primative data
+1. Custom schemas, JSON
 1. Geometry formats 
 1. IFC
 1. Analysis model representations (e.g. Structural FEM, CFD model, Thermal Environmental models)
-1. Multidisciplinary BIM models 
+1. Multidisciplinary BIM models - building scale
+1. Multidisciplinary GIS models - infrastructure scale
+1. Fabrication model representation
 
 
 A deliberate (and possible separate) consideration will need to be made for __"large"__ data sets. Test sets to consider:
