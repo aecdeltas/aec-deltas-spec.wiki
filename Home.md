@@ -292,3 +292,32 @@ Distributed architecture: The speckle server is stateless - all api calls are au
   - [Rhino & Grasshopper](https://github.com/speckleworks/SpeckleRhino)
   - [Dynamo](https://github.com/speckleworks/SpeckleDynamo)
   - Revit, Unity, GSA, and others are WIP 
+
+
+
+
+# Test Cases Specification 
+
+As identified in the User Story definitions above, the AECDelta specifications will need to be designed to be compatible, support or facilitate a wide range of data sets, model formats and types of information. 
+
+As a high level specification - data types ranging from schema-less raw data, through well defined proprietary formats, to API exposed object models - are required.
+
+Depending on the data type. The scale at which a meaningful Delta/Change can, or is appropriate to, be detected will vary. For instance 
+- Unstructured - file or entire stream level deltas may be possible
+- Structured - object level deltas may be possible
+
+
+List of data sets and test cases:
+
+1. Raw data, e.g. csv, .txt  primative data
+1. Geometry formats 
+1. IFC
+1. Analysis model representations (e.g. Structural FEM, CFD model, Thermal Environmental models)
+1. Multidisciplinary BIM models 
+
+
+A deliberate (and possible separate) consideration will need to be made for __"large"__ data sets. Test sets to consider:
+
+
+1. Point Cloud from laser scan  
+1. Bulk simulation results
