@@ -322,5 +322,5 @@ List of data sets and test cases:
 A deliberate (and possible separate) consideration will need to be made for __"large"__ data sets. Test sets to consider:
 
 
-1. Point Cloud from laser scan  
-1. Bulk simulation results
+I. Point Cloud from laser scan  
+II. Bulk simulation results
