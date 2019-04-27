@@ -307,7 +307,7 @@ Depending on the data type. The scale at which a meaningful Delta/Change can, or
 - Structured - object level deltas may be possible
 
 
-List of data sets and test cases:
+List of potential data sets and test cases:
 
 1. Raw data, e.g. csv, .txt , unstructured primative data
 1. Custom schemas, JSON
