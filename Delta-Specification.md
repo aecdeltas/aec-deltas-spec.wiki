@@ -1,0 +1,3 @@
+- Objects are always immutable
+- A single object is the smallest unit of change
+- Any change (even if a single parameter) on an object means a change and thus a new object with a new ID/hash needs to be created
