@@ -1,8 +1,13 @@
+# Delta Specification
+
 - Objects are always immutable
 - A single object is the smallest unit of change
 - Any change (even if a single parameter) on an object means a change and thus a new object with a new ID/hash needs to be created
 
 Diffing is required at two levels:
-- Level 0: stream-level diffing of multiple objects
-- Level 1: object-level diffing of immutable objects
-- Level 2: property-level diffing of individual line-by-line properties
+- Level 1: Collection/object-level diffing - input are two collections and the result is a list of changed objects
+- Level 2: Property-level (i.e. metadata, vertices, etc) diffing of individual line-by-line properties
+
+Object level diffing only, objects are being exchanged and it is application-specific problem of what happens with this information at the client side.
+
+Source application is the one responsible for notifying what the deltas/changes are.
