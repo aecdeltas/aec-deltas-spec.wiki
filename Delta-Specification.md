@@ -11,3 +11,9 @@ Diffing is required at two levels:
 Object level diffing only, objects are being exchanged and it is application-specific problem of what happens with this information at the client side.
 
 Source application is the one responsible for notifying what the deltas/changes are.
+
+Delta object:
+- Author - string
+- Timestamp
+- Payload
+- Signed by private key of the author
