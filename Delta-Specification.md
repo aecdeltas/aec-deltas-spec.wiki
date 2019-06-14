@@ -17,3 +17,28 @@ Delta object:
 - Timestamp
 - Payload
 - Signed by private key of the author
+
+
+delta = {
+  "project_id" = id
+  "created" = [ [ mesh, *material/colour, *metadata], [ mesh, *material/colour, *metadata], [ mesh, *material/colour, *metadata],... ],
+   "deleted" = [ hash1, hash2, hash3...],
+   "updated" = [ [ mesh, *material/colour, *metadata], [ mesh, *material/colour, *metadata], [ mesh, *material/colour, *metadata]]
+   "version" = [ from id, to id] // diff against which revisions
+   "timestamp" = 
+   "signature" = 
+}
+
+
+Flow: 
+1) Check the status of the latest revision on the receiving application
+  Reply revision id:
+     Option 1: you recognise the ID, and calculate the diff
+     Option 2: you do not recognise the ID, ask for all the revision IDs
+     Option 2.1: there is overlap and you calculate the diff to send over
+     Option 2.2: there is no overlap, ask for all the object IDs of your latest revision, then calculate the diff
+2) Calculate the diff
+3) Send the diff
+
+a = [ mesh, *material/colour, *metadata]
+
