@@ -21,12 +21,13 @@ Delta object:
 
 delta = {
   "project_id" = id
-  "created" = [ [ mesh, *material/colour, *metadata], [ mesh, *material/colour, *metadata], [ mesh, *material/colour, *metadata],... ],
+  "created" = [ [ mesh, *material/colour, *metadata, <authoring tool>], [ mesh, *material/colour, *metadata], [ mesh, *material/colour, *metadata],... ],
    "deleted" = [ hash1, hash2, hash3...],
    "updated" = [ [ mesh, *material/colour, *metadata], [ mesh, *material/colour, *metadata], [ mesh, *material/colour, *metadata]]
    "version" = [ from id, to id] // diff against which revisions
    "timestamp" = 
    "signature" = 
+   "sender" = <string> (BHoM,3D Repo, Speckle,...)
 }
 
 
