@@ -1,4 +1,4 @@
-**Delta Object**
+**Delta Object** as defined [here](https://github.com/aecdeltas/aec-deltas-spec/wiki/Delta-Specification)
 ```
 delta = {
   "project_id": id
