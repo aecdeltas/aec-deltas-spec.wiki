@@ -1,38 +1,54 @@
-**Delta Object** as defined [here](https://github.com/aecdeltas/aec-deltas-spec/wiki/Delta-Specification)
+### Speckle Diff Endpoint
+
+Diffing in speckle operates at an object collection level (speckle stream). 
+
+**OpenAPI specification**: [link](https://speckleworks.github.io/SpeckleSpecs/#streamdiff) ([source](https://github.com/speckleworks/SpeckleSpecs/blob/master/paths/streams/%7BstreamId%7D_diff_%7BotherStreamId%7D.yaml))
+
+Anatomy: 
 ```
-delta = {
-  "project_id": id
-  "created": [ [ mesh, *material/colour, *metadata, <authoring tool>], [ mesh, *material/colour, *metadata], [ mesh, *material/colour, *metadata],... ],
-   "deleted": [ hash1, hash2, hash3...],
-   "updated":
-   "version": [ from id, to id] // diff against which revisions
-   "timestamp": 
-   "signature": 
-   "sender": <string> (BHoM,3D Repo, Speckle,...)
+https://hestia.speckle.works/api/streams/{streamId_A}/diff/{streamId_B})
+                                             ^              ^
+                                             |              |
+                                         "Revision 4"   "Revision 2"
+                                         eq. "inA"      eq. "inB"    
+```
+
+It produces [this response](https://hestia.speckle.works/api/streams/ZcLOC798N/diff/aIDIxSoWR):
+
+```js
+{
+    "success": true,
+    "objects": {
+        "common": [
+            "5d2e090831e15e1c74db6be0", // objectIds
+            "5d2e090831e15e1c74db6be1"
+        ],
+        "inA": [
+            "5d2e091b5586481bfb9cdbfa", // objectIds
+            "5b058bcd49b3520b9a4701ba",
+            // ...
+        ],
+        "inB": [
+            "5d2e090831e15e1c74db6bdf", // objectIds
+            "5d2e090831e15e1c74db6be2"
+        ]
+    },
+    // ...
 }
 ```
----
-**Speckle Stream** as defined [here](https://speckleworks.github.io/SpeckleSpecs/#tocsspecklestream)
 
-* The screenshot below is the result of the API request:<br />
-`https://hestia.speckle.works/api/streams/ZcLOC798N/diff/aIDIxSoWR`
+Equivalences with the current delta spec:
 
-![](https://github.com/aecdeltas/aec-deltas-spec/blob/master/SpeckleDiff.PNG)
-
-* In Speckle, a project "knows" what streams it contains but not a stream does not have a `project_id`
-
-```
-SpeckleStream = {
-   "project_id":
-   "created": inB
-   "deleted": inA
-   "updated": common
-   "version": https://hestia.speckle.works/api/streams/ZcLOC798N/diff/aIDIxSoWR
-   "createdAt": "YYYY-MM-DDTHH:mm:ss.sssZ"
-   "updatedAt": "YYYY-MM-DDTHH:mm:ss.sssZ"
-   "_id": <guid> (signature)
-   "provenance": <string> (BHoM,3D Repo, Speckle,...)
-   "applicationId": <guid>
+```js
+{
+   "project_id": n/a,
+   "created": inB,
+   "deleted": inA,
+   "updated": common,
+   "version": {
+     from: streamId_A,
+     to: streamId_B
+   },
 }
 ```
 
