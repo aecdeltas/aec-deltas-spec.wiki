@@ -19,6 +19,7 @@ delta = {
 
 ![](https://github.com/aecdeltas/aec-deltas-spec/blob/master/SpeckleDiff.PNG)
 
+* In Speckle, a project "knows" what streams it contains but not a stream does not have a project_id
 
 ```
 SpeckleStream = {
@@ -35,5 +36,5 @@ SpeckleStream = {
 }
 ```
 
-* In Speckle, a project "knows" what streams it contains but not a stream does not have a project_id
+
 
