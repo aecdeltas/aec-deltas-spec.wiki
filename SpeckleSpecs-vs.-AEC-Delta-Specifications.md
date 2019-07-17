@@ -12,7 +12,7 @@ delta = {
 }
 ```
 ---
-**Speckle Stream**
+**Speckle Stream** as defined [here](https://speckleworks.github.io/SpeckleSpecs/#tocsspecklestream)
 
 * The screenshot below is the result of the API request:<br />
 `https://hestia.speckle.works/api/streams/ZcLOC798N/diff/aIDIxSoWR`
