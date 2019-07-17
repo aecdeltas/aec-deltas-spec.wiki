@@ -1,3 +1,4 @@
+**Delta Object**
 ```
 delta = {
   "project_id": id
@@ -10,7 +11,8 @@ delta = {
    "sender": <string> (BHoM,3D Repo, Speckle,...)
 }
 ```
-
+---
+**Speckle Stream**
 ```
 SpeckleStream = {
    "project_id":
