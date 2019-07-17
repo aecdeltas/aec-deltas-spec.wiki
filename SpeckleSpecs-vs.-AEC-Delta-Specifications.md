@@ -24,8 +24,8 @@ delta = {
 ```
 SpeckleStream = {
    "project_id":
-   "created": inB,
-   "deleted": inA,
+   "created": inB
+   "deleted": inA
    "updated": common
    "version": https://hestia.speckle.works/api/streams/ZcLOC798N/diff/aIDIxSoWR
    "createdAt": "YYYY-MM-DDTHH:mm:ss.sssZ"
