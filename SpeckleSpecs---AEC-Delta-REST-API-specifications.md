@@ -3,7 +3,7 @@ delta = {
   "project_id": id
   "created": [ [ mesh, *material/colour, *metadata, <authoring tool>], [ mesh, *material/colour, *metadata], [ mesh, *material/colour, *metadata],... ],
    "deleted": [ hash1, hash2, hash3...],
-   "updated": [ [ mesh, *material/colour, *metadata], [ mesh, *material/colour, *metadata], [ mesh, *material/colour, *metadata]]
+   "updated":
    "version": [ from id, to id] // diff against which revisions
    "timestamp": 
    "signature": 
@@ -13,16 +13,23 @@ delta = {
 
 ```
 SpeckleStream = {
-  "project_id": id
-  "created": [ [ mesh, *material/colour, *metadata, <authoring tool>], [ mesh, *material/colour, *metadata], [ mesh, *material/colour, *metadata],... ],
-   "deleted": [ hash1, hash2, hash3...],
-   "updated": [ [ mesh, *material/colour, *metadata], [ mesh, *material/colour, *metadata], [ mesh, *material/colour, *metadata]]
-   "version": https://hestia.speckle.works/api/streams/ZcLOC798N/**diff**/aIDIxSoWR
-![](https://github.com/aecdeltas/aec-deltas-spec/blob/master/SpeckleDiff.PNG)
-   "timestamp": 
-   "signature": 
-   "sender": <string> (BHoM,3D Repo, Speckle,...)
-}
+   "project_id":
+```
+In speckle a project knows what streams and objects it contains but not the opposit
+```
+   "created": inB,
+   "deleted": inA,
+   "updated": common
+   "version": https://hestia.speckle.works/api/streams/ZcLOC798N/diff/aIDIxSoWR
 ```
 ![](https://github.com/aecdeltas/aec-deltas-spec/blob/master/SpeckleDiff.PNG)
+```
+   "createdAt": "YYYY-MM-DDTHH:mm:ss.sssZ"
+   "updatedAt": "YYYY-MM-DDTHH:mm:ss.sssZ"
+   "_id": <guid> (signature)
+   "provenance": <string> (BHoM,3D Repo, Speckle,...)
+   "applicationId": <guid> (BHoM,3D Repo, Speckle,...)
+}
+```
+
 
