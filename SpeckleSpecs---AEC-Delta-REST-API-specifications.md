@@ -15,7 +15,7 @@ delta = {
 SpeckleStream = {
    "project_id":
 ```
-In speckle a project knows what streams and objects it contains but not the opposit
+In speckle a project knows what streams and objects it contains but not the opposite
 ```
    "created": inB,
    "deleted": inA,
