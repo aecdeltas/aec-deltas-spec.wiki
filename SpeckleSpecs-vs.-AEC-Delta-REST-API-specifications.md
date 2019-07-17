@@ -13,6 +13,13 @@ delta = {
 ```
 ---
 **Speckle Stream**
+
+The screenshot below is the result of the API request:
+`https://hestia.speckle.works/api/streams/ZcLOC798N/diff/aIDIxSoWR`
+```
+![](https://github.com/aecdeltas/aec-deltas-spec/blob/master/SpeckleDiff.PNG)
+```
+
 ```
 SpeckleStream = {
    "project_id":
@@ -20,9 +27,6 @@ SpeckleStream = {
    "deleted": inA,
    "updated": common
    "version": https://hestia.speckle.works/api/streams/ZcLOC798N/diff/aIDIxSoWR
-```
-![](https://github.com/aecdeltas/aec-deltas-spec/blob/master/SpeckleDiff.PNG)
-```
    "createdAt": "YYYY-MM-DDTHH:mm:ss.sssZ"
    "updatedAt": "YYYY-MM-DDTHH:mm:ss.sssZ"
    "_id": <guid> (signature)
