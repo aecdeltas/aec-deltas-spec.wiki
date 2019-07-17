@@ -14,11 +14,11 @@ delta = {
 ---
 **Speckle Stream**
 
-The screenshot below is the result of the API request:<br />
+* The screenshot below is the result of the API request:<br />
 `https://hestia.speckle.works/api/streams/ZcLOC798N/diff/aIDIxSoWR`
-```
+
 ![](https://github.com/aecdeltas/aec-deltas-spec/blob/master/SpeckleDiff.PNG)
-```
+
 
 ```
 SpeckleStream = {
