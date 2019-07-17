@@ -32,7 +32,7 @@ SpeckleStream = {
    "updatedAt": "YYYY-MM-DDTHH:mm:ss.sssZ"
    "_id": <guid> (signature)
    "provenance": <string> (BHoM,3D Repo, Speckle,...)
-   "applicationId": <guid> (BHoM,3D Repo, Speckle,...)
+   "applicationId": <guid>
 }
 ```
 
