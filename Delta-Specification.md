@@ -45,3 +45,18 @@ Flow:
 ```
 a = [ mesh, *material/colour, *metadata]
 ```
+
+## Scenario 0
+
+Both sender and receiver are at the same revision.
+
+## Scenario 1
+![scenario1](https://user-images.githubusercontent.com/3008807/61866584-550db080-aecd-11e9-8733-49a6bfe199f3.png)
+
+
+## Scenario 2
+![scenario2](https://user-images.githubusercontent.com/3008807/61866701-900fe400-aecd-11e9-9496-74abe2e8e67b.png)
+
+## Scenario 3
+
+![scenario3](https://user-images.githubusercontent.com/3008807/61866733-9dc56980-aecd-11e9-9e45-b33b6abe3a0f.png)
