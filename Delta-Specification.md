@@ -60,3 +60,7 @@ Both sender and receiver are at the same revision.
 ## Scenario 3
 
 ![scenario3](https://user-images.githubusercontent.com/3008807/61866733-9dc56980-aecd-11e9-9e45-b33b6abe3a0f.png)
+
+## Scenario 3b
+
+![scenario3b](https://user-images.githubusercontent.com/3008807/61886218-33c1ba00-aef7-11e9-8159-b2a7f5a7f1bd.png)
