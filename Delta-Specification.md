@@ -1,5 +1,9 @@
 # Delta Specification
 
+In our definition, the smallest unit of change is an AEC object. Such an object is simply a collection of key-value pairs describing an AEC-specific entity such as a _steel beam_, _window_, _slab_ etc., with its properties such as an `id`, `length`, `fire rating`, etc. However, we do not subscribe to any one specific data representation or encoding. This means that the definition of an object can be based on an IFC Object but also a BHoM Object, a 3D Repo Object and any other representation as required. Ultimately, an object is simply a binary blob that some but not necessarily all applications would be able to decode, interpret and convert to their native understanding of what the respective properties relate to.
+
+Therefore, there is a need to maintain a set of converters that provide the linkage between various representations of objects and their properties within native applications with a form of a look-up table which defines the n-to-n mapping between them.
+
 - Objects are always immutable
 - A single object is the smallest unit of change
 - Any change (even if a single parameter) on an object means a change and thus a new object with a new ID/hash needs to be created
@@ -63,4 +67,9 @@ Both sender and receiver are at the same revision.
 
 ## Scenario 3b
 
-![scenario3b](https://user-images.githubusercontent.com/3008807/61886218-33c1ba00-aef7-11e9-8159-b2a7f5a7f1bd.png)
+![scenario3b](https://user-images.githubusercontent.com/3008807/62529206-1e715780-b836-11e9-91e0-078037a95edc.png)
+
+## Scenario 4
+
+![scenario4](https://user-images.githubusercontent.com/3008807/62529407-7c05a400-b836-11e9-9a96-fec27e8bb752.png)
+
