@@ -11,37 +11,61 @@ Therefore, there is a need to maintain a set of **converters** that provide the 
 
 ## Deltas
 
-A **Delta** is a set of objects that have been identified as either `added`, `deleted` or `modified` between two applications. The trivial example is an empty set `{}` whereby no change has been detected. **Differencing** or **diffing ** for short is then the process of establishing the delta set of objects between two revisions or states of host applications holding the AEC information in memory.
+A **Delta (∆)**  is a set of objects that have been identified as either `created`, `deleted` or `updated` between two applications. The trivial example is an empty set `{}` whereby no change has been detected. **Differencing** or **diffing** for short is then the process of establishing the delta set of objects between two revisions or states of host applications holding the AEC information in memory.
 
-Diffing can be implemented at two levels:
-- **Level 1: Collection/object-level diffing.** Input are two collections and the result is a list of changed objects. This happens at the AEC Deltas middleware layer and is integral to our definition;
-- **Level 2: Property-level diffing.**  Differencing of individual line-by-line properties only happens at the application layer and is left open to implementation as required by the receiving application. This, therefore, is not part of the AEC Deltas middleware but can be delivered on top.
+In mathematical notation we would write:
+```
+∆ = { C, D, U},
+```
+where `C`, `D` and `U` are sets of created/added, deleted and updated/modified AEC objects respectively. The naming convention was selected to closely follow the [CRUD (create, read, update and delete)](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) principles of persistent storage manipulation.
 
-Object level diffing only, objects are being exchanged and it is application-specific problem of what happens with this information at the client side.
+However, it is important to note that differencing itself can be implemented at two levels:
+- **Level 1: Collection/object-level differencing.** Input are two collections and the result is a list of changed objects. This happens at the AEC Deltas middleware layer and is integral to our definition;
+- **Level 2: Property-level differencing.**  Differencing of individual line-by-line properties only happens at the application layer and is left open to implementation as required by the receiving application. This, therefore, is not part of the AEC Deltas middleware but can be delivered on top.
 
-Source application is the one responsible for notifying what the deltas/changes are.
+Here, we only concentrate on the object-level differencing (Level 1). Objects are being freely exchanged but it is the application's responsibility to determine what happens with this information on the client side. For instance, the receiving application might decide to consume only some of the updates, ignore all of them or pass them on unmodified depending on the user requirements and input. Note that the source application is the one responsible for notifying what the deltas/changes are between itself and the receiving application.
 
-Delta object:
-- Author - string
-- Timestamp
+### Delta Definition
+> _Delta definition is currently a work in progress and will likely be updated over the next two quarters._
+
+Each delta set should have the following base fields in order to properly identify the authorship and ownership of the information that is carried within.
+- UID - `uuid` unique ID in [RFC 4122 v4](https://tools.ietf.org/html/rfc4122) format (unique to each object)
+- SID - `uuid` shared ID in [RFC 4122 v4](https://tools.ietf.org/html/rfc4122) format (shared across various instances of the same object over time/revisions)
+- Author - `string`
+- Timestamp - `time_t` timestamp in seconds from the Unix epoch
 - Payload
-- Signed by private key of the author
+- Cryptographic signature (signed by private key of the author, i.e. an [AES hash](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) of the delta itself)
 
-
+In a JavaScript notation, the encoding of a delta would look like this:
 ```
 delta = {
-  "project_id": id
-  "created": [ [ mesh, *material/colour, *metadata, <authoring tool>], [ mesh, *material/colour, *metadata], [ mesh, *material/colour, *metadata],... ],
-   "deleted": [ hash1, hash2, hash3...],
-   "updated": [ [ mesh, *material/colour, *metadata], [ mesh, *material/colour, *metadata], [ mesh, *material/colour, *metadata]]
-   "version": [ from id, to id] // diff against which revisions
-   "timestamp": 
-   "signature": 
-   "sender": <string> (BHoM,3D Repo, Speckle,...)
+  "project_id": <uuid>
+  "created": [ 
+                 [ uid_1, sid_1, mesh_1, material/colour_1, metadata_1, authoring_tool_1, ... ], 
+                 [ uid_2, sid_2, mesh_2, material/colour_2, metadata_2, authoring_tool_2, ... ], 
+                 [ uid_3, sid_3, mesh_3, material/colour_3, metadata_3, authoring_tool_3, ... ], 
+                 ... 
+              ],
+   "deleted": [ sid_4, sid_5, sid_6, ... ],
+   "updated": [ 
+                 [ uid_7, sid_7, mesh_7, material/colour_7, metadata_7, authoring_tool_7, ... ], 
+                 [ uid_8, sid_8, mesh_8, material/colour_8, metadata_8, authoring_tool_8, ... ], 
+                 [ uid_9, sid_9, mesh_9, material/colour_9, metadata_9, authoring_tool_9, ... ], 
+                 ... 
+               ]
+   "version": [ from_id, to_id ] // Diff against which revisions
+   "timestamp": <time_t>
+   "signature": <base64 AES string>
+   "sender": <string> // E.g. BHoM,3D Repo, Speckle, etc.
 }
 ```
 
-Flow: 
+## Dataflow
+> _Dataflow is currently a work in progress and will likely be updated over the next two quarters._
+
+Establishing the correct data flow between various applications and servers is essential to proper design of the
+
+
 1. Check the status of the latest revision on the receiving application
   Reply revision id:
      - Option 1: you recognise the ID, and calculate the diff
