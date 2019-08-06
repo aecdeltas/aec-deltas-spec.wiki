@@ -1,16 +1,21 @@
-# Delta Specification
+# Introduction and Definitions
 
-In our definition, the smallest unit of change is an AEC object. Such an object is simply a collection of key-value pairs describing an AEC-specific entity such as a _steel beam_, _window_, _slab_ etc., with its properties such as an `id`, `length`, `fire rating`, etc. However, we do not subscribe to any one specific data representation or encoding. This means that the definition of an object can be based on an IFC Object but also a BHoM Object, a 3D Repo Object and any other representation as required. Ultimately, an object is simply a binary blob that some but not necessarily all applications would be able to decode, interpret and convert to their native understanding of what the respective properties relate to.
+In our definition, the smallest unit of change is an **AEC object**. Such an object is simply a collection of key-value pairs describing an AEC-specific entity such as a _steel beam_, a _window_, a _slab_ etc., with its repsective properties such as an `id`, a `length`, a `fire rating`, etc. However, we do not subscribe to any one specific data representation or encoding. That implies that the definition of an object can be based on anything such as an IFC Object but also a BHoM Object, a 3D Repo Object, a Speckle Object or any other representation as required. Ultimately, an object is simply a **binary blob** that some but not necessarily all applications would be able to decode, interpret and convert into their native representation of what the respective properties relate to.
 
-Therefore, there is a need to maintain a set of converters that provide the linkage between various representations of objects and their properties within native applications with a form of a look-up table which defines the n-to-n mapping between them.
+Therefore, there is a need to maintain a set of **converters** that provide the necessary linkage between various representations of objects and their properties within the native applications. This will be achieved via a look-up table which defines the one-to-one mapping between the respective properties. For simplicity, we assume that each property only maps to one counterpart property in the receiving application and that not all properties necessarily need to be mapped across. After all, it is often the case that the receiving application is only interested in a subset of the object properties to achieve its specific function.
 
-- Objects are always immutable
-- A single object is the smallest unit of change
-- Any change (even if a single parameter) on an object means a change and thus a new object with a new ID/hash needs to be created
+#### Base Principles
+* **A single object is the smallest unit of change.** Even if the smallest of properties on an object has been changed, the whole object needs to be flagged accordingly. For instance, a single vertex in a mesh change would require the whole mesh object to be updated.
+* **All objects are immutable.** Any change on an object means the object has been modified, and thus a new object with a new ID/hash needs to be created to replace it and advance the revision further.
+* **Not all objects have to have a visual representation.** There are objects that simply have no visual representation such as a renderable mesh attached. For instance, a steel beam can be represented by its `load capacity` and `length` in order to perform structural analysis calculations even though it would not be renderable directly as is.
 
-Diffing is required at two levels:
-- Level 1: Collection/object-level diffing - input are two collections and the result is a list of changed objects
-- Level 2: Property-level (i.e. metadata, vertices, etc) diffing of individual line-by-line properties
+## Deltas
+
+A **Delta** is a set of objects that have been identified as either `added`, `deleted` or `modified` between two applications. The trivial example is an empty set `{}` whereby no change has been detected. **Differencing** or **diffing ** for short is then the process of establishing the delta set of objects between two revisions or states of host applications holding the AEC information in memory.
+
+Diffing can be implemented at two levels:
+- **Level 1: Collection/object-level diffing.** Input are two collections and the result is a list of changed objects. This happens at the AEC Deltas middleware layer and is integral to our definition;
+- **Level 2: Property-level diffing.**  Differencing of individual line-by-line properties only happens at the application layer and is left open to implementation as required by the receiving application. This, therefore, is not part of the AEC Deltas middleware but can be delivered on top.
 
 Object level diffing only, objects are being exchanged and it is application-specific problem of what happens with this information at the client side.
 
