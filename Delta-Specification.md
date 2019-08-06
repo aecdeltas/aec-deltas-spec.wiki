@@ -1,19 +1,20 @@
-# Introduction and Definitions
+# Introduction
 
-In our definition, the smallest unit of change is an **AEC object**. Such an object is simply a collection of key-value pairs describing an AEC-specific entity such as a _steel beam_, a _window_, a _slab_ etc., with its repsective properties such as an `id`, a `length`, a `fire rating`, etc. However, we do not subscribe to any one specific data representation or encoding. That implies that the definition of an object can be based on anything such as an IFC Object but also a BHoM Object, a 3D Repo Object, a Speckle Object or any other representation as required. Ultimately, an object is simply a **binary blob** that some but not necessarily all applications would be able to decode, interpret and convert into their native representation of what the respective properties relate to.
+In our definition, the smallest unit of change is an **AEC object**. Such an object is simply a collection of key-value pairs describing an AEC-specific entity such as a _steel beam_, a _window_, a _slab_ etc., with its repsective properties such as an `id`, a `length`, a `fire_rating`, etc. However, we do not subscribe to any one specific data representation or encoding. That implies that the definition of an object can be based on anything such as an IFC Object but also a BHoM Object, a 3D Repo Object, a Speckle Object or any other representation as required. Ultimately, an object is simply a **binary blob** that some but not necessarily all applications would be able to decode, interpret and convert into their native representation of what the respective properties relate to.
 
-Therefore, there is a need to maintain a set of **converters** that provide the necessary linkage between various representations of objects and their properties within the native applications. This will be achieved via a look-up table which defines the one-to-one mapping between the respective properties. For simplicity, we assume that each property only maps to one counterpart property in the receiving application and that not all properties necessarily need to be mapped across. After all, it is often the case that the receiving application is only interested in a subset of the object properties to achieve its specific function.
+Therefore, there is a need to maintain a set of **converters** that provide the necessary linkage between various representations of objects and their properties within the native applications. This will be achieved via a **look-up table** which defines the one-to-one mapping between the properties. For simplicity, we assume that each property only maps to one counterpart property in the receiving application and that not all properties necessarily need to be mapped across. After all, it is often the case that the receiving application is only interested in a subset of the object properties to achieve its specific function.
 
 #### Base Principles
 * **A single object is the smallest unit of change.** Even if the smallest of properties on an object has been changed, the whole object needs to be flagged accordingly. For instance, a single vertex in a mesh change would require the whole mesh object to be updated.
 * **All objects are immutable.** Any change on an object means the object has been modified, and thus a new object with a new ID/hash needs to be created to replace it and advance the revision further.
+* **Each object has a unique and a shared ID.** Each object by definition requires a unique ID (UID) in order to uniquely identify it. In addition, it also requires a shared ID (SID) which is shared across various instances/revisions of the same object over time.
 * **Not all objects have to have a visual representation.** There are objects that simply have no visual representation such as a renderable mesh attached. For instance, a steel beam can be represented by its `load capacity` and `length` in order to perform structural analysis calculations even though it would not be renderable directly as is.
 
 ## Deltas
 
 A **Delta (∆)**  is a set of objects that have been identified as either `created`, `deleted` or `updated` between two applications. The trivial example is an empty set `{}` whereby no change has been detected. **Differencing** or **diffing** for short is then the process of establishing the delta set of objects between two revisions or states of host applications holding the AEC information in memory.
 
-In mathematical notation we would write:
+In mathematical notation, we would write:
 ```
 ∆ = { C, D, U},
 ```
@@ -29,8 +30,7 @@ Here, we only concentrate on the object-level differencing (Level 1). Objects ar
 > _Delta definition is currently a work in progress and will likely be updated over the next two quarters._
 
 Each delta set should have the following base fields in order to properly identify the authorship and ownership of the information that is carried within.
-- UID - `uuid` unique ID in [RFC 4122 v4](https://tools.ietf.org/html/rfc4122) format (unique to each object)
-- SID - `uuid` shared ID in [RFC 4122 v4](https://tools.ietf.org/html/rfc4122) format (shared across various instances of the same object over time/revisions)
+- Project ID - `uuid` unique ID in [RFC 4122 v4](https://tools.ietf.org/html/rfc4122) format (unique to each project)
 - Author - `string`
 - Timestamp - `time_t` timestamp in seconds from the Unix epoch
 - Payload
@@ -60,28 +60,30 @@ delta = {
 }
 ```
 
-## Dataflow
+# Dataflow
 > _Dataflow is currently a work in progress and will likely be updated over the next two quarters._
 
-Establishing the correct data flow between various applications and servers is essential to proper design of the
+Establishing the correct dataflow between various applications and servers is essential to proper design of the delta set and the subsequent communication protocol.
 
+A naïve protocol would look like this:
 
-1. Check the status of the latest revision on the receiving application
-  Reply revision id:
-     - Option 1: you recognise the ID, and calculate the diff
-     - Option 2: you do not recognise the ID, ask for all the revision IDs
-     - Option 2.1: there is overlap and you calculate the diff to send over
-     - Option 2.2: there is no overlap, ask for all the object IDs of your latest revision, then calculate the diff
-1. Calculate the diff
-1. Send the diff
+1. The status of the latest revision is checked;
+1. Revision ID is obtained:
+     1. ID is recognised, or
+     1. ID is not recognised, a list of all revision IDs is requested:
+         1. Overlap is found with some earlier revision or;
+         1. Overlap is not found, all object IDs of the latest revision are requested;
+1. Diff is calculated;
+1. Delta updated is sent across.
 
-```
-a = [ mesh, *material/colour, *metadata]
-```
-
-## Scenario 0
-
-Both sender and receiver are at the same revision.
+#### Different Scenarios
+The naïve protocol listed above can then be translated into five different scenarios as follows:
+1. **Push of a new model.** The base case is to send a new model/project to the server and/or client application for the very first time.
+1. **Server is behind.** When the server is behind the latest revision, the client calculates the 
+1. Conflict:
+    1. Client is behind;
+    1. Two clients are pushing the same revision;
+1. Client is pushing the same revision number existing on a server.
 
 ## Scenario 1
 ![scenario1](https://user-images.githubusercontent.com/3008807/61866584-550db080-aecd-11e9-8733-49a6bfe199f3.png)
