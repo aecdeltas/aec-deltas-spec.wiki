@@ -27,7 +27,7 @@ However, it is important to note that differencing itself can be implemented at 
 Here, we only concentrate on the object-level differencing (Level 1). Objects are being freely exchanged but it is the application's responsibility to determine what happens with this information on the client side. For instance, the receiving application might decide to consume only some of the updates, ignore all of them or pass them on unmodified depending on the user requirements and input. Note that the source application is the one responsible for notifying what the deltas/changes are between itself and the receiving application.
 
 ### Delta Definition
-> _Delta definition is currently a work in progress and will likely be updated over the next two quarters._
+> _Delta definition is currently a work in progress and will be updated over the next two quarters._
 
 Each delta set should have the following base fields in order to properly identify the authorship and ownership of the information that is carried within.
 - Project ID - `uuid` unique ID in [RFC 4122 v4](https://tools.ietf.org/html/rfc4122) format (unique to each project)
@@ -61,7 +61,7 @@ delta = {
 ```
 
 # Dataflow
-> _Dataflow is currently a work in progress and will likely be updated over the next two quarters._
+> _Dataflow is currently a work in progress and will be updated over the next two quarters._
 
 Establishing the correct dataflow between various applications and servers is essential to proper design of the delta set and the subsequent communication protocol.
 
@@ -76,19 +76,22 @@ A naïve protocol would look like this:
 1. Diff is calculated;
 1. Delta updated is sent across.
 
-## Delta Scenarios
-The protocol listed above can be translated into five different scenarios as follows:
+## Delta Sequence Diagrams
+
+> _A sequence diagram shows object interactions arranged in time sequence. It depicts the objects and classes involved in the scenario and the sequence of messages exchanged between the objects needed to carry out the functionality of the scenario. Sequence diagrams are typically associated with use case realizations in the Logical View of the system under development. ... A sequence diagram shows, as parallel vertical lines (lifelines), different processes or objects that live simultaneously, and, as horizontal arrows, the messages exchanged between them, in the order in which they occur. This allows the specification of simple runtime scenarios in a graphical manner._ -[Wikipedia](https://en.wikipedia.org/wiki/Sequence_diagram)
+
+Our proposed protocol can be translated into five different sequence flow scenarios as follows:
 1. **Push of a new model.** The base case is to send a new model/project to the server and/or client application for the very first time.
 1. **Server is behind.** When the server is behind the latest revision, the client calculates the differences and sends a delta upstream.
 1. **Conflict:**
     1. **Client is behind.** Client is working on a revision which becomes out of date. It then calculates the differences and sends the delta upstream.
     1. **Two clients are pushing the same revision.** Two clients update the same revision simultaneously which leads to one of them being out of sync. The affected client then calculates the differences and sends a delta upstream.
-1. **Client is pushing an existing revision.** Client pushing an existing revision to the server results in a null delta.
+1. **Client is pushing an existing revision.** Client pushing an existing revision to the server results in a `null` delta.
 
-## Scenario 1
-<img src="https://user-images.githubusercontent.com/3008807/61866584-550db080-aecd-11e9-8733-49a6bfe199f3.png" height="900">
+![scenario2](https://user-images.githubusercontent.com/3008807/61866584-550db080-aecd-11e9-8733-49a6bfe199f3.png)
 
-The first scenario is the base case whereby a new project with its first revision gets established on the server. The user creates a new project and _"pushes"_ it to the server. Since the server does not recognise this project in its database because it is new, it obtains the data and stores it accordingly. The return message indicates the transaction completed successfully.
+### Scenario 1
+The first scenario is the base case whereby a new project with its first revision gets established on the server. The user creates a new project and _"pushes"_ it to the server. Since the server does not recognise this project in its database (because it is new), it obtains the revision data and stores it accordingly. The return message indicates the transaction completed successfully. In this case, the delta is the entire model.
 
 ## Scenario 2
 ![scenario2](https://user-images.githubusercontent.com/3008807/61866701-900fe400-aecd-11e9-9496-74abe2e8e67b.png)
