@@ -34,7 +34,7 @@ Each delta set should have the following base fields in order to properly identi
 - **Author** - `string`
 - **Timestamp** - `time_t` timestamp in seconds from the Unix epoch
 - **Payload** - `string` or `binary`
-- **Cryptographic signature** - signed by a private key of the author, i.e. an [AES hash](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) of the delta itself
+- **Cryptographic signature** - signed by a private key of the author, i.e. an [RSA cryptosystem](https://en.wikipedia.org/wiki/RSA_(cryptosystem)) of the delta itself
 
 In a JavaScript notation, the encoding of a delta would look like this:
 ```
@@ -118,3 +118,19 @@ In Scenario 3b, two different clients, say `A` and `B`, retrieve the same revisi
 ![scenario4](https://user-images.githubusercontent.com/3008807/62529407-7c05a400-b836-11e9-9a96-fec27e8bb752.png)
 ### Scenario 4
 In Scenario 4, a client is passing a revision from server `01` to server `02`. However, `02` is already at the latest revision, thus the delta calculated by the client is `null` and no further data needs to be exchanged. The return message then indicates the transaction completed successfully.
+
+
+# Security
+From a security standpoint, we need to consider three main aspects: 
+* **Authentication** - i.e. ability to verify the source of the delta;
+* **Integrity** - i.e. ability to verify that the delta has not been altered during transmission;
+* **Non-repudiation** - i.e. ability to prevent the author from ever denying that they originated the delta.
+
+### Encryption
+A lot of inspiration has been taken from existing messaging and e-mail protocols. For our purposes we propose the use of the RSA hashing via OpenSSL. MongoDB provides crypto utilities natively, however, those rely on symmetric encryption with a single key which would not be suitable for our use case, see https://docs.mongodb.com/stitch/functions/utilities/#utils-crypto for details. Each system user will establish a secure `TLS `connection with the `HTTPS` protocol with the centralised server in order to exchange individual deltas but also communicate via the REST API end-points.
+
+Each delta will be accompanied by a digital signature which hashes the contents of the payload using an asymmetric private-key in order to validate the author of the delta and the integrity of the message. A central server will then store the respective deltas in order of receiving them so as to provide an independent audit trail of changes over time. Pushing a new delta will automatically trigger the creation of a new incremental revision within the system.
+
+In order to obtain a public-private key certificate, there are ready-available free to use certificate authorities such as https://letsencrypt.org 
+
+Another solution to consider is a distributed cloud storage system [EdgeFS](http://edgefs.io) which provides high throughout with on-write automatic synchronisation across geographically distributed locations.
