@@ -30,11 +30,11 @@ Here, we only concentrate on the object-level differencing (Level 1). Objects ar
 > _Delta definition is currently a work in progress and will be updated over the next two quarters._
 
 Each delta set should have the following base fields in order to properly identify the authorship and ownership of the information that is carried within.
-- Project ID - `uuid` unique ID in [RFC 4122 v4](https://tools.ietf.org/html/rfc4122) format (unique to each project)
-- Author - `string`
-- Timestamp - `time_t` timestamp in seconds from the Unix epoch
-- Payload
-- Cryptographic signature (signed by private key of the author, i.e. an [AES hash](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) of the delta itself)
+- **Project ID** - `uuid` unique ID in [RFC 4122 v4](https://tools.ietf.org/html/rfc4122) format (unique to each project)
+- **Author** - `string`
+- **Timestamp** - `time_t` timestamp in seconds from the Unix epoch
+- **Payload** - `string` or `binary`
+- **Cryptographic signature** - signed by a private key of the author, i.e. an [AES hash](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) of the delta itself
 
 In a JavaScript notation, the encoding of a delta would look like this:
 ```
@@ -71,7 +71,7 @@ A naïve protocol would look like this:
 1. Revision ID is obtained:
      1. ID is recognised, or
      1. ID is not recognised, a list of all revision IDs is requested:
-         1. Overlap is found with some earlier revision or;
+         1. Overlap is found with some earlier revision, or
          1. Overlap is not found, all object IDs of the latest revision are requested;
 1. Diff is calculated;
 1. Delta updated is sent across.
