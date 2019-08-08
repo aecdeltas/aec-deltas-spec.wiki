@@ -12,11 +12,11 @@ Therefore, there is a need to maintain a set of **converters** that provide the 
 
 ## Deltas
 
-A **Delta (∆)**  is a set of objects that have been identified as either `created`, `deleted` or `updated` between two applications. The trivial example is an empty set `{}` whereby no change has been detected. **Differencing** or **diffing** for short is then the process of establishing the delta set of objects between two revisions or states of host applications holding the AEC information in memory.
+A **Delta (∆)**  is a set of objects that have been identified as either `created`, `deleted` or `updated` between two applications. The trivial example is an empty set `{}` whereby no change has been detected. **Differencing** or **_"diffing"_** for short is then the process of establishing the delta set of objects between two revisions or states of host applications holding the AEC information in memory.
 
 In mathematical notation, we would write:
 ```
-∆ = { C, D, U},
+∆ = { C, D, U },
 ```
 where `C`, `D` and `U` are sets of created/added, deleted and updated/modified AEC objects respectively. The naming convention was selected to closely follow the [CRUD (create, read, update and delete)](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) principles of persistent storage manipulation.
 
@@ -56,7 +56,7 @@ delta = {
    "version": [ from_id, to_id ] // Diff against which revisions
    "timestamp": <time_t>
    "signature": <base64 AES string>
-   "sender": <string> // E.g. BHoM,3D Repo, Speckle, etc.
+   "sender": <string> // E.g. BHoM, 3D Repo, Speckle, etc.
 }
 ```
 
@@ -76,18 +76,19 @@ A naïve protocol would look like this:
 1. Diff is calculated;
 1. Delta updated is sent across.
 
-#### Different Scenarios
-The naïve protocol listed above can then be translated into five different scenarios as follows:
+## Delta Scenarios
+The protocol listed above can be translated into five different scenarios as follows:
 1. **Push of a new model.** The base case is to send a new model/project to the server and/or client application for the very first time.
-1. **Server is behind.** When the server is behind the latest revision, the client calculates the 
-1. Conflict:
-    1. Client is behind;
-    1. Two clients are pushing the same revision;
-1. Client is pushing the same revision number existing on a server.
+1. **Server is behind.** When the server is behind the latest revision, the client calculates the differences and sends a delta upstream.
+1. **Conflict:**
+    1. **Client is behind.** Client is working on a revision which becomes out of date. It then calculates the differences and sends the delta upstream.
+    1. **Two clients are pushing the same revision.** Two clients update the same revision simultaneously which leads to one of them being out of sync. The affected client then calculates the differences and sends a delta upstream.
+1. **Client is pushing an existing revision.** Client pushing an existing revision to the server results in a null delta.
 
 ## Scenario 1
-![scenario1](https://user-images.githubusercontent.com/3008807/61866584-550db080-aecd-11e9-8733-49a6bfe199f3.png)
+<img src="https://user-images.githubusercontent.com/3008807/61866584-550db080-aecd-11e9-8733-49a6bfe199f3.png" height="900">
 
+The first scenario is the base case whereby a new project with its first revision gets established on the server. The user creates a new project and _"pushes"_ it to the server. Since the server does not recognise this project in its database because it is new, it obtains the data and stores it accordingly. The return message indicates the transaction completed successfully.
 
 ## Scenario 2
 ![scenario2](https://user-images.githubusercontent.com/3008807/61866701-900fe400-aecd-11e9-9496-74abe2e8e67b.png)
