@@ -39,7 +39,7 @@ Each delta set should have the following base fields in order to properly identi
 In a JavaScript notation, the encoding of a delta would look like this:
 ```
 delta = {
-  "project_id": <uuid>
+  "stream_id": <uuid>
   "created": [ 
                  [ uid_1, sid_1, mesh_1, material/colour_1, metadata_1, authoring_tool_1, ... ], 
                  [ uid_2, sid_2, mesh_2, material/colour_2, metadata_2, authoring_tool_2, ... ], 
@@ -53,7 +53,8 @@ delta = {
                  [ uid_9, sid_9, mesh_9, material/colour_9, metadata_9, authoring_tool_9, ... ], 
                  ... 
                ]
-   "version": [ from_id, to_id ] // Diff against which revisions
+   "revisionA": from_id,
+   "revisionB": to_id,
    "timestamp": <time_t>
    "signature": <base64 AES string>
    "sender": <string> // E.g. BHoM, 3D Repo, Speckle, etc.
