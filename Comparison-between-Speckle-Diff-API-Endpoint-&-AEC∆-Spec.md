@@ -52,5 +52,7 @@ Equivalences with the current delta spec:
 }
 ```
 
-
+## Required End-points
+- Create a project
+- Create a stream
 
