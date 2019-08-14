@@ -55,4 +55,7 @@ Equivalences with the current delta spec:
 ## Required End-points
 - Create a project
 - Create a stream
+- Download stream
+- List of all revisions
+- Upload a new revision of a stream (provide stream ID)
 
