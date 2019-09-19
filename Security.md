@@ -28,3 +28,5 @@ In order to obtain a public-private key certificate, there are ready-available a
 * 3D Repo - Custom + API keys
 
 Email address is a unique identifier
+
+Active directory is the base system for authentication
