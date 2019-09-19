@@ -59,6 +59,7 @@ Equivalences with the current delta spec:
 - List of all revisions (returns a list of revision IDs given a stream ID)
 - Get a single revision contents given a revision ID
 - Get all revisions contents given a stream ID)
+- Get all objects between revision A and revision B (given rev A and B ids)
 - Upload a new revision by bumping a delta of a stream (provide a stream ID and a delta)
 
 
