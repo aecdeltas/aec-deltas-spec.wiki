@@ -1,5 +1,5 @@
-|id |<div style="width:600px">Concept description</div>|Example|AECdeltas naming |Speckle naming | 3D repo naming | BHoM naming | Other proposed namings | Notes |
-|---|--------|--------|-------|--------|--------|-------|---------|--------|
+|id |Concept description|Example|AECdeltas naming |Speckle naming | 3D repo naming | BHoM naming | Other proposed namings | Notes |
+|---|--------|--------------------|-------|--------|--------|-------|---------|--------|
 |1  |Container for the objects|Part of a building (e.g. a portal frame; mep pipes)  |Stream |Stream |Model |-  |Container, Project  ||
 |2  |Given state in time of the Container (1) | |Revision   |(Parent) Stream|  |   |Version, Revision, State, Snapshot, LampPost, Checkpoint||
 |3  |Container for the "containers" (1) (collection of collections of objects)   |An entire building   |Project|Project|Project (/federation?)|-  |||
