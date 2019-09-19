@@ -56,8 +56,10 @@ Equivalences with the current delta spec:
 - Create a project
 - Create a stream
 - Download stream
-- List of all revisions
-- Upload a new revision of a stream (provide stream ID)
+- List of all revisions (returns a list of revision IDs given a stream ID)
+- Get a single revision contents given a revision ID
+- Get all revisions contents given a stream ID)
+- Upload a new revision by bumping a delta of a stream (provide a stream ID and a delta)
 
 
 #### Create a project
