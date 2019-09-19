@@ -23,6 +23,8 @@ In order to obtain a public-private key certificate, there are ready-available a
 
 ## User Authentication
 
-Speckle - Open Connect
-BHoM - LDAP Toolkit
-3D Repo - Custom + API keys
+* Speckle - Open Connect
+* BHoM - LDAP Toolkit
+* 3D Repo - Custom + API keys
+
+Email address is a unique identifier
