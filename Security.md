@@ -23,7 +23,7 @@ In order to obtain a public-private key certificate, there are ready-available a
 
 ## User Authentication
 
-* Speckle - Open Connect
+* Speckle - ocid openconnect
 * BHoM - LDAP Toolkit
 * 3D Repo - Custom + API keys
 
