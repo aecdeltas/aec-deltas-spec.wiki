@@ -1,3 +1,7 @@
+http://3drepo.github.io/3drepo.io/
+
+https://speckleworks.github.io/SpeckleSpecs/
+
 ### Speckle Diff Endpoint
 
 Diffing in speckle operates at an object collection level (speckle stream). 
