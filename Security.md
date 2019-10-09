@@ -34,8 +34,20 @@ Active directory is the base system for authentication.
 ## BHoM
 Encryption is currently possible, however, user authentication is not implemented yet. One approach is to implement Speckle Works user authentication system for temporary verification of users using cookie based authentication: https://speckleworks.github.io/SpeckleSpecs/#userlogin
 
+Currently used as a local application
+Aim to use via socket toolkit between different machines
+
 ## Speckle Works
 
 ## 3D Repo
 
+TODO: Jozef to draw a diagram
+
 # Authorship Verification
+User and machine name
+IP address, user name and password 
+Server: project reference
+
+There are two options for verification of authorship:
+1. Digital signature SSL encryption of individual streams/deltas
+1. Relying on single sign-on provider
