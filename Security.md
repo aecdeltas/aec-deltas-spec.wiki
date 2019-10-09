@@ -24,7 +24,7 @@ In order to obtain a public-private key certificate, there are readily-available
 ## User Authentication
 
 * Speckle - ocid openconnect
-* BHoM - LDAP Toolkit
+* BHoM - LDAP Toolkit (not yet implemented)
 * 3D Repo - Custom + API keys
 
 Email address is a unique identifier
