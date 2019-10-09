@@ -1,12 +1,16 @@
 ## Required End-points
 - Create a project
+- Delete a project
+
 - Create a stream
 - Download stream
-- List of all revisions (returns a list of revision IDs given a stream ID)
+
+- List all revisions (returns a list of revision IDs given a stream ID)
 - Get a single revision contents (given a revision ID)
 - Get all revisions contents (given a stream ID)
 - Get all objects between revision A and revision B (given rev A and B ids)
 - Upload a new revision by bumping a delta of a stream (provide a stream ID and a delta)
+
 
 
 #### Create a project
@@ -51,7 +55,7 @@ response
 }
 ```
 
-#### List of all revisions
+#### List all revisions
 #### Get a single revision
 #### Get all revisions contents
 ####  Get all objects between two revisions
