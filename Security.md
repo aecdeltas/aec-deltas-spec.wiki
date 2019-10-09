@@ -29,4 +29,13 @@ In order to obtain a public-private key certificate, there are ready-available a
 
 Email address is a unique identifier
 
-Active directory is the base system for authentication
+Active directory is the base system for authentication.
+
+## BHoM
+Encryption is currently possible, however, user authentication is not implemented yet. One approach is to implement Speckle Works user authentication system for temporary verification of users using cookie based authentication: https://speckleworks.github.io/SpeckleSpecs/#userlogin
+
+## Speckle Works
+
+## 3D Repo
+
+# Authorship Verification
