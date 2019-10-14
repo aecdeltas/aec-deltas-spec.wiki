@@ -1,17 +1,29 @@
 ## Required End-points
+### Set up
 - Create a project
 - Delete a project
+- Get project
 
 - Create a stream
-- Download stream
+- Delete a stream
+- Get stream
 
+### Revision
 - List all revisions (returns a list of revision IDs given a stream ID)
 - Get a single revision contents (given a revision ID)
 - Get all revisions contents (given a stream ID)
 - Get all objects between revision A and revision B (given rev A and B ids)
 - Upload a new revision by bumping a delta of a stream (provide a stream ID and a delta)
 
-
+#### User permissions
+- Add user permission to the project
+- Modify user permission to the project
+- Remove user permission to the project
+- Get user permission to the project
+- Add user permission to the stream (access level defers to project where conflicted)
+- Modify user permission to the stream
+- Remove user permission to the stream
+- Get user permission to the stream
 
 #### Create a project
 ```js
