@@ -30,7 +30,7 @@ Here, we only concentrate on the object-level differencing (Level 1). Objects ar
 > _Delta definition is currently a work in progress and will be updated over the next two quarters._
 
 Each delta set should have the following base fields in order to properly identify the authorship and ownership of the information that is carried within.
-- **Project ID** - `uuid` unique ID in [RFC 4122 v4](https://tools.ietf.org/html/rfc4122) format (unique to each project)
+- **Stream ID** - `uuid` unique ID in [RFC 4122 v4](https://tools.ietf.org/html/rfc4122) format (unique to each project)
 - **Author** - `string`
 - **Timestamp** - `time_t` timestamp in seconds from the Unix epoch
 - **Payload** - `string` or `binary`
@@ -46,7 +46,7 @@ delta = {
                  [ uid_3, sid_3, mesh_3, material/colour_3, metadata_3, authoring_tool_3, ... ], 
                  ... 
               ],
-   "deleted": [ sid_4, sid_5, sid_6, ... ],
+   "deleted": [ uid_4, uid_5, uid_6, ... ],
    "updated": [ 
                  [ uid_7, sid_7, mesh_7, material/colour_7, metadata_7, authoring_tool_7, ... ], 
                  [ uid_8, sid_8, mesh_8, material/colour_8, metadata_8, authoring_tool_8, ... ], 
