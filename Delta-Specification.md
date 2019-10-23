@@ -10,7 +10,7 @@ Therefore, there is a need to maintain a set of **converters** that provide the 
 * **Each object has a unique and a shared ID.** Each object by definition requires a unique ID (UID) in order to uniquely identify it. In addition, it also requires a shared ID (SID) which is shared across various instances/revisions of the same object over time.
 * **Not all objects have to have a visual representation.** There are objects that simply have no visual representation such as a renderable mesh attached. For instance, a steel beam can be represented by its `load capacity` and `length` in order to perform structural analysis calculations even though it would not be renderable directly as is.
 
-## Deltas
+# Delta
 
 A **Delta (∆)**  is a set of objects that have been identified as either `created`, `deleted` or `updated` between two applications. The trivial example is an empty set `{}` whereby no change has been detected. **Differencing** or **_"diffing"_** for short is then the process of establishing the delta set of objects between two revisions or states of host applications holding the AEC information in memory.
 
@@ -26,7 +26,7 @@ However, it is important to note that differencing itself can be implemented at 
 
 Here, we only concentrate on the object-level differencing (Level 1). Objects are being freely exchanged but it is the application's responsibility to determine what happens with this information on the client side. For instance, the receiving application might decide to consume only some of the updates, ignore all of them or pass them on unmodified depending on the user requirements and input. Note that the source application is the one responsible for notifying what the deltas/changes are between itself and the receiving application.
 
-### Delta Definition
+## Delta Definition
 > _Delta definition is currently a work in progress and will be updated over the next two quarters._
 
 Each delta set should have the following base fields in order to properly identify the authorship and ownership of the information that is carried within.
@@ -37,9 +37,25 @@ Each delta set should have the following base fields in order to properly identi
 - **Cryptographic signature** - signed by a private key of the author, i.e. an [RSA cryptosystem](https://en.wikipedia.org/wiki/RSA_(cryptosystem)) of the delta itself
 
 In a JavaScript notation, the encoding of a delta would look like this:
-```
+```js
 delta = {
-  "stream_id": <uuid>,
+    "stream_id": <uuid>,
+    "payload": <binary>
+    "revision_A": from_id,
+    "revision_B": to_id,
+    "timestamp": <time_t>,
+    "signature": <base64 AES string>,
+    "sender": <string> // E.g. BHoM, 3D Repo, Speckle, etc.
+}
+```
+
+## Payload
+
+Each delta stream carries a specific binary payload that constitutes the delta change being communicated between two applications in a client/server or peer-to-peer setting. The design of the AEC Deltas framework does not prescribe any specific payload encoding as the aim is to deliver the most flexible system possible. Therefore, it is not necessarily enforceable that the receiving application will be able to interpret all of the supplied data. For instance, there is no guarantee that there always will be a one-to-one mapping between properties of steel beam in Revit vs Tekla. Therefore, an abstraction of the underlying specification is currently achieved via the BHoM library which provides low-level object definitions for the most common object types that are being exchanged in the AEC context, currently mostly structural analysis data with more being added, see here: https://github.com/BHoM/BHoM_Engine
+
+Thus, a single delta payload shall have the following components:
+```js
+payload = {
   "created": [ 
                  [ uid_1, sid_1, mesh_1, material/colour_1, metadata_1, authoring_tool_1, ... ], 
                  [ uid_2, sid_2, mesh_2, material/colour_2, metadata_2, authoring_tool_2, ... ], 
@@ -53,11 +69,6 @@ delta = {
                  [ uid_9, sid_9, mesh_9, material/colour_9, metadata_9, authoring_tool_9, ... ], 
                  ... 
                ]
-   "revision_A": from_id,
-   "revision_B": to_id,
-   "timestamp": <time_t>,
-   "signature": <base64 AES string>,
-   "sender": <string> // E.g. BHoM, 3D Repo, Speckle, etc.
 }
 ```
 
@@ -119,4 +130,6 @@ In Scenario 3b, two different clients, say `A` and `B`, retrieve the same revisi
 ![scenario4](https://user-images.githubusercontent.com/3008807/62529407-7c05a400-b836-11e9-9a96-fec27e8bb752.png)
 ### Scenario 4
 In Scenario 4, a client is passing a revision from server `01` to server `02`. However, `02` is already at the latest revision, thus the delta calculated by the client is `null` and no further data needs to be exchanged. The return message then indicates the transaction completed successfully.
+
+
 
