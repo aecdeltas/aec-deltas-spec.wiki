@@ -22,26 +22,32 @@ Each delta will be accompanied by a digital signature which hashes the contents 
 In order to obtain a public-private key certificate, there are readily-available and free to use certificate authorities such as https://letsencrypt.org Another solution to consider is a distributed cloud storage system [EdgeFS](http://edgefs.io) which provides high throughout with on-write automatic synchronisation across geographically distributed locations.
 
 ## User Authentication
+User authentication is one of the main components of the AEC Deltas framework as it enables secure access to the system and at the same time prevents unauthorised users from accessing potentially sensitive data. In this context, an email address is considered a unique identifier while the Microsoft Active Directory (AD) is to eventually become the base system for authentication across the network. The ultimate goal is to enable remote access to client/server infrastructure of various interconnected systems within the network. The base case is being provided by 3D Repo, Speckle and BHoM library. Even though BHoM supports custom workflows and data transfers in a peer-to-peer fashion, it currently does not support user authentication. Instead, the respective connectivity toolkits have to either request user's credential on login or rely on user-supplied API keys.
 
-* Speckle - ocid openconnect
+![diagram](https://user-images.githubusercontent.com/3008807/67388684-0be30080-f591-11e9-8d44-e29dd2869fa1.png)
+
+* 3D Repo - Cookie-based authentication (username/password) + API keys
+* Speckle - OCID openconnect
 * BHoM - LDAP Toolkit (not yet implemented)
-* 3D Repo - Custom + API keys
 
-Email address is a unique identifier
+### 3D Repo
+3D Repo supports a cookie-based authentication given a username/email and a password combination. To authentication subsequent API calls using the cookie-based authentication, each HTTP header needs to carry the following: `Cookie: connect.sid=:sessionId` as further explained in the API docs: https://3drepo.github.io/3drepo.io/#api-Authentication
 
-Active directory is the base system for authentication.
+Alternatively, it is possible to generate API keys for individual users which then need to be appended to the requests between the client and the server. This is a high-entropy automatically generated token which, however, increases the security risks since the same key is used for multiple sessions. See details here: https://3drepo.github.io/3drepo.io/#api-User-generateApiKey
 
-## BHoM
-Encryption is currently possible, however, user authentication is not implemented yet. One approach is to implement Speckle Works user authentication system for temporary verification of users using cookie based authentication: https://speckleworks.github.io/SpeckleSpecs/#userlogin
+For convenience and ease of access the use of API keys for authentication is currently the preferred way of integrating 3D Repo with other systems such as BHoM via the 3D Repo toolkit: https://github.com/BHoM/3DRepo_Toolkit
 
-Currently used as a local application
-Aim to use via socket toolkit between different machines
 
-## Speckle Works
+### Speckle Works
 
-## 3D Repo
+### BHoM
+Encryption is possible, however, user authentication is not implemented yet. One approach is to implement Speckle Works user authentication system for temporary verification of users using cookie based authentication: https://speckleworks.github.io/SpeckleSpecs/#userlogin
 
-TODO: Jozef to draw a diagram
+The problem spans from the fact that BHoM is currently used only as a local application. The long-term aim is to use BHoM via socket toolkit between two or more different machines across a network connection.
+
+
+
+
 
 # Authorship Verification
 User and machine name
