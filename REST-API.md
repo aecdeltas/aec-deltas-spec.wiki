@@ -212,7 +212,7 @@ Responses:
         }
     }
     ```
-- If `project_id`, `stream_id`, `revision_id_01` or `revision_id_02` are not found: `404 (Not Found)`
+- If `project_id` and `stream_id` are not found: `404 (Not Found)`
 - If `revision_id_01`, `revision_id_02` are the same or invalid: `400 (Bad Request)`
 
 
