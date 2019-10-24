@@ -1,8 +1,8 @@
 |id |Concept description|Example|AECdeltas naming |Speckle naming | 3D repo naming | BHoM naming | Other proposed namings | Notes |
 |---|--------|--------------------|-------|--------|--------|-------|---------|---------------|
 |1  |Container for the "containers" (2) (collection of collections of objects)   |An entire building | Project | Project | Project (/federation?) |-  |||
-|2  |Container for the objects |Part of a building (e.g. a portal frame; mep pipes)  |Stream |Stream |Model |-  |Container, Project  ||
-|3  |Given state in time of the Container (2) | |Revision   |(Parent) Stream|  |   |Version, Revision, State, Snapshot, LampPost, Checkpoint||
+|2  |Container for the objects |Part of a building (e.g. a portal frame; mep pipes)  |Stream |(Parent) Stream |Model |-  |Container, Project  ||
+|3  |Given state in time of the Container (2) | |Revision   |(Child) Stream|  |   |Version, Revision, State, Snapshot, LampPost, Checkpoint||
 |4  |Upload on the online "container" (3) | |Upload |   |  |Push   |POST, PUT   ||
 |5  |Download from the online "container" (3) | |Download   |   |  |Pull   |GET ||
 |6  |Delta: Objects added in the UI   |E.g. an user creates a new object; that object will then be pushed online on the container   |OnlyA  |   |  |ToBeCreated|New, Created, OnlySetA, AOnly   |In BHoM, the point of view for the object status is looking from the external software. E.g. Created = it's been added in the external software |
