@@ -264,7 +264,7 @@ Returns a `project_userAccess` json with the user permissions/admin status.
 GET /{project_id}/users/{user_id}/permissions
 ```
 
-####  Get user permission for a Stream
+####  Get user permission for a Project's Stream
 Returns a `stream_UserAccess` json with the user permissions status.
 ```js
 GET /{project_id}/{stream_id}/{user_id}/permissions
@@ -276,7 +276,7 @@ User access level defaults to project default upon creation.
 POST /{project_id}/users/{user_id}
 ```
 
-#### Add an user to the Stream
+#### Add an user to a Project's Stream
 User access level defaults to project default upon creation.
 ```js
 POST /{project_id}/{stream_id}/users/{user_id}
