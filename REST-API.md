@@ -1,6 +1,7 @@
 # Required End-points
 <!-- Start Document Outline -->
 
+
 * [Set up](#set-up)
 	* [Create a Project](#create-a-project)
 	* [Delete a Project](#delete-a-project)
@@ -14,15 +15,14 @@
 	* [Get Delta between two Revisions (diff Revisions)](#get-delta-between-two-revisions-diff-revisions)
 	* [Upload a new Revision](#upload-a-new-revision)
 * [Users and permissions](#users-and-permissions)
+	* [Get user permissions for a Project](#get-user-permissions-for-a-project)
+	* [Get user permission for a Stream](#get-user-permission-for-a-stream)
 	* [Add an user to the Project](#add-an-user-to-the-project)
-	* [Make an user Project Admin](#make-an-user-project-admin)
-	* [Modify user permissions to the Project](#modify-user-permissions-to-the-project)
-	* [Remove user permission to the Project](#remove-user-permission-to-the-project)
-	* [Get user permission to the Project](#get-user-permission-to-the-project)
-	* [Add user permission to the Stream](#add-user-permission-to-the-stream)
-	* [Modify user permission to the Stream](#modify-user-permission-to-the-stream)
-	* [Remove user permission to the Stream](#remove-user-permission-to-the-stream)
-	* [Get user permission to the Stream](#get-user-permission-to-the-stream)
+	* [Add an user to the Stream](#add-an-user-to-the-stream)
+	* [Modify single User permissions status for a Project](#modify-single-user-permissions-status-for-a-project)
+	* [Modify single User permissions for a Project's Stream](#modify-single-user-permissions-for-a-projects-stream)
+	* [Set default User permissions for a Project](#set-default-user-permissions-for-a-project)
+	* [Set default User permissions for a Project' Stream](#set-default-user-permissions-for-a-project-stream)
 
 <!-- End Document Outline -->
 
