@@ -40,6 +40,19 @@ For convenience and ease of access the use of API keys for authentication is cur
 
 ### Speckle Works
 
+Speckle implements several authentication strategies for end-user identity verification. Specifically, these are: 
+- Default (email + password)
+- Active Directory
+- Github
+- Twitter
+- Auth0 (integration gateway with others, such as Google Accounts). 
+
+All API requests are authenticated via a JWT token. A JWT token is obtained by a user upon successfully logging in/registering via the methods described above. They have a defined expiration date, after which a renewal is needed. For certain API endpoints, such as resource retrieval, authentication is optional. Nevertheless, access is refused if the resource is marked as private. 
+
+Permissions wise, Speckle implements a Discretionary Access Control protocol: each end-user is the owner of any data she or he creates, and can grant read or write permissions to whoever she or he needs to, based on the collaborative needs of the task at hand. 
+
+At a server deployment level, the recommended approach is to have a proxy server (e.g., nginx) in front of the server application. At this infrastructural level, server maintainers need to enable traffic encryption via standard protocols (SSL/TLS). 
+
 ### BHoM
 Encryption is possible, however, user authentication is not implemented yet. One approach is to implement Speckle Works user authentication system for temporary verification of users using cookie based authentication: https://speckleworks.github.io/SpeckleSpecs/#userlogin
 
