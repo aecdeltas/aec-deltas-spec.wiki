@@ -1,5 +1,3 @@
-
-
 # Required End-points
 <!-- Start Document Outline -->
 
@@ -260,20 +258,73 @@ Responses:
 
 ### Users and permissions
 
+####  Get user permissions for a Project
+Returns a `project_userAccess` json with the user permissions/admin status.
+```js
+GET /{project_id}/users/{user_id}/permissions
+```
+
+####  Get user permission for a Stream
+Returns a `stream_UserAccess` json with the user permissions status.
+```js
+GET /{project_id}/{stream_id}/{user_id}/permissions
+```
+
 #### Add an user to the Project
 User access level defaults to project default upon creation.
+```js
+POST /{project_id}/users/{user_id}
+```
 
-####  Make an user Project Admin
+#### Add an user to the Stream
+User access level defaults to project default upon creation.
+```js
+POST /{project_id}/{stream_id}/{user_id}
+```
 
-####  Modify user permissions to the Project
-E.g. modify single or multiple permissions
+####  Modify single User permissions status for a Project
+This can be used to:
+- modify one or more permissions for an user of a Project: add/remove/modify one or more permission
+- make an user Project Admin / remove Admin status for an user
 
-####  Remove user permission to the Project
-E.g. make an user Admin
+User access level set with this overrides the Project's default permissions for the user specified.
 
-####  Get user permission to the Project
-####  Add user permission to the Stream
-Add user permission to the stream (access level defers to project where conflicted)
-####  Modify user permission to the Stream
-####  Remove user permission to the Stream
-####  Get user permission to the Stream
+```js
+PUT /{project_id}/users/{user_id}/permissions
+{
+    project_userAccess = {}
+}
+```
+
+####  Modify single User permissions for a Project's Stream
+This can be used to modify one or more permissions for an user of a Project's Stream: add/remove/modify one or more permission.
+
+User access level defers to parent Project's default permissions where not specified.
+User access level set with this overrides the Project's Stream default permissions for the user specified.
+
+```js
+PUT /{project_id}/{stream_id}/{user_id}/permissions
+{
+    stream_userAccess = {}
+}
+```
+
+####  Set default User permissions for a Project
+Set the default user permissions for a certain project.
+
+```js
+PUT /{project_id}/permissions
+{
+    project_userAccess = {}
+}
+```
+
+####  Set default User permissions for a Project' Stream
+Set the default user permissions for a certain Project's Stream.
+
+```js
+PUT /{project_id}/{stream_id}/permissions
+{
+    stream_userAccess = {}
+}
+```
