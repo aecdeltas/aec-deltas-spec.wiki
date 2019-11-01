@@ -279,7 +279,7 @@ POST /{project_id}/users/{user_id}
 #### Add an user to the Stream
 User access level defaults to project default upon creation.
 ```js
-POST /{project_id}/{stream_id}/{user_id}
+POST /{project_id}/{stream_id}/users/{user_id}
 ```
 
 ####  Modify single User permissions status for a Project
@@ -303,7 +303,7 @@ User access level defers to parent Project's default permissions where not speci
 User access level set with this overrides the Project's Stream default permissions for the user specified.
 
 ```js
-PUT /{project_id}/{stream_id}/{user_id}/permissions
+PUT /{project_id}/{stream_id}/users/{user_id}/permissions
 {
     stream_userAccess = {}
 }
@@ -328,3 +328,4 @@ PUT /{project_id}/{stream_id}/permissions
     stream_userAccess = {}
 }
 ```
+
