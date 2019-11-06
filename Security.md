@@ -24,7 +24,8 @@ In order to obtain a public-private key certificate, there are readily-available
 ## User Authentication
 User authentication is one of the main components of the AEC Deltas framework as it enables secure access to the system and at the same time prevents unauthorised users from accessing potentially sensitive data. In this context, an email address is considered a unique identifier while the Microsoft Active Directory (AD) is to eventually become the base system for authentication across the network. The ultimate goal is to enable remote access to client/server infrastructure of various interconnected systems within the network. The base case is being provided by 3D Repo, Speckle and BHoM library. Even though BHoM supports custom workflows and data transfers in a peer-to-peer fashion, it currently does not support user authentication. Instead, the respective connectivity toolkits have to either request user's credential on login or rely on user-supplied API keys.
 
-![diagram](https://user-images.githubusercontent.com/3008807/67388684-0be30080-f591-11e9-8d44-e29dd2869fa1.png)
+![authentication](https://user-images.githubusercontent.com/3008807/68326523-80ef2380-00c3-11ea-98a9-ce5afadd218e.png)
+
 
 * 3D Repo - Cookie-based authentication (username/password) + API keys
 * Speckle - OCID openconnect
