@@ -3,3 +3,6 @@
 
 - Web sockets for event updates
 - But direct requests for actual data retrieval
+
+
+## Web Socket Notifications
