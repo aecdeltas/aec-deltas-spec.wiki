@@ -27,7 +27,7 @@ However, it is important to note that differencing itself can be implemented at 
 Here, we only concentrate on the object-level differencing (Level 1). Objects are being freely exchanged but it is the application's responsibility to determine what happens with this information on the client side. For instance, the receiving application might decide to consume only some of the updates, ignore all of them or pass them on unmodified depending on the user requirements and input. Note that the source application is the one responsible for notifying what the deltas/changes are between itself and the receiving application.
 
 ## Delta Definition
-> _Delta definition is currently a work in progress and will be updated over the next two quarters._
+> _Delta definition is currently a work in progress and might be updated in the future._
 
 Each delta set should have the following base fields in order to properly identify the authorship and ownership of the information that is carried within.
 - **Stream ID** - `uuid` unique ID in [RFC 4122 v4](https://tools.ietf.org/html/rfc4122) format (unique to each project)
@@ -73,7 +73,7 @@ payload = {
 ```
 
 # Dataflow
-> _Dataflow is currently a work in progress and will be updated over the next two quarters._
+> _Dataflow is currently a work in progress and might be updated in the future._
 
 Establishing the correct dataflow between various applications and servers is essential to proper design of the delta set and the subsequent communication protocol.
 
@@ -121,7 +121,7 @@ In Scenario 3a, two different clients, say `A` and `B`, retrieve the same revisi
 ![scenario3b](https://user-images.githubusercontent.com/3008807/62529206-1e715780-b836-11e9-91e0-078037a95edc.png)
 ### Scenario 3b
 
-> _This scenario will be updated and expanded upon in the next two quarters._
+> _This scenario might be updated and expanded upon in the future._
 
 In Scenario 3b, two different clients, say `A` and `B`, retrieve the same revision potentially from different sources and then attempt to push their respective changes enacting Scenario 2 and 3a. However, instead of concluding with sending a delta back to the server, client `A` performs local updates and then enacts Scenario 1 in order to advance the revision further. The return message then indicates the transaction completed successfully.
 
