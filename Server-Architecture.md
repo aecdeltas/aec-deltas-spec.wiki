@@ -22,8 +22,8 @@ Visualising your data comes in handy in making decisions or for monitoring the p
 ![Tunnel - Rev02](https://user-images.githubusercontent.com/19904513/73350715-776df580-4285-11ea-88ee-780bebc56de0.jpg)
 
 Detect and visualise model changes in a 3D environment. Model comparison is based solely on geometry and object IDs are not taken into account. Geometrical model changes are visualised as following:
-- Green for anything additional
-- Red for anything deleted
+- Green for anything Added
+- Red for anything Deleted
 <p align="center">
   <img src="https://user-images.githubusercontent.com/19904513/73351084-32968e80-4286-11ea-8834-9d61b6888d6a.gif">
 </p>
@@ -47,9 +47,25 @@ In order to establish a live link between 3D Repo's database and Power BI, you w
 - api1.www.3drepo.io/api/_teamspace_/_model_/revision/master/head/meta/all.json?key=_APIKey_
 - api1.www.3drepo.io/api/_teamspace_/_model_/revision/_rev_/meta/all.json?key=_APIKey_
 
+To perform a client-side diffing, you can append 'Get all metadata by revision' query (revision 01) to the 'Get all metadata' table (the latest model revision/revision 02. When merging the results of both API queries into a single table (All Metadata), ensure that you add a custom field 'Revision' with the relevant value attributed to each row. This way you will be able to distinguish revisions.
 
 ![Web API Request](https://user-images.githubusercontent.com/19904513/73351597-41ca0c00-4287-11ea-8b19-a69aa8514338.jpg)
 ![Query Table](https://user-images.githubusercontent.com/19904513/73351622-50b0be80-4287-11ea-8750-5f8f2e06ed1a.jpg)
+
+## Calculated Value (client-side diffing)
+Create a new quick measure in your Power BI Fields to highlight the change between revisions. In this example, we will calculate the Volume Difference of each element by querying 'Element:Volume' parameter value.
+
+<pre>
+Volume Difference = 
+VAR __BASELINE_VALUE =
+	CALCULATE(
+		SUM('All Metadata'[Element:Volume]),
+		'All Metadata'[Revision] IN { "Rev01" }
+	)
+VAR __MEASURE_VALUE = SUM('All Metadata'[Element:Volume])
+RETURN
+	IF(NOT ISBLANK(__MEASURE_VALUE), __MEASURE_VALUE - __BASELINE_VALUE)
+</pre>
 
 <p align="center">
   <img src="https://user-images.githubusercontent.com/19904513/73351677-73db6e00-4287-11ea-81c5-aadbcec1f3eb.gif">
