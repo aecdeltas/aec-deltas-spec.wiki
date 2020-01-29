@@ -14,8 +14,10 @@
 - Record 3D & Data changes in models
 
 
-![Power BI API Diagram](https://user-images.githubusercontent.com/19904513/73356988-72b03e00-4293-11ea-8fc8-9d477015428a.jpg)
+![Power BI API Diagram](https://user-images.githubusercontent.com/19904513/73357221-dcc8e300-4293-11ea-965d-f39b8e1abee3.jpg)
+## Custom Dashboard
 ![Dashboard](https://user-images.githubusercontent.com/19904513/73350573-35dd4a80-4285-11ea-829a-9b6741d8133c.jpg)
+## 3D Model 
 ![Tunnel - Rev02](https://user-images.githubusercontent.com/19904513/73350715-776df580-4285-11ea-88ee-780bebc56de0.jpg)
 
 <p align="center">
