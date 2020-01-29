@@ -16,19 +16,36 @@
 
 ![Power BI API Diagram](https://user-images.githubusercontent.com/19904513/73357221-dcc8e300-4293-11ea-965d-f39b8e1abee3.jpg)
 ## Custom Dashboard
+Visualising your data comes in handy in making decisions or for monitoring the progress of your model. Visualise your project’s data through interactive dashboards using [Power BI](https://powerbi.microsoft.com/en-us/).
 ![Dashboard](https://user-images.githubusercontent.com/19904513/73350573-35dd4a80-4285-11ea-829a-9b6741d8133c.jpg)
 ## 3D Model 
 ![Tunnel - Rev02](https://user-images.githubusercontent.com/19904513/73350715-776df580-4285-11ea-88ee-780bebc56de0.jpg)
 
+Detect and visualise model changes in a 3D environment. Model comparison is based solely on geometry and object IDs are not taken into account. Geometrical model changes are visualised as following:
+- Green for anything additional
+- Red for anything deleted
 <p align="center">
   <img src="https://user-images.githubusercontent.com/19904513/73351084-32968e80-4286-11ea-8834-9d61b6888d6a.gif">
 </p>
 
+## 3D Diff
 ![3D Diff](https://user-images.githubusercontent.com/19904513/73351525-1d6e2f80-4287-11ea-95cc-c9af5a820cb5.jpg)
+## Model Data
+3D Model contains metadata at an object level. Any custom and default data is exported from the authoring tool. You can access this data via a web browser or using APIs.
+ 
 ![Element Data](https://user-images.githubusercontent.com/19904513/73351750-966d8700-4287-11ea-8077-f40655deb308.jpg)
+
+## 3D Repo API
+[3D Repo’s API](https://3drepo.github.io/3drepo.io/) allows access and interaction with the wealth of data stored on 3D Repo’s servers. In fact, the API is utilised by 3D Repo’s online interface, meaning that all of the functionalities seen there can also be accessed via the API.
+You can query any of your models for their [metadata](https://3drepo.github.io/3drepo.io/#api-Meta) and filter through various revisions, should there be any. In this particular case, we will perform GET Request for the 'Get all metadata' and 'Get all metadata by revision'. Response to our API call will be a serialised JSON. 
 
 ![API Call Metadata All](https://user-images.githubusercontent.com/19904513/73351939-f3693d00-4287-11ea-8af1-de490e29f882.jpg)
 ![Get Metadata of a Specific revision](https://user-images.githubusercontent.com/19904513/73351964-03811c80-4288-11ea-91e5-0d2cb637f1aa.jpg)
+
+## Power BI Query
+In order to establish a live link between 3D Repo's database and Power BI, you will need to create a new Query. In this case, you will get data from Web and for the URL link, you can use a href link (URL) as written in the [API Docs](https://3drepo.github.io/3drepo.io/#api-Meta-getAllMetadata). In order to highlight the difference (Delta) between revisions, we will need to perform the following GET Requests:
+- api1.www.3drepo.io/api/_teamspace_/_model_/revision/master/head/meta/all.json?key=_APIKey_
+- api1.www.3drepo.io/api/_teamspace_/_model_/revision/_rev_/meta/all.json?key=_APIKey_
 
 
 ![Web API Request](https://user-images.githubusercontent.com/19904513/73351597-41ca0c00-4287-11ea-8b19-a69aa8514338.jpg)
