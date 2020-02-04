@@ -73,10 +73,14 @@ RETURN
 
 ## 3D Diff (in Speckle)
 
-![Diff](https://user-images.githubusercontent.com/22736626/73766133-806f3300-476d-11ea-8b18-187b622441ed.PNG)
+
+
+
+![MeshPartial](https://user-images.githubusercontent.com/22736626/73766138-8107c980-476d-11ea-8132-16c072b8741c.jpg)
 ![MeshAll](https://user-images.githubusercontent.com/22736626/73766135-8107c980-476d-11ea-87b5-ecee65313f20.png)
 ![MeshDiff](https://user-images.githubusercontent.com/22736626/73766137-8107c980-476d-11ea-9715-716fa165bcd2.jpg)
-![MeshPartial](https://user-images.githubusercontent.com/22736626/73766138-8107c980-476d-11ea-8132-16c072b8741c.jpg)
+
+![Diff](https://user-images.githubusercontent.com/22736626/73766133-806f3300-476d-11ea-8b18-187b622441ed.PNG)
 
 
 
