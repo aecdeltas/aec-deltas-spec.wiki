@@ -89,7 +89,34 @@ Diffing between Revision_A and Revision_B:
 
 Implementation of the diffing response (between Revision_A and Revision_B) as specified in the [REST API](https://github.com/aecdeltas/aec-deltas-spec/wiki/REST-API#get-delta-between-two-revisions-diff-revisions), through a locally cloned Speckle Server:
 
-![Diff](https://user-images.githubusercontent.com/22736626/73766133-806f3300-476d-11ea-8b18-187b622441ed.PNG)
+```js
+{
+	"success": true,
+	"revision_datetime": "2/4/2020, 4:15:41 PM",
+	"autor": {
+		"name": "Paul",
+		"surname": "Poinet",
+		"_id": "5dfa34188b094663fcd94381",
+		"email": "poinetp@gmail.com",
+		"company": "UCL"
+	},
+	"delta": {
+		"created": [530 items],
+		"deleted": [],
+		"common": [3401 items]
+	},
+	"revision_A": {
+		"id": "Zt0Jg36lp",
+		"updatedAt": "2/4/2020, 3:08:00 PM",
+		"sender": "Grasshopper"
+	},
+	"revision_B": {
+		"id": "F9UVibS-C",
+		"updatedAt": "2/4/2020, 3:08:00 PM",
+		"sender": "Grasshopper"
+	}
+}
+```
 
 
 
