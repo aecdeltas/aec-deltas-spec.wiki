@@ -76,15 +76,19 @@ RETURN
 
 
 Revision_A:
+
 ![MeshPartial](https://user-images.githubusercontent.com/22736626/73766138-8107c980-476d-11ea-8132-16c072b8741c.jpg)
 
 Revision_B:
+
 ![MeshAll](https://user-images.githubusercontent.com/22736626/73766135-8107c980-476d-11ea-87b5-ecee65313f20.png)
 
 Diffing between Revision_A and Revision_B:
+
 ![MeshDiff](https://user-images.githubusercontent.com/22736626/73766137-8107c980-476d-11ea-9715-716fa165bcd2.jpg)
 
-Implementation of the diffing response as specified in the [REST API](https://github.com/aecdeltas/aec-deltas-spec/wiki/REST-API#get-delta-between-two-revisions-diff-revisions), through a locally cloned Speckle Server.
+Implementation of the diffing response as specified in the [REST API](https://github.com/aecdeltas/aec-deltas-spec/wiki/REST-API#get-delta-between-two-revisions-diff-revisions), through a locally cloned Speckle Server:
+
 ![Diff](https://user-images.githubusercontent.com/22736626/73766133-806f3300-476d-11ea-8b18-187b622441ed.PNG)
 
 
