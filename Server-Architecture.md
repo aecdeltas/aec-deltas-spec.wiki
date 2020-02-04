@@ -28,7 +28,7 @@ Detect and visualise model changes in a 3D environment. Model comparison is base
   <img src="https://user-images.githubusercontent.com/19904513/73351084-32968e80-4286-11ea-8834-9d61b6888d6a.gif">
 </p>
 
-## 3D Diff
+## 3D Diff (in 3D repo)
 ![3D Diff](https://user-images.githubusercontent.com/19904513/73351525-1d6e2f80-4287-11ea-95cc-c9af5a820cb5.jpg)
 ## Model Data
 3D Model contains metadata at an object level. Any custom and default data is exported from the authoring tool. You can access this data via a web browser or using APIs.
@@ -71,7 +71,7 @@ RETURN
   <img src="https://user-images.githubusercontent.com/19904513/73351677-73db6e00-4287-11ea-81c5-aadbcec1f3eb.gif">
 </p>
 
-
+## 3D Diff (in Speckle)
 
 
 
