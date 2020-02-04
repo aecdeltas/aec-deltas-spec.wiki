@@ -76,29 +76,29 @@ Implementation of the diffing response (between Revision_A and Revision_B) as sp
 
 ```js
 {
-"success": true,
-"revision_datetime": "2/4/2020, 4:15:41 PM",
-"autor": {
-"name": "Paul",
-"surname": "Poinet",
-"_id": "5dfa34188b094663fcd94381",
-"email": "poinetp@gmail.com",
-"company": "UCL"
-},
-"delta": {
-"created": [530 items],
-"deleted": [],
-"common": [3401 items]
-},
-"revision_A": {
-"id": "Zt0Jg36lp",
-"updatedAt": "2/4/2020, 3:08:00 PM",
-"sender": "Grasshopper"
-},
-"revision_B": {
-"id": "F9UVibS-C",
-"updatedAt": "2/4/2020, 3:08:00 PM",
-"sender": "Grasshopper"
-}
+	"success": true,
+	"revision_datetime": "2/4/2020, 4:15:41 PM",
+	"autor": {
+		"name": "Paul",
+		"surname": "Poinet",
+		"_id": "5dfa34188b094663fcd94381",
+		"email": "poinetp@gmail.com",
+		"company": "UCL"
+	},
+	"delta": {
+		"created": [530 items],
+		"deleted": [],
+		"common": [3401 items]
+	},
+	"revision_A": {
+		"id": "Zt0Jg36lp",
+		"updatedAt": "2/4/2020, 3:08:00 PM",
+		"sender": "Grasshopper"
+	},
+	"revision_B": {
+		"id": "F9UVibS-C",
+		"updatedAt": "2/4/2020, 3:08:00 PM",
+		"sender": "Grasshopper"
+	}
 }
 ```
