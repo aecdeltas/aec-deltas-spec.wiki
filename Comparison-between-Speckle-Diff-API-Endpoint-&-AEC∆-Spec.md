@@ -72,8 +72,6 @@ Diffing between Revision_A and Revision_B:
 
 Implementation of the diffing response (between Revision_A and Revision_B) as specified in the [REST API](https://github.com/aecdeltas/aec-deltas-spec/wiki/REST-API#get-delta-between-two-revisions-diff-revisions), through a locally cloned Speckle Server:
 
-![Diff](https://user-images.githubusercontent.com/22736626/73766133-806f3300-476d-11ea-8b18-187b622441ed.PNG)
-
 ```js
 {
 	"success": true,
