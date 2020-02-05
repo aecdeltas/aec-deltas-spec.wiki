@@ -210,25 +210,19 @@ When dragging the slider, a badge below it will update and inform you on the num
 
 ![fixrelease](https://user-images.githubusercontent.com/22736626/73867820-38b8dc00-483f-11ea-8b34-88c30c87b715.gif)
 
-  - <v-icon>search</v-icon> You can query streams by tag(s) - that you previously entered through the <a href="/docs/web/management">management interface</a> - with the search bar situated below the time range slider.
-  ![](~/assets/docs/webapp/speckleviz/queryselector.png){.my-4 .elevation-5 }
-  - <v-icon>color_lens</v-icon> The graph's layout and edges display can be customized through the toolbar buttons ```EDGES DISPLAY``` and ```GRAPH LAYOUT```. Regarding the edges display, you can choose between ```Line```, ```Arc```, ```Diagonal Horizontal```, ```Diagonal Vertical``` and ```Diagonal Smart```. You can also set the overall graph's layout as ```Free```, ```Horizontal``` or ```Vertical```
-  ![](~/assets/docs/webapp/speckleviz/layouts.gif){.my-4 .elevation-5 }
-  - <v-icon>save_alt</v-icon> Finally, you can save your graph as .PNG and share it with your team!
-  ![](~/assets/docs/webapp/speckleviz/saveaspng.gif){.my-4 .elevation-5 }
+- You can query streams by tag(s) (which you previously set through the management interface) with the search bar situated below the time range slider.
 
-  ## Example
-  The video below showcases how the graph can be deployed onto a design data set, from design to fabrication stages.
+![queryselector](https://user-images.githubusercontent.com/22736626/73867912-6f8ef200-483f-11ea-8984-e888ed7edfb8.png)
 
-  <v-card tile height="360" class="mt-3 mb-5" width="640" :elevation="10" color="black">
-  <iframe
-    align="top"
-    height="382"
-    width="640"
-    frameborder="0"
-    style="border:0"
-    allowfullscreen src="https://player.vimeo.com/video/373740855" allow="autoplay; fullscreen"></iframe>
-  </v-card>
+- The graph's layout and edges display can be customized through the toolbar buttons ```EDGES DISPLAY``` and ```GRAPH LAYOUT```. Regarding the edges display, you can choose between ```Line```, ```Arc```, ```Diagonal Horizontal```, ```Diagonal Vertical``` and ```Diagonal Smart```. You can also set the overall graph's layout as ```Free```, ```Horizontal``` or ```Vertical```
 
+![layouts](https://user-images.githubusercontent.com/22736626/73868044-af55d980-483f-11ea-984c-859b7033bddd.gif)
+
+- Finally, you can save your graph as .PNG and share it with your team!
+
+![saveaspng](https://user-images.githubusercontent.com/22736626/73868065-be3c8c00-483f-11ea-930e-996cbd5befee.gif)
+
+### Example
+[This video](https://vimeo.com/373740855) showcases how the graph can be deployed onto a design data set, from design to fabrication stages.
 
 
