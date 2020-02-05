@@ -132,21 +132,21 @@ The diffing response (between Revision_A and Revision_B) as specified in the [RE
 
 ![where](https://user-images.githubusercontent.com/22736626/73865291-eecdf700-483a-11ea-88e2-ec67e4b2d960.png)
 
---
+---
 
 ### Overview
 The SpeckeViz interface is divided into 2 main parts: the control interface (composed of the main toolbar, the time range slider and the tag query selector) and the graph canvas itself. Each of these is further explained throughout the next sections.
 
 ![specklevizinterface2](https://user-images.githubusercontent.com/22736626/73865537-5421e800-483b-11ea-952c-0ac8a9eee07e.png)
 
---
+---
 
 #### Toolbar
 To interact with the graph, your main weapon of choice is the toolbar, located above the interface. Each command is further explained throughout the next sections.
 
 ![toolbarclientgraph](https://user-images.githubusercontent.com/22736626/73865969-f93cc080-483b-11ea-9674-c7f740dde388.png)
 
---
+---
 
 #### How to read the graph
 - Circle nodes represent <b>Senders</b> 🚀 and <b>Receivers</b> 📡 (a.k.a local clients)
@@ -158,7 +158,7 @@ To interact with the graph, your main weapon of choice is the toolbar, located a
 
 ![oldNew](https://user-images.githubusercontent.com/22736626/73866009-05c11900-483c-11ea-8b96-8d687fdc5c7b.PNG)
 
---
+---
 
 - The pink clusters group the local clients per software file, or document. Below, a Grasshopper session contains two Speckle Receivers and one Speckle Sender. For now, each type of document is represented by a logo, such as:
     - <b>Grasshopper:</b> 🦗
@@ -168,13 +168,13 @@ To interact with the graph, your main weapon of choice is the toolbar, located a
 
 ![clusterDoc](https://user-images.githubusercontent.com/22736626/73866404-b5968680-483c-11ea-922d-36304dc3ac3d.PNG)
 
---
+---
 
 - The blue clusters group the local clients per user. The user's initials and company are exposed. Below, someone from UCL instantiated 5 Speckle Receivers and 3 Speckle Senders.
 
 ![clusterUser](https://user-images.githubusercontent.com/22736626/73866628-145c0000-483d-11ea-88a6-24b9d9a15832.PNG)
 
---
+---
 
 ### How to interact with the graph
 
@@ -182,25 +182,25 @@ To interact with the graph, your main weapon of choice is the toolbar, located a
 
 ![moveNode](https://user-images.githubusercontent.com/22736626/73866690-3190ce80-483d-11ea-9159-01e910d241ac.gif)
 
---
+---
 
 - You can zoom in and zoom out by using the scroll wheel, and pan by holding left click on the background canvas and moving your mouse around it. If your graph disappears, you can still click on the GPS button situated on the toolbar, which will re-center it!
 
 ![scrollpanzooom2](https://user-images.githubusercontent.com/22736626/73866772-52f1ba80-483d-11ea-86d5-9f1ce2f4d239.gif)
 
---
+---
 
 - As mentioned above, the clients are grouped either by Document GUID or User GUID. You can switch between the two by using the toggle switch situated on left side of the toolbar.
 
 ![switchGroups](https://user-images.githubusercontent.com/22736626/73867345-75d09e80-483e-11ea-8d9f-93f1a56a1eaa.gif)
 
---
+---
 
 - Use the slider on the right side of the toolbar to expand/collapse the clusters. This might be useful to disentangle the wires and zoom in on a particular cluster.
 
 ![expandcollapse](https://user-images.githubusercontent.com/22736626/73867383-84b75100-483e-11ea-8911-5003e02af12a.gif)
 
---
+---
 
 - Right clicking on a stream will trigger a context menu from which you can:
     - view the stream within the viewer app
@@ -210,7 +210,7 @@ To interact with the graph, your main weapon of choice is the toolbar, located a
 
 ![streamMenu](https://user-images.githubusercontent.com/22736626/73867423-9862b780-483e-11ea-84b0-0488fabb91f1.png)
 
---
+---
 
 - Use the slider below the toolbar to select and highlight a specific timeframe of your project!
 
@@ -221,37 +221,37 @@ When dragging the slider, a badge below it will update and inform you on the num
 
 ![inspectTimeFrameSnap](https://user-images.githubusercontent.com/22736626/73867632-f1cae680-483e-11ea-8663-1e7048b4bb49.png)
 
---
+---
 
 - If you modify your project in any way (by adding/removing streams to it, for example), you might want to hit the refresh button situated on the toolbar as the graph <b>won't listen for changes and therefore won't update automatically</b>.
 
 ![refresh](https://user-images.githubusercontent.com/22736626/73867688-05764d00-483f-11ea-95a8-08acf6222620.gif)
 
---
+---
 
 - It is possible to anchor/release the graph by clicking on these icons situated on the toolbar.
 
 ![fixrelease](https://user-images.githubusercontent.com/22736626/73867820-38b8dc00-483f-11ea-8b34-88c30c87b715.gif)
 
---
+---
 
 - You can query streams by tag(s) (which you previously set through the management interface) with the search bar situated below the time range slider.
 
 ![queryselector](https://user-images.githubusercontent.com/22736626/73867912-6f8ef200-483f-11ea-8984-e888ed7edfb8.png)
 
---
+---
 
 - The graph's layout and edges display can be customized through the toolbar buttons ```EDGES DISPLAY``` and ```GRAPH LAYOUT```. Regarding the edges display, you can choose between ```Line```, ```Arc```, ```Diagonal Horizontal```, ```Diagonal Vertical``` and ```Diagonal Smart```. You can also set the overall graph's layout as ```Free```, ```Horizontal``` or ```Vertical```
 
 ![layouts](https://user-images.githubusercontent.com/22736626/73868044-af55d980-483f-11ea-984c-859b7033bddd.gif)
 
---
+---
 
 - Finally, you can save your graph as .PNG and share it with your team!
 
 ![saveaspng](https://user-images.githubusercontent.com/22736626/73868065-be3c8c00-483f-11ea-930e-996cbd5befee.gif)
 
---
+---
 
 ### Example
 [This video](https://vimeo.com/373740855) showcases how the graph can be deployed onto a design data set, from design to fabrication stages.
