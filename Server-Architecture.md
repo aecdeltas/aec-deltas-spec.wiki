@@ -71,8 +71,10 @@ RETURN
   <img src="https://user-images.githubusercontent.com/19904513/73351677-73db6e00-4287-11ea-81c5-aadbcec1f3eb.gif">
 </p>
 
-## 3D Diff (in Speckle)
 
+---
+
+## 3D Diff (in Speckle)
 
 
 Revision_A:
@@ -117,11 +119,40 @@ The diffing response (between Revision_A and Revision_B) as specified in the [RE
 	}
 }
 ```
-## SpeckleViz
 
-SpeckleViz has been implemented to help users getting a better understanding of the data flow of a specific Speckle Project across users, streams and documents. More information can be found [here](https://speckle.systems/docs/web/speckleviz).
+---
 
-![SpeckleViz-Interface2](https://user-images.githubusercontent.com/22736626/73771746-d694a400-4776-11ea-9533-0bf7b02cc4d3.PNG)
+## SpeckleViz (Project Architecture)
+
+[SpeckleViz](https://speckle.systems/docs/web/speckleviz) has been implemented to help users getting a better understanding of the data flow of a specific Speckle Project across users, streams and documents. As SpeckleViz directly reflects how your Streams are organized and relate to each other within a same Speckle Project, it will make more sense if your Streams have been created, named and organized in a meaningful way.
+
+### Where to find the graph
+  - You can simply find the graph at the <b>bottom of your Speckle Project's page</b>.
+  - Depending on how many Streams are contained within the Project and how many users have read/write access, the graph might take a few seconds to generate itself. So please be patient if you see a blank canvas at first.
+
+![where](https://user-images.githubusercontent.com/22736626/73865291-eecdf700-483a-11ea-88e2-ec67e4b2d960.png)
+
+### Overview
+The SpeckeViz interface is divided into 2 main parts: the control interface (composed of the main toolbar, the time range slider and the tag query selector) and the graph canvas itself. Each of these is further explained throughout the next sections.
+
+![specklevizinterface2](https://user-images.githubusercontent.com/22736626/73865537-5421e800-483b-11ea-952c-0ac8a9eee07e.png)
+
+#### Toolbar
+To interact with the graph, your main weapon of choice is the toolbar, located above the interface. Each command is further explained throughout the next sections.
+
+![toolbarclientgraph](https://user-images.githubusercontent.com/22736626/73865969-f93cc080-483b-11ea-9674-c7f740dde388.png)
+
+#### How to read the graph
+- Circle nodes represent <b>Senders</b> 🚀 and <b>Receivers</b> 📡 (a.k.a local clients)
+- Square nodes represent <b>Streams</b> 🛰️📦 (a.k.a a box of data on the cloud)
+- 🚀--->🛰️📦 This pattern represents data that has been shared to a <b>Stream</b> by a user through a <b>Sender</b>
+- 🛰️📦--->📡 This pattern represents data that has been retrieved by a user from a <b>Stream</b> through a <b>Receiver</b>
+- 🚀--->🛰️📦--->📡 This pattern is the sum of the two patterns above...
+- Generally, both nodes and edges are coloured according to their ```createdAt``` timestamps (dark blue for the newest created, light grey for the oldest). The edge's thickness corresponds to the number of objects being transferred through the respective stream.
+
+![oldNew](https://user-images.githubusercontent.com/22736626/73866009-05c11900-483c-11ea-8b96-8d687fdc5c7b.PNG)
+
+
 
 
 
