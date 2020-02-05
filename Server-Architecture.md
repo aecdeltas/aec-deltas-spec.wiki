@@ -152,15 +152,15 @@ To interact with the graph, your main weapon of choice is the toolbar, located a
 
 ![oldNew](https://user-images.githubusercontent.com/22736626/73866009-05c11900-483c-11ea-8b96-8d687fdc5c7b.PNG)
 
-- The pink clusters group the local clients per software file, or document. Below, a Grasshopper session contains two Speckle Receivers and one Speckle Sender.
-
-![clusterDoc](https://user-images.githubusercontent.com/22736626/73866404-b5968680-483c-11ea-922d-36304dc3ac3d.PNG)
-
-For now, each type of document is represented by a logo, such as:
+- The pink clusters group the local clients per software file, or document. Below, a Grasshopper session contains two Speckle Receivers and one Speckle Sender. For now, each type of document is represented by a logo, such as:
     - <b>Grasshopper:</b> 🦗
     - <b>Rhino3D:</b> 🦏
     - <b>Dynamo:</b> 🔧
     - <b>GSA:</b> 💎
+
+![clusterDoc](https://user-images.githubusercontent.com/22736626/73866404-b5968680-483c-11ea-922d-36304dc3ac3d.PNG)
+
+
 
 - The blue clusters group the local clients per user. The user's initials and company are exposed. Below, someone from UCL instantiated 5 Speckle Receivers and 3 Speckle Senders.
 
@@ -177,26 +177,39 @@ For now, each type of document is represented by a logo, such as:
 
 ![scrollpanzooom2](https://user-images.githubusercontent.com/22736626/73866772-52f1ba80-483d-11ea-86d5-9f1ce2f4d239.gif)
 
-  - <v-icon color="pink">group_work</v-icon><v-icon>compare_arrows</v-icon><v-icon color="blue">group_work</v-icon> As mentioned above, the clients are grouped either by Document GUID or User GUID. You can switch between the two by using the toggle switch situated on left side of the toolbar.
-  ![](~/assets/docs/webapp/speckleviz/switchGroups.gif){.my-4 .elevation-5 .border}
-  - <v-icon>group_work</v-icon><v-icon>tune</v-icon><v-icon>zoom_out_map</v-icon> Use the slider on the right side of the toolbar to expand/collapse the clusters. This might be useful to disentangle the wires and zoom in on a particular cluster.
-  ![](~/assets/docs/webapp/speckleviz/expandcollapse.gif){.my-4 .elevation-5 }
-  - <v-icon>menu_open</v-icon> Right clicking on a stream will trigger a context menu from which you can:
-    - view the stream within the <a href="/docs/web/viewer">viewer app</a> <v-icon>3d_rotation</v-icon>
-    - view the stream within the <a href="/docs/web/management">admin app</a>
+- As mentioned above, the clients are grouped either by Document GUID or User GUID. You can switch between the two by using the toggle switch situated on left side of the toolbar.
+
+![switchGroups](https://user-images.githubusercontent.com/22736626/73867345-75d09e80-483e-11ea-8d9f-93f1a56a1eaa.gif)
+
+- Use the slider on the right side of the toolbar to expand/collapse the clusters. This might be useful to disentangle the wires and zoom in on a particular cluster.
+
+![expandcollapse](https://user-images.githubusercontent.com/22736626/73867383-84b75100-483e-11ea-8911-5003e02af12a.gif)
+
+- Right clicking on a stream will trigger a context menu from which you can:
+    - view the stream within the viewer app
+    - view the stream within the admin app
     - view the stream's raw data
     - view the stream's related client's raw data
-  ![](~/assets/docs/webapp/speckleviz/streamMenu.png){.my-4 .elevation-5}
 
-  - <v-icon>date_range</v-icon><v-icon>tune</v-icon> Use the slider below the toolbar to select and highlight a specific timeframe of your project!
-  ![](~/assets/docs/webapp/speckleviz/timerange.png){.my-4 .elevation-5 }
-  ![](~/assets/docs/webapp/speckleviz/inspectTimeFrame.gif){.my-4 .elevation-5 }
-  When dragging the slider, a badge below it will update and inform you on the number of streams comprised within the specified time range. Clicking on the button itself will open the viewer interface within which the selected streams will be aggregated.
-  ![](~/assets/docs/webapp/speckleviz/inspectTimeFrameSnap.png){.my-4 .elevation-5 }
-  - <v-icon>refresh</v-icon> If you modify your project in any way (by adding/removing streams to it, for example), you might want to hit the refresh button situated on the toolbar as the graph <b>won't listen for changes and therefore won't update automatically</b>.
-  ![](~/assets/docs/webapp/speckleviz/refresh.gif){.my-4 .elevation-5 }
-  - <v-icon>center_focus_weak</v-icon><v-icon>filter_center_focus</v-icon> It is possible to anchor/release the graph by clicking on these icons situated on the toolbar.
-  ![](~/assets/docs/webapp/speckleviz/fixrelease.gif){.my-4 .elevation-5 }
+![streamMenu](https://user-images.githubusercontent.com/22736626/73867423-9862b780-483e-11ea-84b0-0488fabb91f1.png)
+
+- Use the slider below the toolbar to select and highlight a specific timeframe of your project!
+
+![timerange](https://user-images.githubusercontent.com/22736626/73867576-dfe94380-483e-11ea-881b-24c2c482925d.png)
+![inspectTimeFrame](https://user-images.githubusercontent.com/22736626/73867573-deb81680-483e-11ea-83d0-dd456f3bb730.gif)
+
+When dragging the slider, a badge below it will update and inform you on the number of streams comprised within the specified time range. Clicking on the button itself will open the viewer interface within which the selected streams will be aggregated.
+
+![inspectTimeFrameSnap](https://user-images.githubusercontent.com/22736626/73867632-f1cae680-483e-11ea-8663-1e7048b4bb49.png)
+
+- If you modify your project in any way (by adding/removing streams to it, for example), you might want to hit the refresh button situated on the toolbar as the graph <b>won't listen for changes and therefore won't update automatically</b>.
+
+![refresh](https://user-images.githubusercontent.com/22736626/73867688-05764d00-483f-11ea-95a8-08acf6222620.gif)
+
+- It is possible to anchor/release the graph by clicking on these icons situated on the toolbar.
+
+![fixrelease](https://user-images.githubusercontent.com/22736626/73867820-38b8dc00-483f-11ea-8b34-88c30c87b715.gif)
+
   - <v-icon>search</v-icon> You can query streams by tag(s) - that you previously entered through the <a href="/docs/web/management">management interface</a> - with the search bar situated below the time range slider.
   ![](~/assets/docs/webapp/speckleviz/queryselector.png){.my-4 .elevation-5 }
   - <v-icon>color_lens</v-icon> The graph's layout and edges display can be customized through the toolbar buttons ```EDGES DISPLAY``` and ```GRAPH LAYOUT```. Regarding the edges display, you can choose between ```Line```, ```Arc```, ```Diagonal Horizontal```, ```Diagonal Vertical``` and ```Diagonal Smart```. You can also set the overall graph's layout as ```Free```, ```Horizontal``` or ```Vertical```
