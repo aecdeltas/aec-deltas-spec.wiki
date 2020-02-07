@@ -1,59 +1,82 @@
 ![diagram](https://user-images.githubusercontent.com/3008807/67388684-0be30080-f591-11e9-8d44-e29dd2869fa1.png)
+BHoM library provides API hooks to both Speckle Works via the [Speckle_Toolkit](https://github.com/BHoM/Speckle_Toolkit) and 3D Repo via the [3DRepo_Toolkit](https://github.com/BHoM/3DRepo_Toolkit) as per the diagram above.
 
-- Rhomberg DGN file to 3D Repo then to BHoM
-- 3D Repo currently does not support object definitions directly, instead, it stores meshes with metadata
+A number of considerations have to be taken into account in order to deliver a feasible server architecture that will support various user stories and technologies.
 
-- Web sockets for event updates
-- But direct requests for actual data retrieval
+For instance:
+- To support Bentley DGN file format, the file would need to be uploaded to 3D Repo which will then populate the relevant data structures in BHoM;
+- 3D Repo currently does not support object definitions directly, instead, it stores meshes with metadata and transformation matrices above them;
+- Web sockets should be used for event updates;
+- However, direct requests should be used for actual data retrieval.
 
+# Server Integration
 
+For an overall server architecture and requirements we are relying on "User Story 1.2" as a suitable example:
 
-**Implementation of User Story 1.2**
+_As an **Estimator**, I want to **create a model view on the design scope** so that I can **bring it into an estimation software and create a cost estimate**._
+
+![Power BI API Diagram](https://user-images.githubusercontent.com/19904513/73357221-dcc8e300-4293-11ea-965d-f39b8e1abee3.jpg)
+
+**The main requirements are:**
 - Dashboard to determine the cost
 - Track Changes between model Revisions
 - Record 3D & Data changes in models
 
-
-![Power BI API Diagram](https://user-images.githubusercontent.com/19904513/73357221-dcc8e300-4293-11ea-965d-f39b8e1abee3.jpg)
-## Custom Dashboard
-Visualising your data comes in handy in making decisions or for monitoring the progress of your model. Visualise your project’s data through interactive dashboards using [Power BI](https://powerbi.microsoft.com/en-us/).
-![Dashboard](https://user-images.githubusercontent.com/19904513/73350573-35dd4a80-4285-11ea-829a-9b6741d8133c.jpg)
-## 3D Model 
-![Tunnel - Rev02](https://user-images.githubusercontent.com/19904513/73350715-776df580-4285-11ea-88ee-780bebc56de0.jpg)
-
-Detect and visualise model changes in a 3D environment. Model comparison is based solely on geometry and object IDs are not taken into account. Geometrical model changes are visualised as following:
-- Green for anything Added
-- Red for anything Deleted
-<p align="center">
-  <img src="https://user-images.githubusercontent.com/19904513/73351084-32968e80-4286-11ea-8834-9d61b6888d6a.gif">
-</p>
-
-## 3D Diff (in 3D repo)
-![3D Diff](https://user-images.githubusercontent.com/19904513/73351525-1d6e2f80-4287-11ea-95cc-c9af5a820cb5.jpg)
-## Model Data
-3D Model contains metadata at an object level. Any custom and default data is exported from the authoring tool. You can access this data via a web browser or using APIs.
- 
-![Element Data](https://user-images.githubusercontent.com/19904513/73351750-966d8700-4287-11ea-8077-f40655deb308.jpg)
-
 ## 3D Repo API
-[3D Repo’s API](https://3drepo.github.io/3drepo.io/) allows access and interaction with the wealth of data stored on 3D Repo’s servers. In fact, the API is utilised by 3D Repo’s online interface, meaning that all of the functionalities seen there can also be accessed via the API.
-You can query any of your models for their [metadata](https://3drepo.github.io/3drepo.io/#api-Meta) and filter through various revisions, should there be any. In this particular case, we will perform GET Request for the 'Get all metadata' and 'Get all metadata by revision'. Response to our API call will be a serialised JSON. 
+As part of the AEC Delta Mobility project, we have designed a detailed [REST API specification](https://github.com/aecdeltas/aec-deltas-spec/wiki/REST-API).
+
+[3D Repo’s API](https://3drepo.github.io/3drepo.io/) implementation allows access and interaction with the wealth of data stored server-side. In fact, the API is also utilised by 3D Repo’s online interface.
+BIM models can be queried for their [metadata](https://3drepo.github.io/3drepo.io/#api-Meta) and filtered through various revisions over time. In this particular example, we will perform a GET Request for the 'Get all metadata' and 'Get all metadata by revision' scenarios respectively. Response to the API call will be a serialised JSON. 
 
 ![API Call Metadata All](https://user-images.githubusercontent.com/19904513/73351939-f3693d00-4287-11ea-8af1-de490e29f882.jpg)
 ![Get Metadata of a Specific revision](https://user-images.githubusercontent.com/19904513/73351964-03811c80-4288-11ea-91e5-0d2cb637f1aa.jpg)
 
-## Power BI Query
-In order to establish a live link between 3D Repo's database and Power BI, you will need to create a new Query. In this case, you will get data from Web and for the URL link, you can use a href link (URL) as written in the [API Docs](https://3drepo.github.io/3drepo.io/#api-Meta-getAllMetadata). In order to highlight the difference (Delta) between revisions, we will need to perform the following GET Requests:
-- api1.www.3drepo.io/api/_teamspace_/_model_/revision/master/head/meta/all.json?key=_APIKey_
-- api1.www.3drepo.io/api/_teamspace_/_model_/revision/_rev_/meta/all.json?key=_APIKey_
+In the next phase of the project, 3D Repo will expose new end-points to retrieve individual meshes per object in order to provide direct conversion to BHoM library and further processing throughout.
 
-To perform a client-side diffing, you can append 'Get all metadata by revision' query (revision 01) to the 'Get all metadata' table (the latest model revision/revision 02. When merging the results of both API queries into a single table (All Metadata), ensure that you add a custom field 'Revision' with the relevant value attributed to each row. This way you will be able to distinguish revisions.
+## Custom Dashboard
+Visualising data becomes useful in decision making or for monitoring the progress of a model. Visualisation of the data itself can also be achieved through interactive dashboards using [Power BI](https://powerbi.microsoft.com/en-us/) such as the example below. This is achieved using the same API.
+
+![Dashboard](https://user-images.githubusercontent.com/19904513/73350573-35dd4a80-4285-11ea-829a-9b6741d8133c.jpg)
+
+## 3D Model 
+As an example, we are using two revisions of a rail tunnel which experiences bending as well as elevation changes throughout its length. This makes it an interesting use case for our demonstration of how the server architecture can be managed.
+
+![Tunnel - Rev02](https://user-images.githubusercontent.com/19904513/73350715-776df580-4285-11ea-88ee-780bebc56de0.jpg)
+
+The desired task is to detect and visualise model changes in a 3D environment. In the case of 3D Repo, the model comparison is based solely on geometry. In other words, the underlying object IDs are not taken into account so that any two revisions regardless of file or data format can be compared easily. Geometrical model changes are visualised as follows:
+- Green for volumetric additions
+- Red for volumetric deletions
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/19904513/73351084-32968e80-4286-11ea-8834-9d61b6888d6a.gif">
+</p>
+
+### 3D Diff (in 3D Repo)
+The resulting visualisation is fully interactive and computed in real-time client side. The downside of this approach is that the entire revision and not purely a delta has to be transmitted over the internet.
+
+![3D Diff](https://user-images.githubusercontent.com/19904513/73351525-1d6e2f80-4287-11ea-95cc-c9af5a820cb5.jpg)
+
+## Model Data
+In addition, BIM 3D models contain metadata at an object level. Any custom and default data is exported from the authoring tool and accessed through a web browser or using APIs as shown below:
+ 
+![Element Data](https://user-images.githubusercontent.com/19904513/73351750-966d8700-4287-11ea-8077-f40655deb308.jpg)
+
+
+
+## Power BI Query
+In order to establish a live link between the server and Power BI, a new Query has to be created. In this case, data is obtained from the Web and with an href link (URL) as written in the [API Docs](https://3drepo.github.io/3drepo.io/#api-Meta-getAllMetadata). The Delta difference between revisions is achieved using the following GET Requests:
+
+```JavaScript
+api1.www.3drepo.io/api/_teamspace_/_model_/revision/master/head/meta/all.json?key=_APIKey_
+api1.www.3drepo.io/api/_teamspace_/_model_/revision/_rev_/meta/all.json?key=_APIKey_
+```
+
+To perform a client-side differencing, one can append 'Get all metadata by revision' query (revision 01) to the 'Get all metadata' table (the latest model revision/revision 02. When merging the results of both API queries into a single table (All Metadata), it is necessary to ensure that a custom field 'Revision' with the relevant value attributed to each row is added. This way it is possible to distinguish the revisions.
 
 ![Web API Request](https://user-images.githubusercontent.com/19904513/73351597-41ca0c00-4287-11ea-8b19-a69aa8514338.jpg)
 ![Query Table](https://user-images.githubusercontent.com/19904513/73351622-50b0be80-4287-11ea-8750-5f8f2e06ed1a.jpg)
 
 ## Calculated Value (client-side diffing)
-Create a new quick measure in your Power BI Fields to highlight the change between revisions. In this example, we will calculate the Volume Difference of each element by querying 'Element:Volume' parameter value.
+It is also possible to perform client-side differencing by creating a new quick measure in your Power BI Fields to highlight the change between revisions. In this example, we calculate the Volume Difference of each element by querying 'Element:Volume' parameter value.
 
 <pre>
 Volume Difference = 
