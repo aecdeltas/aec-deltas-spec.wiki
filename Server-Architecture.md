@@ -122,6 +122,10 @@ The diffing response (between Revision_A and Revision_B) as specified in the [RE
 }
 ```
 
+Endpoint call from the .NET client in Rhino:
+
+![DiffNET](https://user-images.githubusercontent.com/22736626/74047652-a17f9000-49c8-11ea-879c-da2e58b70ced.PNG)
+
 ---
 
 ## SpeckleViz (Project Architecture)
