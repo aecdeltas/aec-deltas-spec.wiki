@@ -24,7 +24,8 @@ As a knowledge provider partner, UCL puts forward the following that can serve a
 - Authorship: the speckle server implements a [discretionary access control](https://en.wikipedia.org/wiki/Discretionary_access_control) layer that assigns an owner to each created resource (object, object collection, etc.). This is implemented via the speckle's api authentication mechanism. 
 - Encryption (SSL) is usually handled by the proxy server using standard `letsencrypt` certificates (and is not part of the implementation) 
 - Encryption at rest is usually handled by the database (mongodb) deployment (and is not part of the implementation). See the [following documentation](https://docs.mongodb.com/manual/core/security-encryption-at-rest/).
-- Regarding container specification: see below.
+
+More information can be found in the dedicated page: https://github.com/aecdeltas/aec-deltas-spec/wiki/Delta-Container-Specification.
 
 ## REST API Specification (WP4)
 
