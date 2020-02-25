@@ -119,6 +119,7 @@ This means that the the cost of the diffing will likely be large (the previous r
 In this case, the client might wish to upload all the objects he possess and let the server do the diffing.
 
 </br>
+</br>
 
-In all these cases, uploading an entire revision on a Server stream when there is already a previous revision means that the Server will have to take care of the diffing.
+In all these cases, uploading an entire revision on a Server stream when there is already a previous revision means that the Server will have to take care of the diffing. See [Payloads types: client side VS server side diffing](https://github.com/aecdeltas/aec-deltas-spec/wiki/Payloads:-client-side-VS-server-side-diffing)
 
