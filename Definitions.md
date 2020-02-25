@@ -1,7 +1,7 @@
 |id |Concept description|Example|AECdeltas naming |Speckle naming | 3D repo naming | BHoM naming | Other proposed namings | Notes |
-|---|--------|--------------------|-------|--------|--------|-------|---------|---------------|
+|---|--------|-----------------|-------|--------|--------|-------|---------|---------------|
 |1  |Container for the "containers" (2) (collection of collections of objects)   |An entire building | Project | Project | Project (/federation?) |-  |||
-|2  |Container for the objects |Part of a building (e.g. a portal frame; mep pipes)  |Stream |(Parent) Stream |Model |-  |Container, Project  ||
+|2  |A series of Revisions (3), each one containing objects |Part of a building (e.g. a portal frame; mep pipes), recorded in a series of "versions" or "revisions" in time  |Stream |(Parent) Stream |Model |-  |Container, Project  ||
 |3  |Given state in time of the Container (2) | |Revision   |(Child) Stream|  |   |Version, Revision, State, Snapshot, LampPost, Checkpoint||
 |4  |Upload on the online "container" (3) | |Upload |   |  |Push   |POST, PUT   ||
 |5  |Download from the online "container" (3) | |Download   |   |  |Pull   |GET ||
