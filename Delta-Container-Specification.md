@@ -1,6 +1,8 @@
 # Introduction
 
-In our definition, the smallest unit of change is an **AEC object**. Such an object is simply a collection of key-value pairs describing an AEC-specific entity such as a _steel beam_, _window_, _slab_ etc., with its repsective properties such as an `id`, `length`, `fire_rating`, etc. However, we do not subscribe to any one specific data representation or encoding. That implies that the definition of an object can be based on anything such as an IFC Object but also a BHoM Object, a 3D Repo Object, a Speckle Object or any other representation as required. Ultimately, an object is simply a **binary blob** that some but not necessarily all applications would be able to decode, interpret and convert into their native representation of what the respective properties relate to.
+In our specification, the smallest unit of change is an **AEC object**. 
+
+Such an object is simply a collection of key-value pairs describing an AEC-specific entity such as a _steel beam_, _window_, _slab_ etc., with its repsective properties such as an `id`, `length`, `fire_rating`, etc. However, we do not subscribe to any one specific data representation or encoding. That implies that the definition of an object can be based on anything such as an IFC Object but also a BHoM Object, a 3D Repo Object, a Speckle Object or any other representation as required. Ultimately, an object is simply a **binary blob** that some but not necessarily all applications would be able to decode, interpret and convert into their native representation of what the respective properties relate to.
 
 Therefore, there is a need to maintain a set of **converters** that provide the necessary linkage between various representations of objects and their properties within the native applications. This will be achieved via a **look-up table** which defines the one-to-one mapping between the properties. For simplicity, we assume that each property only maps to one counterpart property in the receiving application and that not all properties necessarily need to be mapped across. After all, it is often the case that the receiving application is only interested in a subset of the object properties to achieve its specific function. Note that the [BHoM library](https://bhom.xyz/) by BuroHappold Engineering already contains such converters known as toolkits, see [https://github.com/BHoM](https://github.com/BHoM) for details.
 
@@ -26,36 +28,41 @@ However, it is important to note that differencing itself can be implemented at 
 
 Here, we only concentrate on the object-level differencing (Level 1). Objects are being freely exchanged but it is the application's responsibility to determine what happens with this information on the client side. For instance, the receiving application might decide to consume only some of the updates, ignore all of them or pass them on unmodified depending on the user requirements and input. Note that the source application is the one responsible for notifying what the deltas/changes are between itself and the receiving application.
 
-## Delta Definition
+## Delta payload Definition
 > _Delta definition is currently a work in progress and might be updated in the future._
 
 Each delta set should have the following base fields in order to properly identify the authorship and ownership of the information that is carried within.
 - **Stream ID** - `uuid` unique ID in [RFC 4122 v4](https://tools.ietf.org/html/rfc4122) format (unique to each project)
 - **Author** - `string`
 - **Timestamp** - `time_t` timestamp in seconds from the Unix epoch
-- **Payload** - `string` or `binary`
+- **Diff** - `string` or `binary`
 - **Cryptographic signature** - signed by a private key of the author, i.e. an [RSA cryptosystem](https://en.wikipedia.org/wiki/RSA_(cryptosystem)) of the delta itself
 
 In a JavaScript notation, the encoding of a delta would look like this:
 ```js
 delta = {
     "stream_id": <uuid>,
-    "payload": <binary>
-    "revision_A": from_id,
-    "revision_B": to_id,
+    "diff": <binary>
+    "revision_from": from_id,
+    "revision_to": to_id, // in upload from client, this is null
     "timestamp": <time_t>,
     "signature": <base64 AES string>,
     "sender": <string> // E.g. BHoM, 3D Repo, Speckle, etc.
 }
 ```
 
-## Payload
+### Diff - the diffing result
 
-Each delta stream carries a specific binary payload that constitutes the delta change being communicated between two applications in a client/server or peer-to-peer setting. The design of the AEC Deltas framework does not prescribe any specific payload encoding as the aim is to deliver the most flexible system possible. Therefore, it is not necessarily enforceable that the receiving application will be able to interpret all of the supplied data. For instance, there is no guarantee that there always will be a one-to-one mapping between properties of steel beam in Revit vs Tekla. Therefore, an abstraction of the underlying specification is currently achieved via the BHoM library which provides low-level object definitions for the most common object types that are being exchanged in the AEC context, currently mostly structural analysis data with more being added, see here: https://github.com/BHoM/BHoM_Engine
+Each delta stream carries a specific binary diff that constitutes the diffing change.
+
+The design of the AEC Deltas framework does not prescribe any specific diffing encoding, as the aim is to deliver the most flexible system possible.
+
+Therefore, it is not necessarily enforceable that the receiving application will be able to interpret all of the supplied data. For instance, there is no guarantee that there always will be a one-to-one mapping between properties of steel beam in Revit vs Tekla.  
+Therefore, an abstraction of the underlying specification is currently achieved via the BHoM Object Model, which provides low-level object definitions for the most common object types that are being exchanged in the AEC context, currently mostly structural analysis data with more being added, see here: https://github.com/BHoM/
 
 Thus, a single delta payload shall have the following components:
 ```js
-payload = {
+diff = {
   "created": [ 
                  [ uid_1, sid_1, mesh_1, material/colour_1, metadata_1, authoring_tool_1, ... ], 
                  [ uid_2, sid_2, mesh_2, material/colour_2, metadata_2, authoring_tool_2, ... ], 
@@ -72,64 +79,46 @@ payload = {
 }
 ```
 
-# Dataflow
-> _Dataflow is currently a work in progress and might be updated in the future._
+## Revision payload
 
-Establishing the correct dataflow between various applications and servers is essential to proper design of the delta set and the subsequent communication protocol.
+The user can decide whether to upload or download a Delta payload or a Revision payload.
 
-A naïve protocol would look like this:
+The revision payload consists in a full revision at a certain point in time. It could contain an entire model.
 
-1. The status of the latest revision is checked;
-1. Revision ID is obtained:
-     1. ID is recognised, or
-     1. ID is not recognised, a list of all revision IDs is requested:
-         1. Overlap is found with some earlier revision, or
-         1. Overlap is not found, all object IDs of the latest revision are requested;
-1. Diff is calculated;
-1. Delta updated is sent across.
+```js
+revision = {
+    "stream_id": <uuid>,
+    "objects": <binary>
+    "revision_id": id,
+    "timestamp": <time_t>,
+    "signature": <base64 AES string>,
+    "sender": <string> // E.g. BHoM, 3D Repo, Speckle, Server
+}
+```
 
-## Delta Sequence Diagrams
+Download/upload of such a payload is generally envisioned to happen only when:
 
-> _A sequence diagram shows, as parallel vertical lines (lifelines), different processes or objects that live simultaneously, and, as horizontal arrows, the messages exchanged between them, in the order in which they occur. This allows the specification of simple runtime scenarios in a graphical manner._ -[Wikipedia](https://en.wikipedia.org/wiki/Sequence_diagram)
+#### 1) a client does not hold any revision of a Stream on their local machine. 
 
-Our proposed protocol can be translated into five different sequence flow scenarios as follows:
-1. **Push of a new model.** The base case is to send a new model/project to the server and/or client application for the very first time.
-1. **Server is behind.** When the server is behind the latest revision, the client calculates the differences and sends a delta upstream.
-1. **Conflict:**
-    1. **Client is behind.** Client is working on a revision which becomes out of date. It then calculates the differences and sends the delta upstream.
-    1. **Two clients are pushing the same revision.** Two clients update the same revision simultaneously which leads to one of them being out of sync. The affected client then calculates the differences and sends a delta upstream.
-1. **Client is pushing an existing revision.** Client pushing an existing revision to the server results in a `null` delta.
+For example, an user starts working on a model for the first time, while somebody else already worked on it on other machines. 
 
-![scenario1](https://user-images.githubusercontent.com/3008807/61866584-550db080-aecd-11e9-8733-49a6bfe199f3.png)
-### Scenario 1
-In Scenario 1, a new project with its first revision gets established on the server. This is the base case whereby the user creates a new project and _"pushes"_ it to the server. Since the server does not recognise this project in its database (because it is new), it obtains the revision data and stores it accordingly. The return message then indicates the transaction completed successfully. In this case, the delta is the entire model.
+The user will need to to download the entire model at its latest revision.
 
-***
+#### 2) When a client wants to upload the first revision 
+If a client created a model brand new (first revision) and wants to send it to the server so it's recorded in a new stream, the user will have to upload the entire revision.
 
-![scenario2](https://user-images.githubusercontent.com/3008807/61866701-900fe400-aecd-11e9-9496-74abe2e8e67b.png)
-### Scenario 2
-In Scenario 2, the client performs changes locally and thus advances the revision forward meaning the server is left behind. Thus, the client retrieves the latest revision, enacts changes locally and pushes a new advanced revision back to the server. Since the server is behind, it responds with its latest revision number which is used by the client to calculate the delta in order to send it upstream to the server. The return message then indicates the transaction completed successfully.
+#### 3) When a client wants the server to do the diffing (server-side diffing)
+This can happen only if a client has downloaded only a part of a revision, for example through a query, and then modified that part. They now want a new revision to be saved on the server based on this.
 
-***
+The previous revision would have to be compared in its entirety with this client-side changes, because it is not possible to tell if the client's modifications on their queried objects did not affect other parts of the building.
 
-![scenario3a](https://user-images.githubusercontent.com/3008807/62529096-e23df700-b835-11e9-86c7-7be5956b7f08.png)
-### Scenario 3a
-In Scenario 3a, two different clients, say `A` and `B`, retrieve the same revision from the server and perform their respective changes locally independently of each other. Then, client `B` pushes their changes to the server by enacting Scenario 2. Client `A` attempts to achieve the same, however is in conflict since their revision is now behind the server. Thus, client `A` calculates the differences and pushes the delta to the server or decides to postpone the action to a later date. The return message then indicates the transaction completed successfully.
+This means that the the cost of the diffing will likely be large (the previous revision to be compared with the current changes might be large). Performing the diffing on the client side would take long for two reasons:
+- the client would have to download the previous revision (big download)
+- the client would have to perform the diffing on a big model (slow computation)
 
-***
+In this case, the client might wish to upload all the objects he possess and let the server do the diffing.
 
-![scenario3b](https://user-images.githubusercontent.com/3008807/62529206-1e715780-b836-11e9-91e0-078037a95edc.png)
-### Scenario 3b
+</br>
 
-> _This scenario might be updated and expanded upon in the future._
-
-In Scenario 3b, two different clients, say `A` and `B`, retrieve the same revision potentially from different sources and then attempt to push their respective changes enacting Scenario 2 and 3a. However, instead of concluding with sending a delta back to the server, client `A` performs local updates and then enacts Scenario 1 in order to advance the revision further. The return message then indicates the transaction completed successfully.
-
-***
-
-![scenario4](https://user-images.githubusercontent.com/3008807/62529407-7c05a400-b836-11e9-9a96-fec27e8bb752.png)
-### Scenario 4
-In Scenario 4, a client is passing a revision from server `01` to server `02`. However, `02` is already at the latest revision, thus the delta calculated by the client is `null` and no further data needs to be exchanged. The return message then indicates the transaction completed successfully.
-
-
+In all these cases, uploading an entire revision on a Server stream when there is already a previous revision means that the Server will have to take care of the diffing.
 
