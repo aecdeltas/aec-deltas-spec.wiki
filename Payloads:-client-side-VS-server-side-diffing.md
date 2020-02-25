@@ -1,3 +1,3 @@
-![Diffing_ClientSide-VS-ServerSide_v02](https://user-images.githubusercontent.com/6352844/75239732-1faaa780-57bb-11ea-8208-055eb9327fe0.png)
+![Diffing_ClientSide-VS-ServerSide_v03](https://user-images.githubusercontent.com/6352844/75264144-e38d3c00-57e6-11ea-97ae-f667cc1e004b.png)
 
-[Download PDF here](https://github.com/BHoM/Speckle_Toolkit/files/4249509/Diffing_ClientSide-VS-ServerSide_v02.pdf).
+[Download PDF here](https://github.com/BHoM/Speckle_Toolkit/files/4250885/Diffing_ClientSide-VS-ServerSide_v03.pdf)
