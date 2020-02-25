@@ -60,17 +60,17 @@ The design of the AEC Deltas framework does not prescribe any specific diffing e
 Therefore, it is not necessarily enforceable that the receiving application will be able to interpret all of the supplied data. For instance, there is no guarantee that there always will be a one-to-one mapping between properties of steel beam in Revit vs Tekla.  
 Therefore, an abstraction of the underlying specification is currently achieved via the BHoM Object Model, which provides low-level object definitions for the most common object types that are being exchanged in the AEC context, currently mostly structural analysis data with more being added, see here: https://github.com/BHoM/
 
-Thus, a single delta payload shall have the following components:
+Thus, a single diff shall have the following components:
 ```js
 diff = {
-  "created": [ 
+  "toBeCreated": [ 
                  [ uid_1, sid_1, mesh_1, material/colour_1, metadata_1, authoring_tool_1, ... ], 
                  [ uid_2, sid_2, mesh_2, material/colour_2, metadata_2, authoring_tool_2, ... ], 
                  [ uid_3, sid_3, mesh_3, material/colour_3, metadata_3, authoring_tool_3, ... ], 
                  ... 
               ],
-   "deleted": [ uid_4, uid_5, uid_6, ... ],
-   "updated": [ 
+   "toBeDeleted": [ uid_4, uid_5, uid_6, ... ],
+   "toBeUpdated": [ 
                  [ uid_7, sid_7, mesh_7, material/colour_7, metadata_7, authoring_tool_7, ... ], 
                  [ uid_8, sid_8, mesh_8, material/colour_8, metadata_8, authoring_tool_8, ... ], 
                  [ uid_9, sid_9, mesh_9, material/colour_9, metadata_9, authoring_tool_9, ... ], 
@@ -78,6 +78,11 @@ diff = {
                ]
 }
 ```
+
+The three parts of the diffing dictionary may follow different naming conventions than the proposed one (e.g. new, old, modified; others).
+
+The fundamental concept that this convention expresses is that: the Delta container is a piece of information originated from a **source** and exchanged to a **destination**, and it's the receiver end's responsibility to enact the changes described by the Delta (including verifying if it's a valid operation, in the case of the receiver being the Server).  
+Hence the choice for the past tense for the three components.
 
 ## Revision payload
 
