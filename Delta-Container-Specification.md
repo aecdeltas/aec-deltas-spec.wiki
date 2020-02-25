@@ -81,9 +81,11 @@ diff = {
 
 ## Revision payload
 
-The user can decide whether to upload or download a Delta payload or a Revision payload.
+The user can decide whether to upload or download a Delta payload or a Revision payload. 
 
 The revision payload consists in a full revision at a certain point in time. It could contain an entire model.
+
+See also [Payloads types: client side VS server side diffing](https://github.com/aecdeltas/aec-deltas-spec/wiki/Payloads:-client-side-VS-server-side-diffing).
 
 ```js
 revision = {
