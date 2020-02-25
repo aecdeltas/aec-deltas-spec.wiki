@@ -15,3 +15,10 @@
 |13 |Delta message, used to transfer the information. Should be as stripped down as possible, minimum amount of information needed| |   |   |  |   |DeltaMessage, DeltaPayload, ||
 |14 |Delta as result of the collection level diffing  | |   |   |  |   |Delta, DeltaDiff||
 |15 |Delta as result of the property level diffing| |DeltaStream|   |  |   |DeltaStream, HistoricalDelta, DeltaHistory, DeltaTracked| |
+
+<style>
+table:nth-of-type(2) {
+    display:table;
+    width:200%;
+}
+</style>
