@@ -79,10 +79,7 @@ diff = {
 }
 ```
 
-The three parts of the diffing dictionary may follow different naming conventions than the proposed one (e.g. new, old, modified; others).
-
-The fundamental concept that this convention expresses is that: the Delta container is a piece of information originated from a **source** and exchanged to a **destination**, and it's the receiver end's responsibility to enact the changes described by the Delta (including verifying if it's a valid operation, in the case of the receiver being the Server).  
-Hence the choice for the past tense for the three components.
+The three parts of the diffing dictionary may follow different naming conventions than the proposed one (e.g. new, old, modified; others). The fundamental concept that this convention expresses is that: the Delta container is a piece of information originated from a **source** and transmitted to a **destination**, and it's _the receiver end's responsibility to enact the changes described by the Delta_ (including verifying if it's a valid operation, in the case of the receiver being the Server). Hence the choice for the past tense for the three components.
 
 ## Revision payload
 
