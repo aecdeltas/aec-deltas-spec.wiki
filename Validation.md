@@ -53,9 +53,15 @@ AECDeltas validation process must adhere to the following points:
 
 ### Client-side validation requirements
 
-- The client **may or may not** enforce the validation prior to transmitting the payload to the server.
-   - validation enforcement prior to sending can be configured by the individual clients. E.g. a client might decide that if a validation ruleset is defined, the validation is enforced before the upload; another can decide to upload anyway.
+- The client **may or may not** enforce the validation prior to transmitting the payload to the server. 
+- Validation enforcement prior to sending can be configured by the individual clients. 
+- If the validation is not enforced on the client nor on the server, the payload must be sent anyway so it can be stored.
+   - The validation may be triggered later through the dedicated REST API endpoint.
 
+E.g. a client might decide that if a validation ruleset is defined, the validation is enforced before the upload; another can decide to upload anyway.
+
+This allows the user to store the data regardless of the validation success. 
+This may well cause that certain Revision do not pass all validation checks, but this should be allowed if desired.
 
 ### Extent of the validation
 
