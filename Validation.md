@@ -86,7 +86,9 @@ To each kind of Data Validation corresponds a check that can be performed, given
 4. Structured validation
 
 ### 1. Data type validation
-The data type validation is defined through the `type` field of the `validation_ruleset`. It checks that the type of the object corresponds to the type specified in the ruleset.
+The data type validation is triggered if a `type` field is encountered. 
+
+It checks that the type of the object corresponds to the type specified in the ruleset.
 
 Taking the example of a Revit Column, a client might wish to ensure that the column type is [AnalyticalModelColumn](https://www.revitapidocs.com/2017/d586b341-f687-9d90-e96d-255806b7d4fc.htm):
 ```js
