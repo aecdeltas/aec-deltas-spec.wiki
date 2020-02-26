@@ -95,3 +95,6 @@ Taking the example of a Revit Column, a client might wish to ensure that the col
          "type" = "Autodesk.Revit.DB.Structure.AnalyticalModelColumn"
      },
 ```
+
+### 2. Range and constraint validation
+May examine user input for consistency with a minimum/maximum range, or consistency with a test for evaluating a sequence of characters, such as one or more tests against regular expressions. For example, a beam cross section type must be among the UK standard sections.
