@@ -31,6 +31,7 @@ Note the presence of:
 Since the smallest unit of change is an AEC object, the `rules` can be designed as a **dictionary of rules** to be checked against certain **AEC object types**. A better definition of this can be read [in the dedicated paragraph](#implementation-of-the-validation-process). The following is just an example to explain the concept:
 
 ```js
+// Example rules. See the rules schema definition for the actual schema.
 "rules" = {
      "Revit_column" = { 
           "max_column_height" = 4,
@@ -47,7 +48,7 @@ In this example, when the validation process is triggered, the following checks 
 - all objects of type `Revit_column` must have a `colum_height` property that is between 2.7 and 4
 - all objects of type `GSA_beam` must have a `cross_section` which is one of the types `UB`, `H`, `I` and a minimum depth of `0.3`.
 
-Further elaboration on the ruleset definition can be read in the [Implementation of the validation process](#implementation-of-the-validation-process) paragraph.
+Further elaboration on the ruleset definition can be read in the "Rules schema definition" paragraph.
 
 ## Requirements of the AECDeltas validation process
 
@@ -61,49 +62,56 @@ AECDeltas validation process must adhere to the following requirements.
 
 3. It follows that if the validation is to be performed, a `validation_ruleset` must exist in the Stream Revision that is the target of the validation.
 
-4. The validation_ruleset may or may not include a `from_revision` identifier. If it does not include it, the validation checks will be applied on all objects in the Stream Revision. Otherwise, the checks will be applied only on object from a the specified Revision onwards.
-
-2. The validation_ruleset is an object to which the concept of the Delta applies. I.e. It is possible to modify the validation rules as a project goes forward – which is a common scenario. 
+4. The validation_ruleset is an object to which the concept of the Delta applies. I.e. It is possible to modify the validation rules as a project goes forward – which is a common scenario. 
    - Addendum: when property-level diff will be supported by the AECDeltas specification, it will be possible to trace back how the rules were modified and who modified them.
 
-3. There can be only one `validation_ruleset` object in a Stream Revision. If there is more than one, only the validation ruleset with the most recent timestamp will be considered.
+5. The validation may be performed by both the client and the server. I.e. whoever possesses an AEC object and a validation_ruleset should be able to implement their validation function based on the rules explained in the "Rules schema definition" paragraph.
 
-4. The validation may be performed by both the client and the server. I.e. whoever possesses an AEC object and a validation_ruleset should be able to implement their validation function based on the rules explained in the [Implementation of the validation process](#implementation-of-the-validation-process) paragraph.
+6. The `validation_ruleset` object may or may not include a `from_revision` identifier. If it does not include it, the validation checks will be applied on all objects in the Stream Revision. Otherwise, the checks will be applied only on object from a the specified Revision onwards. This also requires objects to store the revision_id (on which they were created or latest modified).
+
+7. If there is more than `validation_ruleset` object in the model, the validation should be performed using all of them. 
+
+8. If any validation fails, the failure must be recorded in a **validation response message**. The schema is proposed below.
+
 
 ### Server-side validation requirements
 1. The validation of a certain Stream Revision against a `validation_ruleset` existing in that Stream Revision may be triggered at any moment through a dedicated REST API Endpoint. More details in the REST API specification.
 
 2. When any Delta payload is received, the server **must** check if a `validation ruleset` is present and whether it the `enforce_validation` boolean set to `true`. In that case, the server must ensure that the validation is successful before they can use the content of the payload to update the stream. 
 
-3. In all cases where the validation fails on the server, a message must be returned to the client with the failed checks.
+3. In all cases where the validation fails on the server, a **validation response message** must be returned to the client with the failed checks.
 
 ### Client-side validation requirements
 
-- The client **may or may not** enforce the validation prior to transmitting the payload to the server. 
-- Validation enforcement prior to sending can be configured by the individual clients. 
-- If the validation is not enforced on the client nor on the server, the payload must be sent anyway so it can be stored.
-   - The validation may be triggered later through the dedicated REST API endpoint.
+- Validation enforcement prior to payload transmission should be defined by the individual clients. I.e. the client may or may not enforce the validation prior to uploading the payload to the server. 
+   - It follows that whether the validation is successful or not does not constitute a requirement for the Revision to be transmitted and stored on the Server, unless the client decides so.
 
-E.g. a client might decide that if a validation ruleset is defined, the validation is enforced before the upload; another can decide to upload anyway.
+- The client may request the validation checks to be performed by the server at any time through the dedicated REST API endpoint; the client should therefore be able to interpret the validation response message.
 
-This allows the user to store the data regardless of the validation success. 
-This may well cause that certain Revision do not pass all validation checks, but this should be allowed if desired.
 
-### Required extent of the validation
 
-- If the payload is a Delta payload, the validation may be limited to the **new** and **modified** objects (not to the deleted ones). 
-
-- If the payload is a Revision payload, the validation will have to be performed on all objects.
-
-## Implementation of the validation process
+## Rules schema definition
 
 The validation process can be implemented as a function that simply goes through the objects and performs some _specific checks_ as specified by the validation ruleset. Different checks correspond to specific **kinds of Data Validation**.
 
-The AECDeltas specification defines a few different kinds of Data Validation:
+The schema of the rules is:
+
+```js
+"rules" = {
+     'objectTypeName' = ['validationKind', [parameters]]
+}
+```
+where:
+- `objectTypeName` = type of the AEC object that is the target of the validation checks
+- `validationKind` = one of the different kinds of validation checks, **see next paragraph**
+- [parameters] = parameters to be used by the validation check.
+
+### Kinds of Data Validation in AECDeltas
+
+The AECDeltas specification defines the following kinds of Data Validation. The kinds of data validation might be expanded in the future.
 
 1. Data type validation
 2. Range and constraint validation
-3. Structured validation
 
 ### 1. Data type validation
 The data type validation is triggered if a `type` field is encountered. 
