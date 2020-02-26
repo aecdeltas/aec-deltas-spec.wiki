@@ -5,13 +5,18 @@
 
 In AECDeltas, **validation** is defined as the _process of checking object properties against a certain predefined **validation ruleset**_.
 
+## Definition of the Payload validation
+
 The ruleset can be specified as an additional field in the payload, e.g.:
 ```js
 delta = {
     [ ... ] // other properties
-    "validation_ruleset" : <structured data>
+    "validation_ruleset" : <structured data> // all validation rules, see below
+    "enforce_validation" : <bool> // if true, server must validate and can update the stream only on success.
 }
 ```
+
+Note the presence of the `enforce_validation` boolean, that indicates whether the validation must be enforced. If `false`, validation can be postponed until requested. This allows for storing the data regardless of the validation success.
 
 Since the smallest unit of change is an AEC object, this ruleset can be designed as a **dictionary of rules** to be checked against certain **AEC object types**. For example:
 
@@ -28,18 +33,25 @@ Since the smallest unit of change is an AEC object, this ruleset can be designed
 }
 ```
 
-### Defining rules of the AECDeltas validation process
+## Requirements of the AECDeltas validation process
 
 AECDeltas validation process must adhere to the following points:
 
-- The validation can be performed by both the client and the server.
+### General validation requirements
 
-- In order to trigger the validation process, the client that originates the payload must add a validation ruleset to the payload.
+- The client that originates the payload must add a validation ruleset to the payload.
 
-- The server **must** check if a validation ruleset is found in the payload. 
-   - If a validation ruleset is found, the validation will have to be performed by the server as a first action just after the payload is received.  
-   - The server must ensure that the validation is successful before they use the content of the payload to update the stream. 
+- The validation may be performed by both the client and the server.
+
+### Server-side validation requirements
+
+- The server **must** check if a validation ruleset is found in the payload.
+   - If the status of the `enforce_validation` boolean is `true`, the validation will have to be performed by the server as a first action just after the payload is received. The server must ensure that the validation is successful before they can use the content of the payload to update the stream. 
+   - The validation ruleset must be stored in the stream revision.
    - If the validation fails on the server, a message must be returned to the client with the failed checks.
+   - The server must support the validation to be triggered at any moment through a dedicated REST API Endpoint.
+
+### Client-side validation requirements
 
 - The client **may or may not** enforce the validation prior to transmitting the payload to the server.
    - validation enforcement prior to sending can be configured by the individual clients. E.g. a client might decide that if a validation ruleset is defined, the validation is enforced before the upload; another can decide to upload anyway.
