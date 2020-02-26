@@ -46,10 +46,10 @@ AECDeltas validation process must adhere to the following points:
 ### Server-side validation requirements
 
 - The server **must** check if a validation ruleset is found in the payload.
-   - If the status of the `enforce_validation` boolean is `true`, the validation will have to be performed by the server as a first action just after the payload is received. The server must ensure that the validation is successful before they can use the content of the payload to update the stream. 
-   - The validation ruleset must be stored in the stream revision.
-   - If the validation fails on the server, a message must be returned to the client with the failed checks.
-   - The server must support the validation to be triggered at any moment through a dedicated REST API Endpoint.
+   - If validation ruleset is found and the status of the `enforce_validation` boolean is `true`, the validation will have to be performed by the server as a first action just after the payload is received. The server must ensure that the validation is successful before they can use the content of the payload to update the stream. 
+- The validation ruleset must be stored in the stream revision.
+- If the validation fails on the server, a message must be returned to the client with the failed checks.
+- The server must support the validation to be triggered at any moment through a dedicated REST API Endpoint.
 
 ### Client-side validation requirements
 
