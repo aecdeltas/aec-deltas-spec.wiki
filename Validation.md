@@ -56,24 +56,9 @@ AECDeltas validation process must adhere to the following points:
 - The client **may or may not** enforce the validation prior to transmitting the payload to the server.
    - validation enforcement prior to sending can be configured by the individual clients. E.g. a client might decide that if a validation ruleset is defined, the validation is enforced before the upload; another can decide to upload anyway.
 
-This means that there are two scenarios:
-
-#### A) Validation performed by the client, just before sending the payload.
-
-performs the validation before they are able to transmit the payload. .
-
-If the client is sending a Delta payload, 
-
-#### B) Validation performed by the server, as a first action after receiving the payload. 
-
-When the server receives the payload, the server will have to perform the validation before it can use the content of the payload to update the stream. 
-
-
-
-
 
 ### Extent of the validation
 
-If the payload is a Delta payload, the validation may be limited to the new and modified objects (not to the deleted ones). 
+If the payload is a Delta payload, the validation may be limited to the **new** and **modified** objects (not to the deleted ones). 
 
 If the payload is a Revision payload, the validation will have to be performed on all objects.
