@@ -28,26 +28,39 @@ Since the smallest unit of change is an AEC object, this ruleset can be designed
 }
 ```
 
+### Defining rules of the AECDeltas validation process
 
-The validation can be performed/enforced by both the client and the server.
-The client and the server must check if a validation ruleset is found in the payload.
-If a validation ruleset is found, the validation will have to be performed as a first action just after the payload is received. 
+AECDeltas validation process must adhere to the following points:
+
+- The validation can be performed by both the client and the server.
+
+- In order to trigger the validation process, the client that originates the payload must add a validation ruleset to the payload.
+
+- The server **must** check if a validation ruleset is found in the payload. 
+   - If a validation ruleset is found, the validation will have to be performed by the server as a first action just after the payload is received.  
+   - The server must ensure that the validation is successful before they use the content of the payload to update the stream. 
+   - If the validation fails on the server, a message must be returned to the client with the failed checks.
+
+- The client **may or may not** enforce the validation prior to transmitting the payload to the server.
+   - validation enforcement prior to sending can be configured by the individual clients. E.g. a client might decide that if a validation ruleset is defined, the validation is enforced before the upload; another can decide to upload anyway.
 
 This means that there are two scenarios:
 
 #### A) Validation performed by the client, just before sending the payload.
 
+performs the validation before they are able to transmit the payload. .
+
+If the client is sending a Delta payload, 
+
 #### B) Validation performed by the server, as a first action after receiving the payload. 
 
 When the server receives the payload, the server will have to perform the validation before it can use the content of the payload to update the stream. 
 
-If the validation fails on the server, a message must be returned to the client with the failed checks.
 
 
 
 
-- in case (A) the client will have to perform the validation before they are able to transmit the payload. If the client is sending a Delta payload, 
-- in case (B) the server will have to perform the validation before they use the content of the payload to update the stream. If the payload is a Delta payload,
+### Extent of the validation
 
 If the payload is a Delta payload, the validation may be limited to the new and modified objects (not to the deleted ones). 
 
