@@ -33,6 +33,12 @@ Since the smallest unit of change is an AEC object, this ruleset can be designed
 }
 ```
 
+This means that when the validation process is triggered:
+- all objects of type `Revit_column` must have a `colum_height` property that is between 2.7 and 4
+- all objects of type `GSA_beam` must have a `cross_section` which is one of the types `UB`, `H`, `I` and a minimum depth of `0.3`.
+
+Further elaboration on the ruleset definition will be given later.
+
 ## Requirements of the AECDeltas validation process
 
 AECDeltas validation process must adhere to the following points:
