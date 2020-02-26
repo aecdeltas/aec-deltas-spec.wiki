@@ -65,6 +65,6 @@ This may well cause that certain Revision do not pass all validation checks, but
 
 ### Required extent of the validation
 
-If the payload is a Delta payload, the validation may be limited to the **new** and **modified** objects (not to the deleted ones). 
+- If the payload is a Delta payload, the validation may be limited to the **new** and **modified** objects (not to the deleted ones). 
 
-If the payload is a Revision payload, the validation will have to be performed on all objects.
+- If the payload is a Revision payload, the validation will have to be performed on all objects.
