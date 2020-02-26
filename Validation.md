@@ -74,3 +74,13 @@ This may well cause that certain Revision do not pass all validation checks, but
 - If the payload is a Delta payload, the validation may be limited to the **new** and **modified** objects (not to the deleted ones). 
 
 - If the payload is a Revision payload, the validation will have to be performed on all objects.
+
+## Kinds of Data Validation
+The AECDeltas specification defines a few different kinds of Data Validation.
+
+To each kind of Data Validation corresponds a check that can be performed, given an AEC object and the corresponding ruleset.
+
+1. Data type validation
+2. Range and constraint validation
+3. Code and Cross-reference validation
+4. Structured validation
