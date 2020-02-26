@@ -9,19 +9,21 @@ In AECDeltas, **validation** is defined as the _process of checking object prope
 
 The ruleset can be specified as an additional field in the payload, e.g.:
 ```js
-delta = {
-    [ ... ] // other properties
-    "validation_ruleset" : <structured data> // all validation rules, see below
-    "enforce_validation" : <bool> // if true, server must validate and can update the stream only on success.
+    "validation_ruleset" = {
+
+        "enforce_validation" : <bool>, // if true, server must validate and can update the stream only on success.
+        "rules" : <structured data> // all validation rules, see below
+        "timestamp": <time_t>,
+        "signature": <base64 AES string>,
+        "sender": <string> // Client used by the author, e.g. BHoM, 3D Repo, Speckle, etc.
 }
 ```
-
 Note the presence of the `enforce_validation` boolean, that indicates whether the validation must be enforced. If `false`, validation can be postponed until requested. This allows for storing the data regardless of the validation success.
 
-Since the smallest unit of change is an AEC object, this ruleset can be designed as a **dictionary of rules** to be checked against certain **AEC object types**. For example:
+Since the smallest unit of change is an AEC object, the `rules` can be designed as a **dictionary of rules** to be checked against certain **AEC object types**. For example:
 
 ```js
-"validation_ruleset" = {
+"rules" = {
      "Revit_column" = { 
           "max_column_height" = 4,
           "min_column_height" = 2.7
@@ -48,6 +50,8 @@ AECDeltas validation process must adhere to the following points:
 - The client that originates the payload must add a validation ruleset to the payload.
 
 - The validation may be performed by both the client and the server.
+
+- There can be only one 
 
 ### Server-side validation requirements
 
