@@ -71,7 +71,7 @@ AECDeltas validation process must adhere to the following requirements.
 
 7. If there is more than `validation_ruleset` object in the model, the validation should be performed using all of them. 
 
-8. If any validation fails, the failure must be recorded in a **validation response message**. The schema is proposed below.
+8. If any validation fails, the failure must be recorded in a **validation response message**. The schema is in a later paragraph.
 
 
 ### Server-side validation requirements
@@ -86,8 +86,7 @@ AECDeltas validation process must adhere to the following requirements.
 - Validation enforcement prior to payload transmission should be defined by the individual clients. I.e. the client may or may not enforce the validation prior to uploading the payload to the server. 
    - It follows that whether the validation is successful or not does not constitute a requirement for the Revision to be transmitted and stored on the Server, unless the client decides so.
 
-- The client may request the validation checks to be performed by the server at any time through the dedicated REST API endpoint; the client should therefore be able to interpret the validation response message.
-
+- The client may request the validation checks to be performed by the server at any time through the dedicated REST API endpoint; the client should therefore be able to interpret the validation response message, appropriately exposing that to the user.
 
 
 ## Rules schema definition
@@ -98,13 +97,21 @@ The schema of the rules is:
 
 ```js
 "rules" = {
-     'objectTypeName' = ['validationKind', [parameters]]
+     'objectType_A' = [
+           ['validationKind_1', parameters],
+           ['validationKind_2', parameters]
+      ],
+     'objectType_B' = [
+           ['validationKind_1', parameters],
+           ['validationKind_2', parameters]
+      ],
+      ...,
 }
 ```
 where:
-- `objectTypeName` = type of the AEC object that is the target of the validation checks
+- `objectType` = type of the AEC object that is the target of the validation checks
 - `validationKind` = one of the different kinds of validation checks, **see next paragraph**
-- [parameters] = parameters to be used by the validation check.
+- `parameters` = sequence of parameters to be used by the validation check.
 
 ### Kinds of Data Validation in AECDeltas
 
@@ -118,11 +125,17 @@ The data type validation is triggered if a `type` field is encountered.
 
 It checks that the type of the object corresponds to the type specified in the ruleset.
 
+```js
+"rules" = {
+     "Revit_column" = ["type", "requiredType"]
+     },
+```
+where `requiredType` may be the type name plus namespace.
+
 Taking the example of a Revit Column, a client might wish to ensure that the column type is [AnalyticalModelColumn](https://www.revitapidocs.com/2017/d586b341-f687-9d90-e96d-255806b7d4fc.htm):
 ```js
-"validation_ruleset" = {
-     "Revit_column" = { 
-         "type" = "Autodesk.Revit.DB.Structure.AnalyticalModelColumn"
+"rules" = {
+     "Revit_column" = ["type", "Autodesk.Revit.DB.Structure.AnalyticalModelColumn"]
      },
 ```
 
@@ -135,9 +148,8 @@ For this check to be done by the validation function, a valid property type name
 Again taking a theoretical Revit column, if a validation is given as:
 
 ```js
-"validation_ruleset" = {
-     "Revit_column" = { 
-         "column_height" = ["single", 4]
+"rules" = {
+     "Revit_column" = ["single", "column_height", 4]
      },
 ```
 
@@ -149,22 +161,39 @@ The same check could be applied for ranges of values.
 If "Range" is specified as the first item of the ruleset values, like:
 
 ```js
-"validation_ruleset" = {
-     "Revit_column" = { 
-         "column_height" = ["Range", 2.7, 4]
+"rules" = {
+     "Revit_column" = ["Range", "column_height", 2.7, 4]
      },
 ```
 
 then this means that if `column_height` is a recognised property of the `Revit_column` object, then its value must in a range between 2.7 and 4 (inclusive).
 
 ### 2.3. Tuple constraint
-The same check could be applied for tuple of values by specifying `"Tuple"`:
+The same check could be applied for tuple of values by specifying `"tuple"`:
 
 ```js
-"validation_ruleset" = {
-     "Revit_column" = { 
-         "cross_section" = ["UB", "H", "I"]
+"rules" = {
+     "Revit_column" = ["tuple", "cross_section", "UB", "H", "I"]
      },
 ```
 
 this means that if `cross_section` is a recognised property of the `Revit_column` object, then its value must one of `"UB"`, `"H"`, `"I"`.
+
+
+## Validation response message schema
+
+The validation response message should include only the failed checks.
+
+The response can therefore simply be the same as the Rules schema definition, only including the rules that failed the check:
+
+```js
+validation_response = {
+     'objectType_A' = [
+           ['validationKind_7', parameters]
+      ],
+     'objectType_B' = [
+           ['validationKind_3', parameters],
+      ],
+      ...,
+}
+```
