@@ -5,20 +5,28 @@
 
 In AECDeltas, **validation** is defined as the _process of checking object properties against a certain predefined **validation ruleset**_.
 
-## Definition of the Payload validation
+## Definition of the validation Payload
 
-The ruleset can be specified as an additional field in the payload, e.g.:
+The validation ruleset can be defined as an additional object to be uploaded to the Stream. 
+
+Its schema is the following:
+
 ```js
-    "validation_ruleset" = {
-        "rules" : <structured data>        // all validation rules, see below
-        "enforce_validation" : <bool>,     // if true, server *must* validate and can update the stream only on success.
-        "timestamp": <time_t>,             // time of latest update of the validation_ruleset
-        "signature": <base64 AES string>,
-        "sender": <string>                 // Client used by the author, e.g. BHoM, 3D Repo, Speckle, etc.
+"validation_ruleset" = {
+    "name" : <string>
+    "validationRuleset_id": <uuid>                
+    "rules" : <structured data>      // all validation rules, see below
+    "enforce_validation" : <bool>,   // if true, server *must* validate and can update the stream only on success
+    "from_revision" : <string>,      // if present, validation will be done only on objects created from this revision onwards
+    "timestamp": <time_t>,           // time of latest update of the validation_ruleset
+    "signature": <base64 AES string>,
+    "sender": <string>               // Client used by the author, e.g. BHoM, 3D Repo, Speckle, etc.
 }
 ```
 
-Note the presence of the `enforce_validation` boolean, that indicates whether the validation must be enforced. If `false`, validation is not enforced when updating the stream revision. This allows for storing the data regardless of the validation success.
+Note the presence of:
+- an `enforce_validation` boolean. This indicates whether the validation must be enforced. If `false`, validation is not enforced when updating the stream revision. This allows for storing the data regardless of the validation success;
+- a `from_revision` identifier . This decides whether to retroactively apply the validation on old objects or not.
 
 Since the smallest unit of change is an AEC object, the `rules` can be designed as a **dictionary of rules** to be checked against certain **AEC object types**. A better definition of this can be read [in the dedicated paragraph](#implementation-of-the-validation-process). The following is just an example to explain the concept:
 
@@ -43,12 +51,17 @@ Further elaboration on the ruleset definition can be read in the [Implementation
 
 ## Requirements of the AECDeltas validation process
 
-AECDeltas validation process must adhere to the following points:
+AECDeltas validation process must adhere to the following requirements.
 
 ### General validation requirements
-The AECDeltas validation process is based on the following general conditions:
 
-1. A `validation_ruleset` object must exist in the Stream Revision that should be validated. A client must have defined and uploaded such object at some point.
+1. A `validation_ruleset` object may or may not exist in a Stream Revision. 
+
+2. It is responsibility of a client to defined and uploaded a `validation_ruleset` object.
+
+3. It follows that if the validation is to be performed, a `validation_ruleset` must exist in the Stream Revision that is the target of the validation.
+
+4. The validation_ruleset may or may not include a `from_revision` identifier. If it does not include it, the validation checks will be applied on all objects in the Stream Revision. Otherwise, the checks will be applied only on object from a the specified Revision onwards.
 
 2. The validation_ruleset is an object to which the concept of the Delta applies. I.e. It is possible to modify the validation rules as a project goes forward – which is a common scenario. 
    - Addendum: when property-level diff will be supported by the AECDeltas specification, it will be possible to trace back how the rules were modified and who modified them.
@@ -58,12 +71,11 @@ The AECDeltas validation process is based on the following general conditions:
 4. The validation may be performed by both the client and the server. I.e. whoever possesses an AEC object and a validation_ruleset should be able to implement their validation function based on the rules explained in the [Implementation of the validation process](#implementation-of-the-validation-process) paragraph.
 
 ### Server-side validation requirements
+1. The validation of a certain Stream Revision against a `validation_ruleset` existing in that Stream Revision may be triggered at any moment through a dedicated REST API Endpoint. More details in the REST API specification.
 
-- The server **must** check if a validation ruleset is found in the payload.
-   - If validation ruleset is found and the status of the `enforce_validation` boolean is `true`, the validation will have to be performed by the server as a first action just after the payload is received. The server must ensure that the validation is successful before they can use the content of the payload to update the stream. 
-- The validation ruleset must be stored in the stream revision.
-- If the validation fails on the server, a message must be returned to the client with the failed checks.
-- The server must support the validation to be triggered at any moment through a dedicated REST API Endpoint.
+2. When any Delta payload is received, the server **must** check if a `validation ruleset` is present and whether it the `enforce_validation` boolean set to `true`. In that case, the server must ensure that the validation is successful before they can use the content of the payload to update the stream. 
+
+3. In all cases where the validation fails on the server, a message must be returned to the client with the failed checks.
 
 ### Client-side validation requirements
 
