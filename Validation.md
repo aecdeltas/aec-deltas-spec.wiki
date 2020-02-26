@@ -63,7 +63,7 @@ E.g. a client might decide that if a validation ruleset is defined, the validati
 This allows the user to store the data regardless of the validation success. 
 This may well cause that certain Revision do not pass all validation checks, but this should be allowed if desired.
 
-### Extent of the validation
+### Required extent of the validation
 
 If the payload is a Delta payload, the validation may be limited to the **new** and **modified** objects (not to the deleted ones). 
 
