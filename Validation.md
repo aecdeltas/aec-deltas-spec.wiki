@@ -10,17 +10,17 @@ In AECDeltas, **validation** is defined as the _process of checking object prope
 The ruleset can be specified as an additional field in the payload, e.g.:
 ```js
     "validation_ruleset" = {
-
-        "enforce_validation" : <bool>, // if true, server must validate and can update the stream only on success.
-        "rules" : <structured data> // all validation rules, see below
-        "timestamp": <time_t>,
+        "rules" : <structured data>        // all validation rules, see below
+        "enforce_validation" : <bool>,     // if true, server *must* validate and can update the stream only on success.
+        "timestamp": <time_t>,             // time of latest update of the validation_ruleset
         "signature": <base64 AES string>,
-        "sender": <string> // Client used by the author, e.g. BHoM, 3D Repo, Speckle, etc.
+        "sender": <string>                 // Client used by the author, e.g. BHoM, 3D Repo, Speckle, etc.
 }
 ```
-Note the presence of the `enforce_validation` boolean, that indicates whether the validation must be enforced. If `false`, validation can be postponed until requested. This allows for storing the data regardless of the validation success.
 
-Since the smallest unit of change is an AEC object, the `rules` can be designed as a **dictionary of rules** to be checked against certain **AEC object types**. For example:
+Note the presence of the `enforce_validation` boolean, that indicates whether the validation must be enforced. If `false`, validation is not enforced when updating the stream revision. This allows for storing the data regardless of the validation success.
+
+Since the smallest unit of change is an AEC object, the `rules` can be designed as a **dictionary of rules** to be checked against certain **AEC object types**. A better definition of this can be read [in the dedicated paragraph](#implementation-of-the-validation-process). The following is just an example to explain the concept:
 
 ```js
 "rules" = {
@@ -35,11 +35,11 @@ Since the smallest unit of change is an AEC object, the `rules` can be designed 
 }
 ```
 
-This means that when the validation process is triggered:
+In this example, when the validation process is triggered, the following checks will be done:
 - all objects of type `Revit_column` must have a `colum_height` property that is between 2.7 and 4
 - all objects of type `GSA_beam` must have a `cross_section` which is one of the types `UB`, `H`, `I` and a minimum depth of `0.3`.
 
-Further elaboration on the ruleset definition will be given later.
+Further elaboration on the ruleset definition can be read in the [Implementation of the validation process](#implementation-of-the-validation-process) paragraph.
 
 ## Requirements of the AECDeltas validation process
 
