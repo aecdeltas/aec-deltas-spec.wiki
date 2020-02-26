@@ -75,15 +75,15 @@ This may well cause that certain Revision do not pass all validation checks, but
 
 - If the payload is a Revision payload, the validation will have to be performed on all objects.
 
-## Kinds of Data Validation
-The AECDeltas specification defines a few different kinds of Data Validation.
+## Implementation of the validation process.
 
-To each kind of Data Validation corresponds a check that can be performed, given an AEC object and the corresponding ruleset.
+The validation process can be implemented as a function that simply goes through the objects and performs some _specific checks_ as specified by the validation ruleset. Different checks correspond to specific **kinds of Data Validation**.
+
+The AECDeltas specification defines a few different kinds of Data Validation:
 
 1. Data type validation
 2. Range and constraint validation
-3. Code and Cross-reference validation
-4. Structured validation
+3. Structured validation
 
 ### 1. Data type validation
 The data type validation is triggered if a `type` field is encountered. 
@@ -100,3 +100,43 @@ Taking the example of a Revit Column, a client might wish to ensure that the col
 
 ### 2. Range and constraint validation
 May examine user input for consistency with a minimum/maximum range, or consistency with a test for evaluating a sequence of characters, such as one or more tests against regular expressions. For example, a beam cross section type must be among the UK standard sections.
+
+For this check to be done by the validation function, a valid property type name must be specified for the given object type. 
+
+### 2.1. Single constraint value
+Again taking a theoretical Revit column, if a validation is given as:
+
+```js
+"validation_ruleset" = {
+     "Revit_column" = { 
+         "column_height" = ["single", 4]
+     },
+```
+
+this means that if `column_height` is a recognised property of the `Revit_column` object, then its value must be 4 (`"single"` value).
+
+### 2.2. Range constraint
+The same check could be applied for ranges of values. 
+
+If "Range" is specified as the first item of the ruleset values, like:
+
+```js
+"validation_ruleset" = {
+     "Revit_column" = { 
+         "column_height" = ["Range", 2.7, 4]
+     },
+```
+
+then this means that if `column_height` is a recognised property of the `Revit_column` object, then its value must in a range between 2.7 and 4 (inclusive).
+
+### 2.3. Tuple constraint
+The same check could be applied for tuple of values by specifying `"Tuple"`:
+
+```js
+"validation_ruleset" = {
+     "Revit_column" = { 
+         "allowed_cross_sections" = ["UB", "H", "I"]
+     },
+```
+
+this means that if `column_height` is a recognised property of the `Revit_column` object, then its value must one of `"UB"`, `"H"`, `"I"`.
