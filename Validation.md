@@ -46,12 +46,16 @@ Further elaboration on the ruleset definition can be read in the [Implementation
 AECDeltas validation process must adhere to the following points:
 
 ### General validation requirements
+The AECDeltas validation process is based on the following general conditions:
 
-- The client that originates the payload must add a validation ruleset to the payload.
+1. A `validation_ruleset` object must exist in the Stream Revision that should be validated. A client must have defined and uploaded such object at some point.
 
-- The validation may be performed by both the client and the server.
+2. The validation_ruleset is an object to which the concept of the Delta applies. I.e. It is possible to modify the validation rules as a project goes forward – which is a common scenario. 
+   - Addendum: when property-level diff will be supported by the AECDeltas specification, it will be possible to trace back how the rules were modified and who modified them.
 
-- There can be only one 
+3. There can be only one `validation_ruleset` object in a Stream Revision. If there is more than one, only the validation ruleset with the most recent timestamp will be considered.
+
+4. The validation may be performed by both the client and the server. I.e. whoever possesses an AEC object and a validation_ruleset should be able to implement their validation function based on the rules explained in the [Implementation of the validation process](#implementation-of-the-validation-process) paragraph.
 
 ### Server-side validation requirements
 
