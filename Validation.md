@@ -184,7 +184,7 @@ this means that if `cross_section` is a recognised property of the `Revit_column
 
 The validation response message should include only the failed checks.
 
-The response can therefore simply be the same as the Rules schema definition, only including the rules that failed the check:
+The Rresponse schema can therefore simply be the same as the Rules schema, only including the rules that failed the check:
 
 ```js
 validation_response = {
