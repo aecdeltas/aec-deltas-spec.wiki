@@ -75,7 +75,7 @@ This may well cause that certain Revision do not pass all validation checks, but
 
 - If the payload is a Revision payload, the validation will have to be performed on all objects.
 
-## Implementation of the validation process.
+## Implementation of the validation process
 
 The validation process can be implemented as a function that simply goes through the objects and performs some _specific checks_ as specified by the validation ruleset. Different checks correspond to specific **kinds of Data Validation**.
 
@@ -135,8 +135,8 @@ The same check could be applied for tuple of values by specifying `"Tuple"`:
 ```js
 "validation_ruleset" = {
      "Revit_column" = { 
-         "allowed_cross_sections" = ["UB", "H", "I"]
+         "cross_section" = ["UB", "H", "I"]
      },
 ```
 
-this means that if `column_height` is a recognised property of the `Revit_column` object, then its value must one of `"UB"`, `"H"`, `"I"`.
+this means that if `cross_section` is a recognised property of the `Revit_column` object, then its value must one of `"UB"`, `"H"`, `"I"`.
