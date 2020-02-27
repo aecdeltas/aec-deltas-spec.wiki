@@ -1,4 +1,6 @@
-Transfer of data happens always through a **Delta payload**. However, the `diff` field might:
+As explained in the Delta container specification, transfer of data happens always through a **Delta payload**. 
+
+However, the `diff` field of the Delta payload might:
 - Have all three properties present (`toBeCreated`, `toBeUpdated`, `toBeDeleted`) - we call this **diff-based** Delta payload.
 - Have only the first property present (`toBeCreated`) - we call this **revision-based** Delta payload.
 
