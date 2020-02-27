@@ -1,6 +1,8 @@
-Transfer of data happens always through a Delta payload. However, the `diff` field might:
-- Have all three properties present (toBeCreated, toBeUpdated, toBeDeleted) - we call this diff-based Delta payload
-- Have only the first property present (toBeCreated) - we call this revision-based Delta payload.
+Transfer of data happens always through a **Delta payload**. However, the `diff` field might:
+- Have all three properties present (`toBeCreated`, `toBeUpdated`, `toBeDeleted`) - we call this **diff-based** Delta payload.
+- Have only the first property present (`toBeCreated`) - we call this **revision-based** Delta payload.
+
+## Different scenarios
 
 Download/upload of a revision-based Delta payload is generally envisioned to happen only when:
 
