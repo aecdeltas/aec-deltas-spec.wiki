@@ -82,7 +82,7 @@ Therefore, it is not necessarily enforceable that the receiving application will
 Therefore, an abstraction of the underlying specification is currently achieved via the BHoM Object Model, which provides low-level object definitions for the most common object types that are being exchanged in the AEC context, currently mostly structural analysis data with more being added, see here: https://github.com/BHoM/
 
 
-#### diff-based VS Revision-based Delta payloads
+### Revision-based Delta payloads
 
 Transfer of data happens always through a Delta payload. 
 
