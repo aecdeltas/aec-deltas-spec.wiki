@@ -44,10 +44,11 @@ delta = {
     "stream_id": <uuid>,
     "diff": <binary>
     "revision_from": from_id,
-    "revision_to": to_id, // in upload from client, this is null
-    "timestamp": <time_t>,
-    "signature": <base64 AES string>,
-    "sender": <string> // E.g. BHoM, 3D Repo, Speckle, etc.
+    "revision_to": to_id,                // in upload from client to Server, this can be null (server defined)
+    "timestamp": <time_t>,               // Time of the Delta creation (not upload started)
+    "signature": <base64 AES string>,    // Unique signature of author
+    "sender": <string>                   // Any descriptive string with the client used (and/or author name): BHoM, 3D Repo, Speckle, etc.
+    "comment" : <string>                 // Can be null. Description or comment.
 }
 ```
 
