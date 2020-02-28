@@ -42,9 +42,9 @@ In a JavaScript notation, the encoding of a delta would look like this:
 ```js
 delta = {
     "stream_id": <uuid>,                 // Id of the Stream owning both the Revision that this Delta targets and the Revision that it will produce.
-    "diff": <binary>                     // Represent the differences between a previous and following Revision.
+    "diff": <binary>                     // Represent the differences between two Revisions.
     "revision_from": from_id,            // Revision Id that this Delta targets.
-    "revision_to": to_id,                // Revision Id that this Delta produces. In upload from client to Server, this can be null (server defined).
+    "revision_to": to_id,                // Another RevisionId that this Delta targets, or RevisionId that this Delta produces. In upload from client to Server, this can be null (revision will be produced - RevisionId is server defined).
     "timestamp": <time_t>,               // Time of the Delta creation (not upload started).
     "signature": <base64 AES string>,    // Unique signature of author.
     "sender": <string>                   // Any descriptive string with the client used (and/or author name): BHoM, 3D Repo, Speckle, etc.
