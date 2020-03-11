@@ -28,7 +28,7 @@ Note the presence of:
 - an `enforce_validation` boolean. This indicates whether the validation must be enforced. If `false`, validation is not enforced when updating the stream revision. This allows for storing the data regardless of the validation success;
 - a `from_revision` identifier . This decides whether to retroactively apply the validation on old objects or not.
 
-Since the smallest unit of change is an AEC object, the `rules` can be designed as a **dictionary of rules** to be checked against certain **AEC object types**. A better definition of this can be read [in the dedicated paragraph](#implementation-of-the-validation-process). The following is just an example to explain the concept:
+Since the smallest unit of change is an AEC object, the `rules` can be designed as a **dictionary of rules** to be checked against certain **AEC object types**. [More details in the dedicated paragraph](#rules-schema-definition). The following is just an example:
 
 ```js
 // Example rules. See the rules schema definition for the actual schema.
@@ -48,7 +48,7 @@ In this example, when the validation process is triggered, the following checks 
 - all objects of type `Revit_column` must have a `colum_height` property that is between 2.7 and 4
 - all objects of type `GSA_beam` must have a `cross_section` which is one of the types `UB`, `H`, `I` and a minimum depth of `0.3`.
 
-Further elaboration on the ruleset definition can be read in the "Rules schema definition" paragraph.
+[More details in the dedicated paragraph](#rules-schema-definition).
 
 ## Requirements of the AECDeltas validation process
 
