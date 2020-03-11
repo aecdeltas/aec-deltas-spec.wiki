@@ -14,7 +14,7 @@ Its schema is the following:
 ```js
 "validation_ruleset" = {
     "name" : <string>
-    "validationRuleset_id": <uuid>                
+    "id": <uuid>                
     "rules" : <structured data>      // all validation rules, see below
     "enforce_validation" : <bool>,   // if true, server *must* validate and can update the stream only on success
     "from_revision" : <string>,      // if present, validation will be done only on objects created from this revision onwards
