@@ -2,6 +2,12 @@ The 3DRepo4Revit plug-in provides a convenient way to manage project issues dire
 
 View messages, resources, screenshots, and even add new issues and comments all from within your standard Revit view. Any new issues and comments are then easily synchronized back to 3D Repo for other collaborators to address.
 
+![image](https://user-images.githubusercontent.com/3008807/81178765-a2f92e00-8fa0-11ea-863f-66704c21384c.png)
+
+
+![image](https://user-images.githubusercontent.com/3008807/81178827-b3a9a400-8fa0-11ea-9afd-01ccc0d5bc3d.png)
+
+
 ## General Usage Instructions
 * Sign Up on https://www.3drepo.io for a free account.
 * Create a Project and a new model or federation.
@@ -25,3 +31,5 @@ Known Issues
 * No support for Orthographic view
 * No support for camera positions of issues created in Revit
 * No support for attaching issue resources in Revit
+
+Video: https://www.youtube.com/watch?v=52HatM40HyM&feature=emb_logo
