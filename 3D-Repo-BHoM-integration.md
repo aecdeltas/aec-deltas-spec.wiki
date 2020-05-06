@@ -1,1 +1,1 @@
-Utilising 3D Repo .bim library for 3D Repo toolkit
+3D Repo developed a .bim file format C# library. This file format is loosely based on the original SRC implementation which eventually transformed into glTF. Underneath, it is effectively just a JSON header which lists the offsets for individual components which is followed by a binary dump of the payload (i.e. meshes, transofrmations, colours, materials, metadata, etc).
