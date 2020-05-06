@@ -20,3 +20,8 @@ View messages, resources, screenshots, and even add new issues and comments all 
 * Once completed, new issues or any updates will be available on https://www.3drepo.io
  
 Note: The Issues viewer plugin only works for Perspective 3D Views (3D Models are always in perspective on www.3drepo.io)
+
+Known Issues
+* No support for Orthographic view
+* No support for camera positions of issues created in Revit
+* No support for attaching issue resources in Revit
