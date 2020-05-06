@@ -1,4 +1,12 @@
-3D Repo developed a .bim file format C# library. This file format is loosely based on the original SRC implementation which eventually transformed into glTF. Underneath, it is effectively just a JSON header which lists the offsets for individual components which is followed by a binary dump of the payload (i.e. meshes, transofrmations, colours, materials, metadata, etc). More information can be found here: https://github.com/BHoM/3DRepo_Toolkit
+
+
+3D Repo developed a `.bim` (.BIM) file format, and a related C# library that allows to import and export from this format. 
+
+The .BIM file format is loosely based on the original SRC implementation, which eventually transformed into [glTF](https://www.khronos.org/gltf/). Underneath, it is effectively composed by: 
+- a JSON header, which lists the offsets (integer pointers) for the individual components defined below
+- a binary dump of the payload, which is made of meshes, transformations, colours, materials and metadata. 
+
+More information can be found here: https://github.com/BHoM/3DRepo_Toolkit
 
 ![image](https://user-images.githubusercontent.com/3008807/81178196-c1aaf500-8f9f-11ea-9287-8700b7cc1103.png)
 
