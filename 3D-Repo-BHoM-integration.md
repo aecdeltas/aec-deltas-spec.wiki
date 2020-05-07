@@ -25,8 +25,8 @@ Structural model with metadata loaded from BHoM into 3D Repo:
 3D Repo developed a `.bim` (.BIM) file format, and a related C# library that allows to import and export from this format. 
 
 The .BIM file format is loosely based on the original SRC implementation, which eventually transformed into [glTF](https://www.khronos.org/gltf/). Underneath, it is effectively composed by: 
-- a JSON header, which lists the offsets (integer pointers) for the individual components defined below
-- a binary dump of the payload, which is made of meshes, transformations, colours, materials and metadata. 
+- a JSON header, which lists the offsets (integer pointers) for the individual geometry components listed below plus all the other text-based data entries such as colours/materials, metadata, transformations (as array of doubles), etc.
+- a binary dump of the payload, which is made of meshes.
 
 More information can be found here: https://github.com/BHoM/3DRepo_Toolkit
 
