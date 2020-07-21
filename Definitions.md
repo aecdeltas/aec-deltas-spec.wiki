@@ -1,8 +1,8 @@
 |id |Concept description|Example|AECdeltas naming |Speckle naming | 3D repo naming | BHoM naming | Other proposed namings | Notes |
 |---|--------|-----------------|-------|--------|--------|-------|---------|---------------|
 |1  |Container for the "containers" (2) (collection of collections of objects)   |An entire building | Project | Project | Project (/federation?) |-  |||
-|2  |A series of Revisions (3), each one containing objects |Part of a building (e.g. a portal frame; mep pipes), recorded in a series of "versions" or "revisions" in time  |Stream |(Parent) Stream |Model |-  |Container, Project  ||
-|3  |Given state in time of the Container (2), expressed as a collection of objects | |Revision   |(Child) Stream|  |   |Version, Revision, State, Snapshot, LampPost, Checkpoint||
+|2  |A series of Revisions (3), each one containing objects | A Model, representing a part of a building, or a discipline specific-view of the whole building, that changes in time and whose state is recorded in a series of Revisions (3). For example, an MEP model of the plumbing of a building that will undergo change as the project evolves can be stored in here. |Stream |(Parent) Stream | |-  |Container, Project  ||
+|3  |Given state in time of the Container (2), expressed as a collection of objects | A snapshot in time of a Model. |Revision   |(Child) Stream|  |   |Version, Revision, State, Snapshot, LampPost, Checkpoint||
 |4  |Upload on the online "container" (3) | |Upload |   |  |Push   |POST, PUT   ||
 |5  |Download from the online "container" (3) | |Download   |   |  |Pull   |GET ||
 |6  |Delta: Objects added in the UI   |E.g. an user creates a new object; that object will then be pushed online on the container   |OnlyA  |   |  |ToBeCreated|New, Created, OnlySetA, AOnly   |In BHoM, the point of view for the object status is looking from the external software. E.g. Created = it's been added in the external software |
