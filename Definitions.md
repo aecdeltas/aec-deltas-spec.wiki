@@ -1,4 +1,4 @@
-|id |Concept description|&nbsp;&nbsp;&nbsp;&nbsp; Example &nbsp;&nbsp;&nbsp;&nbsp;|AECdeltas naming |Speckle naming | 3D repo naming | BHoM naming | Other proposed namings | Notes |
+|id |Concept description|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Example &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|AECdeltas naming |Speckle naming | 3D repo naming | BHoM naming | Other proposed namings | Notes |
 |---|--------|-----------------|-------|--------|--------|-------|---------|---------------|
 |1  |Container for the "containers" (2) (collection of collections of objects)   |An entire building | Project | Project | Project (/federation?) |-  |||
 |2  |A series of Revisions (3), each one containing objects | A Model, representing a part of a building, or a discipline specific-view of the whole building, that changes in time and whose state is recorded in a series of Revisions (3). For example, an MEP model of the plumbing of a building that will undergo change as the project evolves can be stored in here. |Stream |(Parent) Stream | |-  |Container, Project  ||
