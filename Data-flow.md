@@ -1,6 +1,3 @@
-# Data flow
-> _Data flow is currently a work in progress and might be updated in the future._
-
 Establishing the correct dataflow between various applications and servers is essential to proper design of the delta set and the subsequent communication protocol.
 
 A naïve protocol would look like this:
