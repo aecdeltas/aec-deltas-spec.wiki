@@ -1,5 +1,23 @@
-# Security
-Security is of paramount importance for the AEC Deltas project since the kind of information being exchanged between architects, designers, engineers and contractors is often sensitive in nature. What is more, there are instances where access to certain types of data might be restricted only to a few select companies/individuals such as the CCTV cameras package, security doors, etc.
+
+Security is of paramount importance for the AEC Deltas project, since the kind of information being exchanged between architects, designers, engineers and contractors is often sensitive in nature. Additionally, there are instances where access to certain types of data might be restricted only to a few select companies/individuals, such as the CCTV cameras package, security doors, etc.
+
+This page describes the AECDeltas approach to security, its requirements and strategies.
+
+<!-- Start Document Outline -->
+
+* [Introduction](#introduction)
+	* [Encryption](#encryption)
+		* [Required Components](#required-components)
+	* [User Authentication](#user-authentication)
+		* [3D Repo](#3d-repo)
+		* [Speckle Works](#speckle-works)
+		* [BHoM](#bhom)
+		* [PassportJS](#passportjs)
+* [Authorship Verification](#authorship-verification)
+
+<!-- End Document Outline -->
+
+# Introduction
 
 From a security standpoint, we need to consider three main requirements of the delta collaboration:
 * **Authentication** - The ability to verify the source of the delta;
