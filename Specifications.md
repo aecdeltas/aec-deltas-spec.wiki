@@ -1,6 +1,6 @@
-Specifications related to the AEC Deltas project standards.
+This page summarises the specifications contained in the AEC Deltas project standards.
 
-<!-- Start Document Outline -->
+# Summary
 
 * [Software Specification](#software-specification)
 	* [Delta Container Specification (WP3)](#delta-container-specification-wp3)
