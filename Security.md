@@ -3,7 +3,7 @@ Security is of paramount importance for the AEC Deltas project, since the kind o
 
 This page describes the AECDeltas approach to security, its requirements and strategies.
 
-<!-- Start Document Outline -->
+# Summary
 
 * [Introduction](#introduction)
 	* [Encryption](#encryption)
@@ -15,7 +15,6 @@ This page describes the AECDeltas approach to security, its requirements and str
 		* [PassportJS](#passportjs)
 * [Authorship Verification](#authorship-verification)
 
-<!-- End Document Outline -->
 
 # Introduction
 
