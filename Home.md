@@ -2,6 +2,7 @@ Welcome to the AEC Deltas specification wiki.
 
 This wiki contains all the WIP specifications for the AEC Deltas project.
 
+As an introduction to the project, please have a look a the [Project overview](https://github.com/aecdeltas/aec-deltas-spec/wiki/Project-overview).
 
 
 ## Main pages
