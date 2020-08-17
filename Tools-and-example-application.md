@@ -32,13 +32,11 @@ Text to describe bhom
 
 ## 3DRepo
 
-Text to introduce 3drepo
+3D Repo is a Software-as-a-Service (SaaS) platform for Building Information Modelling (BIM) coordination. Through 3D Repo, multidisciplinary teams can communicate and access live BIM data through a web browser. It is a multi-award-winning, easy to use, encrypted digital platform for BIM data.
 
-![](../.gitbook/assets/image%20%28158%29.png)
+3D Repo is transforming how construction projects are designed and delivered by democratising data, mitigating risk and reducing complexity for architects, engineers and contractors. 
 
-Further text to explain 3drepo
-
-![](../.gitbook/assets/image%20%28161%29.png)
+It has already helped clients track progress and make informed decisions to deliver projects on time, manage health and safety and project risks, and achieve over 20% improvement in project coordination and efficiency.
 
 Through the BHoM integration, 3DRepo allows to:
 
