@@ -23,7 +23,11 @@ Ad-hoc endopoints were developed in the Speckle Server in order to make it AEC-D
 * `StreamGetDelta` which generates a diffing schema matching the AEC Delta specifications.
 * `StreamApplyDelta` that enables the application of a delta onto an existing Speckle Stream.
 
-![](../.gitbook/assets/image%20%28162%29.png)
+![image](https://user-images.githubusercontent.com/6352844/95865182-49bad500-0d5e-11eb-948c-cfe9fcfb9db8.png)
+
+![image](https://user-images.githubusercontent.com/6352844/95865078-255ef880-0d5e-11eb-9524-2fe68740d163.png)
+
+
 
 ![](../.gitbook/assets/image%20%28163%29.png)
 
