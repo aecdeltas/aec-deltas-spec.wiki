@@ -1,5 +1,3 @@
-# Tools and example application
-
 ## BHoM, 3DRepo, Speckle
 
 ![](https://user-images.githubusercontent.com/6352844/89519957-17787e80-d7d5-11ea-8cf7-24bbb7308454.png)
