@@ -1,3 +1,12 @@
+Please see: https://github.com/BHoM/Speckle_Toolkit/wiki
+
+
+
+______________________
+
+
+
+
 # Export of BHoMObjects with Visualisation in SpeckleViewer
 
 ![0](https://user-images.githubusercontent.com/22736626/73770396-42c1d880-4774-11ea-87a3-48cd2cb6f7a5.png)
